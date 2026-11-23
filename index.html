@@ -1,0 +1,1070 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Laboratório de Mastozoologia · MZUSP</title>
+<meta name="description" content="Laboratório de Mastozoologia do Museu de Zoologia da USP: sistemática, filogeografia e genômica de mamíferos neotropicais a partir da coleção de mamíferos do MZUSP.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Laboratório de Mastozoologia · MZUSP">
+<meta property="og:title" content="Laboratório de Mastozoologia · MZUSP">
+<meta property="og:description" content="Laboratório de Mastozoologia do Museu de Zoologia da USP: sistemática, filogeografia e genômica de mamíferos neotropicais a partir da coleção de mamíferos do MZUSP.">
+<meta property="og:image" content="https://masto-mzusp.github.io/fotos/og-colecao.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Corredor da coleção de mamíferos do MZUSP com gavetas abertas mostrando séries de peles de roedores">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:locale:alternate" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="logos/masto-sm.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,500;0,6..96,700;1,6..96,500&family=Public+Sans:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<meta property="og:url" content="https://masto-mzusp.github.io/">
+<link rel="canonical" href="https://masto-mzusp.github.io/">
+<style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style>
+</head>
+<body>
+<style>
+/* Layout: etiqueta de espécime como motivo — faixas horizontais largas, colunas de ficha catalográfica, números de tombo em mono */
+:root{
+  --bg:#EEF0EB;          /* papel de gaveta de coleção, cinza-esverdeado */
+  --surface:#F8F9F5;
+  --ink:#1D2320;
+  --muted:#58615B;
+  --rule:#C9CEC6;
+  --accent:#8A5A12;      /* ocre de capim seco do Cerrado */
+  --accent-soft:#E9DCC4;
+  --tag:#F3EBD8;         /* etiqueta de espécime */
+  --fill:#B42E1F;
+  --font-display:"Bodoni Moda", "Didot", Georgia, serif;
+  --font-body:"Public Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono:"IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+  --step--1:.8125rem; --step-0:1rem; --step-1:1.25rem; --step-2:1.75rem; --step-3:2.5rem; --step-4:clamp(2.6rem,6vw,4.4rem);
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#141814; --surface:#1B201C; --ink:#E4E7E1; --muted:#9BA49D; --rule:#2F3730;
+  --accent:#D9A54A; --accent-soft:#3A2F1C; --tag:#26231B; --fill:#F07A68; color-scheme:dark }}
+:root[data-theme="dark"]{
+  --bg:#141814; --surface:#1B201C; --ink:#E4E7E1; --muted:#9BA49D; --rule:#2F3730;
+  --accent:#D9A54A; --accent-soft:#3A2F1C; --tag:#26231B; --fill:#F07A68; color-scheme:dark }
+
+html:not([data-lang="en"]) .en{display:none!important}
+html[data-lang="en"] .pt{display:none!important}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}
+body{background:var(--bg);color:var(--ink);font-family:var(--font-body);font-size:var(--step-0);line-height:1.6;padding-inline:16px}
+.wrap{max-width:68rem;margin-inline:auto}
+a{color:var(--accent);text-underline-offset:3px}
+a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:2px}
+h1,h2,h3{font-family:var(--font-display);font-weight:500;text-wrap:balance;line-height:1.1;margin:0}
+em.sp{font-family:var(--font-display);font-style:italic}
+.label{font-family:var(--font-mono);font-size:var(--step--1);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.fill{color:var(--fill);font-family:var(--font-mono);font-size:var(--step--1);border:1px dashed currentColor;padding:0 .35em;border-radius:2px;white-space:nowrap}
+
+/* barra de navegação */
+header.nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);border-bottom:1px solid var(--rule);margin-inline:-16px;padding:.6rem 16px}
+header.nav .wrap{display:flex;align-items:center;gap:1rem;flex-wrap:wrap}
+.brand{font-family:var(--font-display);font-weight:700;font-size:1.05rem;color:var(--ink);text-decoration:none;margin-right:auto}
+nav ul{display:flex;gap:1.1rem;list-style:none;margin:0;padding:0;flex-wrap:wrap}
+nav a{color:var(--muted);text-decoration:none;font-size:.9rem}
+nav a:hover{color:var(--ink)}
+.lang{display:flex;border:1px solid var(--rule);border-radius:999px;overflow:hidden}
+.lang button{background:none;border:0;color:var(--muted);font:500 .75rem var(--font-mono);padding:.3rem .65rem;cursor:pointer}
+.lang button[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
+nav{min-width:0}
+@media (max-width:720px){nav{order:3;width:100%}nav ul{gap:.9rem;overflow-x:auto;flex-wrap:nowrap;padding-bottom:.2rem}nav li{flex:none}}
+
+/* hero */
+.hero{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:3rem;align-items:center;padding-block:4.5rem 3.5rem}
+.hero h1{font-size:var(--step-4);font-weight:500;letter-spacing:-.01em}
+.hero h1 i{display:block;color:var(--accent)}
+.hero p.lead{font-size:var(--step-1);color:var(--muted);max-width:36rem;margin:1.4rem 0 0}
+.tag{background:var(--tag);border:1px solid var(--rule);padding:1.3rem 1.4rem 1.1rem;position:relative;font-family:var(--font-mono);font-size:.82rem;transform:rotate(-1.2deg);box-shadow:0 1px 0 var(--rule)}
+.tag::before{content:"";position:absolute;left:1.1rem;top:-.55rem;width:.9rem;height:.9rem;border-radius:50%;border:1px solid var(--rule);background:var(--bg)}
+.tag dl{display:grid;grid-template-columns:auto 1fr;gap:.35rem 1rem;margin:0}
+.tag dt{color:var(--muted);text-transform:uppercase;font-size:.7rem;letter-spacing:.08em;padding-top:.1rem}
+.tag dd{margin:0}
+.tag .head{display:flex;justify-content:space-between;border-bottom:1px solid var(--rule);padding-bottom:.6rem;margin-bottom:.8rem;font-weight:500}
+@media (max-width:820px){.hero{grid-template-columns:1fr;gap:2rem;padding-block:3rem 2.5rem}.tag{transform:none;max-width:26rem}}
+
+/* seções */
+section{padding-block:3.5rem;border-top:1px solid var(--rule)}
+.sec-head{display:grid;grid-template-columns:12rem minmax(0,1fr);gap:2rem;margin-bottom:2rem}
+.sec-head h2{font-size:var(--step-3)}
+.sec-head p{color:var(--muted);max-width:40rem;margin:.6rem 0 0}
+@media (max-width:720px){.sec-head{grid-template-columns:1fr;gap:.4rem}}
+
+.lines{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0;border-top:1px solid var(--rule)}
+.line{padding:1.5rem 1.5rem 1.5rem 0;border-bottom:1px solid var(--rule)}
+.line:nth-child(even){padding-left:1.5rem;padding-right:0;border-left:1px solid var(--rule)}
+.line h3{font-size:var(--step-2);margin:0 0 .6rem}
+.line p{margin:0;color:var(--muted);max-width:34rem}
+.line:last-child:nth-child(odd){grid-column:1/-1}
+.line:last-child:nth-child(odd) p{max-width:none}
+.line .taxa{margin-top:.8rem;font-size:.92rem}
+@media (max-width:720px){.lines{grid-template-columns:1fr}.line,.line:nth-child(even){padding:1.3rem 0;border-left:0}}
+
+/* projetos */
+.proj{display:grid;gap:0}
+.proj article{display:grid;grid-template-columns:12rem minmax(0,1fr);gap:2rem;padding-block:1.2rem;border-bottom:1px solid var(--rule)}
+.proj h3{font-family:var(--font-body);font-weight:600;font-size:1.05rem;line-height:1.4;text-wrap:wrap}
+.proj p{margin:.3rem 0 0;color:var(--muted)}
+@media (max-width:720px){.proj article{grid-template-columns:1fr;gap:.3rem}}
+.proj p.who{color:var(--ink);font-size:.92rem;margin-top:.35rem}
+.proj .umbrella{border-bottom:2px solid var(--ink)}
+.sum-btn{display:none}
+@media (max-width:620px){
+.proj article.has-sum:not(.open) > div > p:not(.who):not(.label){display:none}
+.sum-btn{display:inline-flex;align-items:center;gap:.35rem;margin-top:.5rem;padding:.35rem .7rem;font:500 .8rem var(--font-body);color:var(--accent);background:none;border:1px solid var(--rule);border-radius:999px;cursor:pointer}
+.sum-btn::after{content:"+";font-family:var(--font-mono)}
+.proj article.open .sum-btn::after{content:"–"}
+}
+
+.proj-collab article{grid-template-columns:16rem minmax(0,1fr)}
+@media (max-width:720px){.proj-collab article{grid-template-columns:1fr}}
+.proj-line{font-family:var(--font-mono);font-weight:500;font-size:.8rem;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin:2.2rem 0 0;padding-bottom:.4rem;border-bottom:1px solid var(--rule)}
+.proj-pending{margin-top:1.6rem;color:var(--muted);font-size:.92rem;display:flex;gap:.6rem;flex-wrap:wrap;align-items:baseline}
+.person a{color:var(--ink);text-decoration-color:var(--rule)}
+.person a:hover{text-decoration-color:var(--accent)}
+.person .fill{display:inline-block;margin-top:.3rem}
+
+
+/* equipe */
+.pi{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:2.5rem;background:var(--surface);border:1px solid var(--rule);padding:2rem;margin-bottom:2.5rem}
+.pi h3{font-size:var(--step-2)}
+.pi .pi-mail{font-family:var(--font-mono);font-size:.85rem;color:var(--muted);user-select:all}
+.pi .pi-links{display:flex;gap:.4rem 1rem;flex-wrap:wrap;align-items:baseline;font-size:.9rem;margin:-.4rem 0 1rem}
+.pi .role{color:var(--accent);font-weight:600;margin:.4rem 0 1rem}
+.pi p{margin:0 0 .8rem;max-width:36rem}
+.pi ul{margin:0;padding-left:1.1rem;color:var(--muted)}
+@media (max-width:820px){.pi{grid-template-columns:1fr;gap:1.2rem;padding:1.4rem}}
+.team-group{margin-bottom:2rem}
+.team-group > .label{display:block;margin-bottom:.7rem;color:var(--accent)}
+.people{display:grid;grid-template-columns:repeat(auto-fill,minmax(19rem,1fr));gap:.75rem}
+.person{border-top:2px solid var(--ink);padding-top:.7rem}
+.person strong{display:block;font-weight:600}
+.person span{color:var(--muted);font-size:.92rem}
+.person .txt > span.pt,.person .txt > span.en{display:block}
+.person{display:grid;grid-template-columns:5.5rem minmax(0,1fr);gap:.9rem;align-items:start}
+.person .txt{min-width:0}
+.person .txt > .p-bio{margin-top:.3rem;font-size:.86rem;line-height:1.45}
+/* Texto justificado com hifenização (lang alterna pt-BR/en) */
+p,.person .txt > .p-bio{text-align:justify;-webkit-hyphens:auto;hyphens:auto}
+p.label,p.who,p.v,p.collab-g,p.soon,p.b-note,p.coll-src,.contact p,footer p,.pi-links p,.exp p.label{text-align:left;-webkit-hyphens:manual;hyphens:manual}
+@media (max-width:620px){p,.person .txt > .p-bio{text-align:left}}
+.person .txt > .p-links{display:flex;flex-wrap:wrap;gap:.2rem .8rem;margin-top:.35rem;font-size:.85rem}
+.person .p-links a{color:var(--accent)}
+.person .p-links .p-mail{font-family:var(--font-mono);font-size:.8rem;color:var(--muted);user-select:all;overflow-wrap:anywhere}
+.av{display:flex;align-items:center;justify-content:center;width:100%;aspect-ratio:3/4;height:auto;max-width:100%;object-fit:cover;object-position:center 25%;background:var(--accent-soft);border-radius:2px}
+.person span.av{color:var(--accent);font:500 1rem var(--font-mono);letter-spacing:.06em}
+.pi-head{display:flex;flex-direction:column;align-items:flex-start;gap:.9rem}
+.av-lg{width:10rem}
+
+
+/* publicações */
+.pubs{list-style:none;margin:0;padding:0;counter-reset:none}
+.pubs li{display:grid;grid-template-columns:4.5rem minmax(0,1fr);gap:1.5rem;padding-block:1rem;border-bottom:1px solid var(--rule)}
+.pubs .yr{font-family:var(--font-mono);font-size:.95rem;color:var(--accent);font-variant-numeric:tabular-nums;padding-top:.1rem}
+.pubs .t{font-weight:600}
+.pubs .a,.pubs .j{color:var(--muted);font-size:.92rem}
+.pubs .a b{color:var(--ink);font-weight:600}
+.more{margin-top:1.4rem;display:flex;gap:1.2rem;flex-wrap:wrap;font-size:.95rem}
+
+/* coleção */
+.coll{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,.75fr);gap:1rem;align-items:start}
+.coll-intro p{margin:0 0 1.5rem;max-width:none}
+.coll p{margin:0 0 1rem;max-width:38rem}
+.opps{display:grid;gap:.9rem}
+.opp{background:var(--surface);border:1px solid var(--rule);padding:1.1rem 1.2rem}
+.opp h3{font-family:var(--font-body);font-size:1rem;font-weight:600;margin-bottom:.3rem}
+.opp p{margin:0;color:var(--muted);font-size:.94rem}
+@media (max-width:620px){.coll{grid-template-columns:1fr}}
+
+/* contato */
+.contact{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2rem}
+@media (max-width:980px){.contact{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.contact div{min-width:0}
+.contact .v{margin-top:.4rem;overflow-wrap:anywhere}
+.copy{background:none;border:1px solid var(--rule);color:var(--muted);font:500 .72rem var(--font-mono);padding:.15rem .5rem;border-radius:999px;cursor:pointer;margin-left:.4rem}
+@media (max-width:720px){.contact{grid-template-columns:1fr;gap:1.2rem}}
+
+.brand{display:inline-flex;align-items:center;gap:.55rem}
+.brand-logo{width:30px;height:auto;border-radius:3px}
+.hero-logo{margin:0;justify-self:center;width:100%;max-width:22rem}
+@media (max-width:620px){.hero-logo{max-width:15rem}}
+.hero-logo img{display:block;width:100%;height:auto}
+.brand-logo{background:transparent}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .hero-logo img,:root:not([data-theme="light"]) .brand-logo{background:#F8F9F5;padding:6%;border-radius:8px}}
+:root[data-theme="dark"] .hero-logo img,:root[data-theme="dark"] .brand-logo{background:#F8F9F5;padding:6%;border-radius:8px}
+footer .logos{display:flex;flex-wrap:wrap;gap:.8rem;align-items:center;margin:.8rem 0 1.4rem}
+.collab{list-style:none;display:flex;flex-wrap:wrap;gap:.35rem 1.4rem;margin:.6rem 0 1.4rem;padding:0;font-size:.9rem}
+.collab a{color:var(--ink);text-decoration:none;border-bottom:1px solid var(--rule)}
+.collab a:hover{border-color:var(--accent)}
+.collab-g{margin:1.1rem 0 0;font-size:var(--step--1);font-weight:600;color:var(--ink)}
+.collab-inst .collab{font-size:.95rem}
+.collab-g + .collab{margin-top:.35rem;margin-bottom:.4rem}
+.logo-chip{display:inline-flex;align-items:center;justify-content:center;background:#fff;border:1px solid var(--rule);border-radius:4px;padding:.6rem .9rem;min-height:72px}
+.exp{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;border-top:2px solid var(--ink)}
+.exp li{padding:1.1rem 1.2rem 1.2rem 0;border-right:1px solid var(--rule);min-width:0}
+.exp li+li{padding-left:1.2rem}
+.exp li:last-child{border-right:0}
+.exp-photo{display:block;width:100%;aspect-ratio:4/3;height:auto;object-fit:cover;border-radius:3px;margin-bottom:.9rem}
+.exp-yr{display:block;font-family:var(--font-display);font-size:2.4rem;line-height:1;color:var(--accent);font-variant-numeric:tabular-nums;margin-bottom:.6rem}
+.exp h3{font-family:var(--font-body);font-weight:600;font-size:1rem;line-height:1.35}
+.exp p{margin:.35rem 0 0;color:var(--muted);font-size:.9rem}
+@media (max-width:820px){.exp{grid-template-columns:repeat(2,minmax(0,1fr))}.exp li{border-right:0;border-bottom:1px solid var(--rule);padding-left:0!important}}
+@media (max-width:480px){.exp{grid-template-columns:1fr}}
+.val-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;border-top:2px solid var(--ink)}
+.val{padding:1.3rem 1.4rem 1.3rem 0;min-width:0}
+.val+.val:not(.val-main){border-left:1px solid var(--rule);padding-left:1.4rem}
+.val-main{grid-column:1/-1;padding:1.6rem 0;border-bottom:1px solid var(--rule)}
+.val-main h3{font-size:var(--step-2);color:var(--accent)}
+.val-main p{font-size:1.1rem;max-width:none;margin:.6rem 0 0;color:var(--ink)}
+.val h3{font-family:var(--font-display);font-weight:500;font-size:1.3rem}
+.val:not(.val-main) p{color:var(--muted);margin:.5rem 0 0}
+.val-main + .val{border-left:0!important;padding-left:0!important}
+@media (max-width:820px){.val-grid{grid-template-columns:1fr}.val,.val+.val:not(.val-main){border-left:0;padding-left:0;border-bottom:1px solid var(--rule)}}
+.val .soon{display:flex;align-items:center;gap:.5rem;margin-top:.8rem;font-size:.85rem;color:var(--ink)}
+.soon-tag{font-family:var(--font-mono);font-size:.68rem;letter-spacing:.06em;text-transform:uppercase;color:var(--accent);border:1px dashed var(--accent);border-radius:999px;padding:.1rem .5rem}
+.coll-text{min-width:0}
+.coll-detail{margin:0}
+.coll-detail img{display:block;width:100%;border-radius:4px}
+.coll-main{margin:0}
+.coll-main img{display:block;width:100%;height:auto;border-radius:4px}
+.coll-data{margin-top:2.5rem;padding-top:2rem;border-top:1px solid var(--rule)}
+.coll-stats{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:1.5rem;margin:0 0 2.2rem}
+.coll-stats div{border-left:2px solid var(--accent);padding-left:.9rem}
+.coll-stats dd{margin:0;font-family:var(--font-display);font-size:var(--step-3);line-height:1;color:var(--ink);order:-1}
+.coll-stats div{display:flex;flex-direction:column;gap:.4rem}
+.coll-stats dt{font-size:var(--step--1);color:var(--muted);text-transform:lowercase}
+.coll-charts{display:grid;grid-template-columns:minmax(0,1fr);gap:2.5rem}
+.bars{margin:0}
+.bars figcaption{font-weight:600;margin-bottom:.9rem}
+.bar{display:grid;grid-template-columns:9.5rem minmax(0,1fr) 2.8rem;align-items:center;gap:.7rem;margin-bottom:.55rem;font-size:.9375rem}
+.bars-wide{margin-top:2.5rem}
+.bars-wide .bar{grid-template-columns:9.5rem minmax(0,1fr) 3.6rem}
+.pie-fig{margin:2.5rem 0 0}
+.tl-fig,.map-fig{margin:2.8rem 0 0}
+.lc{width:100%;height:auto;display:block;overflow:visible}
+.lc-grid{stroke:var(--rule);stroke-width:1}
+.lc-gl{font-family:var(--font-mono);font-size:10px;fill:var(--muted)}
+.lc-area{fill:var(--accent-soft);opacity:.55}
+.lc-line{fill:none;stroke:var(--accent);stroke-width:2.5;stroke-linejoin:round}
+.lc-dash{stroke-dasharray:5 4}
+.lc-dot{fill:var(--accent);stroke:var(--bg);stroke-width:1.5}
+.lc-pend{fill:var(--bg);stroke:var(--accent)}
+.lc-x{font-family:var(--font-mono);font-size:11px;fill:var(--muted)}
+.lc-pk{font-family:var(--font-mono);font-size:11px;fill:var(--ink)}
+@media (max-width:620px){.lc-odd{display:none}.lc-x{font-size:21px}.lc-pk,.lc-gl{font-size:20px}}
+
+.tl-fig figcaption,.map-fig figcaption{font-weight:600;margin-bottom:1rem}
+.tl-fig .b-note{margin-top:.6rem}
+.tl{display:grid;grid-template-columns:repeat(14,minmax(0,1fr));gap:.35rem;height:12rem;align-items:end;border-bottom:1px solid var(--rule)}
+.tl-col{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;position:relative}
+.tl-bar{display:block;width:100%;background:var(--accent);border-radius:2px 2px 0 0}
+.tl-pend .tl-bar{background:repeating-linear-gradient(45deg,var(--accent) 0 3px,transparent 3px 6px);border:1px solid var(--accent);border-bottom:0}
+.tl-v{font-family:var(--font-mono);font-size:.62rem;color:var(--muted);margin-bottom:.2rem;white-space:nowrap}
+.tl-x{position:absolute;bottom:-1.3rem;font-family:var(--font-mono);font-size:.68rem;color:var(--muted)}
+.tl-axis{display:flex;justify-content:space-between;margin:1.6rem 0 0;font-family:var(--font-mono);font-size:.7rem;color:var(--muted);text-align:left}
+@media (max-width:620px){.tl-v{display:none}.tl{height:9rem}.tl-col:nth-child(even) .tl-x{display:none}}
+.map-wrap{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:2.5rem;align-items:center}
+.br-map{width:100%;max-width:30rem;height:auto}
+.br-map path{stroke:var(--bg);stroke-width:1}
+.br-map path:hover{stroke:var(--ink);stroke-width:1.5}
+.map-leg{list-style:none;margin:0 0 1.2rem;padding:0;display:flex;flex-wrap:wrap;gap:.4rem 1rem;font-size:.85rem}
+.map-leg li{display:flex;align-items:center;gap:.4rem}
+.map-h{font-weight:600;margin:0 0 .4rem;text-align:left}
+.map-top{margin:0;padding:0 0 0 1.2rem;font-size:.92rem}
+.map-top li{display:flex;justify-content:space-between;max-width:18rem}
+.map-credit{font-size:.72rem;color:var(--muted);margin:.8rem 0 0;text-align:left}
+@media (max-width:820px){.map-wrap{grid-template-columns:1fr}}
+
+.pie-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2.5rem;margin-top:2.5rem}
+.pie-row .pie-fig{margin:0}
+.pie-row .pie{width:11rem;height:11rem}
+.pie-row .pie-leg{min-width:13rem}
+@media (max-width:980px){.pie-row{grid-template-columns:1fr}}
+
+.pie-fig figcaption{font-weight:600;margin-bottom:1rem}
+.pie-wrap{display:flex;align-items:center;gap:2.5rem;flex-wrap:wrap}
+.pie{width:13rem;height:13rem;border-radius:50%;flex:none;-webkit-mask:radial-gradient(circle,transparent 42%,#000 43%);mask:radial-gradient(circle,transparent 42%,#000 43%)}
+.pie-leg{list-style:none;margin:0;padding:0;display:grid;gap:.45rem;min-width:15rem}
+.pie-leg li{display:grid;grid-template-columns:.9rem minmax(0,1fr) 3.5rem;align-items:center;gap:.6rem;font-size:.9375rem}
+.sw{width:.9rem;height:.9rem;border-radius:2px}
+.lg-v{font-family:var(--font-mono);font-size:var(--step--1);text-align:right}
+.b-track{height:.85rem;background:var(--accent-soft);border-radius:2px;overflow:hidden}
+.b-fill{display:block;height:100%;background:var(--accent)}
+.b-fill.b-alt{background:var(--muted)}
+.b-val{font-family:var(--font-mono);font-size:var(--step--1);text-align:right}
+.b-note{margin:.7rem 0 0;font-size:var(--step--1);color:var(--muted);max-width:none}
+.coll-src{margin:1.8rem 0 0;font-size:var(--step--1);color:var(--muted);max-width:none}
+@media (max-width:820px){.coll-stats{grid-template-columns:repeat(2,minmax(0,1fr))}.coll-charts{grid-template-columns:1fr;gap:2rem}}
+@media (max-width:420px){.bar{grid-template-columns:7.5rem minmax(0,1fr) 2.4rem}}
+@media (max-width:620px){.coll{grid-template-columns:1fr}}
+.logo-chip img{display:block;width:auto;max-width:100%}
+.foot-note{margin:0}
+footer{padding-block:2rem 3rem;color:var(--muted);font-size:.85rem;border-top:1px solid var(--rule);margin-top:1rem}
+</style>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="#top"><img src="logos/masto-sm.png" alt="" class="brand-logo">Mastozoologia · MZUSP</a>
+    <nav aria-label="Seções">
+      <ul>
+        <li><a href="#pesquisa"><span class="pt">Pesquisa</span><span class="en">Research</span></a></li>
+        <li><a href="#projetos"><span class="pt">Projetos</span><span class="en">Projects</span></a></li>
+        <li><a href="#colaboracoes"><span class="pt">Colaborações</span><span class="en">Collaborations</span></a></li>
+        <li><a href="#expedicoes"><span class="pt">Expedições</span><span class="en">Fieldwork</span></a></li>
+        <li><a href="#equipe"><span class="pt">Equipe</span><span class="en">People</span></a></li>
+        <li><a href="#publicacoes"><span class="pt">Publicações</span><span class="en">Publications</span></a></li>
+        <li><a href="#colecao"><span class="pt">Coleção</span><span class="en">Collection</span></a></li>
+        <li><a href="#contato"><span class="pt">Contato</span><span class="en">Contact</span></a></li>
+      </ul>
+    </nav>
+    <div class="lang" role="group" aria-label="Idioma / Language">
+      <button type="button" id="btn-pt" data-set="pt" aria-pressed="true">PT</button>
+      <button type="button" id="btn-en" data-set="en" aria-pressed="false">EN</button>
+    </div>
+  </div>
+</header>
+
+<main class="wrap" id="top">
+
+  <div class="hero">
+    <div>
+      <p class="label"><span class="pt">Museu de Zoologia da Universidade de São Paulo</span><span class="en">Museum of Zoology, University of São Paulo</span></p>
+      <h1><span class="pt">Laboratório de <i>Mastozoologia</i></span><span class="en"><i>Mammalogy</i> Laboratory</span></h1>
+      <p class="lead pt">Estudamos a diversidade de mamíferos neotropicais integrando dados genômicos, morfológicos e ecológicos, a partir da coleção de mamíferos do MZUSP.</p>
+      <p class="lead en">We study Neotropical mammal diversity by integrating genomic, morphological and ecological data, building on the MZUSP mammal collection.</p>
+    </div>
+    <figure class="hero-logo"><img src="logos/masto.png" alt="Logotipo do Laboratório de Mastozoologia do MZUSP"></figure>
+  </div>
+
+  <!-- COMO TRABALHAMOS -->
+  <section id="valores" class="values">
+    <div class="sec-head">
+      <p class="label" aria-hidden="true"></p>
+      <div><h2><span class="pt">Como trabalhamos</span><span class="en">How we work</span></h2></div>
+    </div>
+    <div class="val-grid">
+      <div class="val val-main">
+        <p class="pt">Acreditamos que a diversidade de origens, trajetórias, identidades e formas de pensar torna a ciência melhor. Respeito, colaboração e segurança são condições básicas para trabalhar conosco.</p>
+        <p class="en">We believe that diversity of backgrounds, paths, identities and ways of thinking makes science better. Respect, collaboration and safety are basic conditions for working with us.</p>
+      </div>
+      <div class="val">
+        <h3><span class="pt">Coleção como base</span><span class="en">The collection comes first</span></h3>
+        <p class="pt">Toda pesquisa do laboratório parte de espécimes tombados. Coletamos, preparamos e documentamos com cuidado, porque o material que entra hoje na coleção será usado por pesquisadores daqui a cem anos.</p>
+        <p class="en">All our research starts from cataloged specimens. We collect, prepare and document with care, because what enters the collection today will be used by researchers a hundred years from now.</p>
+      </div>
+      <div class="val">
+        <h3><span class="pt">Ciência aberta e reprodutível</span><span class="en">Open, reproducible science</span></h3>
+        <p class="pt">Depositamos dados em repositórios públicos, vinculamos cada dado ao seu voucher e compartilhamos protocolos e scripts.</p>
+        <p class="en">We deposit data in public repositories, link every dataset to its voucher specimen and share protocols and scripts.</p>
+        <p class="soon"><a href="https://github.com/CMMZ-USP" target="_blank" rel="noopener"><span class="pt">GitHub do Centro de Museômica do MZUSP</span><span class="en">MZUSP Museomics Center on GitHub</span></a></p>
+        <p class="soon"><span class="soon-tag"><span class="pt">Em breve</span><span class="en">Coming soon</span></span> <span class="pt">GitHub do laboratório</span><span class="en">Lab GitHub</span></p>
+      </div>
+      <div class="val">
+        <h3><span class="pt">Formação como prioridade</span><span class="en">Training comes first</span></h3>
+        <p class="pt">Cada estudante desenvolve um projeto próprio e aprende o ciclo completo da pesquisa: campo, coleção, bancada, análise e publicação.</p>
+        <p class="en">Each student develops their own project and learns the full research cycle: fieldwork, collection, bench, analysis and publication.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- PESQUISA -->
+  <section id="pesquisa">
+    <div class="sec-head">
+      <p class="label"><span class="pt">Linhas de pesquisa</span><span class="en">Research lines</span></p>
+      <div>
+        <h2><span class="pt">O que investigamos</span><span class="en">What we study</span></h2>
+        <p class="pt">Nossa pesquisa parte da coleção de mamíferos do MZUSP. A partir de espécimes tombados, integramos dados genômicos, morfológicos e ecológicos para investigar a origem, a diversificação e os padrões de diversidade dos mamíferos neotropicais.</p>
+        <p class="en">Our research starts from the MZUSP mammal collection. Working with catalogued specimens, we integrate genomic, morphological and ecological data to investigate the origin, diversification and diversity patterns of Neotropical mammals.</p>
+      </div>
+    </div>
+    <div class="lines">
+      <div class="line">
+        <h3><span class="pt">Filogeografia e genômica de populações</span><span class="en">Phylogeography and population genomics</span></h3>
+        <p class="pt">Estrutura genética, demografia histórica, hibridação, adaptação ao ambiente, conectividade e efeitos da fragmentação da paisagem em mamíferos neotropicais.</p>
+        <p class="en">Genetic structure, historical demography, hybridization, environmental adaptation, connectivity and the effects of landscape fragmentation in Neotropical mammals.</p>
+      </div>
+      <div class="line">
+        <h3><span class="pt">Sistemática e taxonomia</span><span class="en">Systematics and taxonomy</span></h3>
+        <p class="pt">Relações evolutivas, delimitação de espécies, descrição de novos táxons e revisão taxonômica, combinando morfologia, citogenética e filogenômica.</p>
+        <p class="en">Evolutionary relationships, species delimitation, description of new taxa and taxonomic revision, combining morphology, cytogenetics and phylogenomics.</p>
+      </div>
+      <div class="line">
+        <h3><span class="pt">Inventários e diversidade</span><span class="en">Inventories and diversity</span></h3>
+        <p class="pt">Levantamentos de mamíferos em regiões pouco amostradas e análise de padrões de riqueza, composição e diversidade beta, com espécimes-testemunho depositados na coleção.</p>
+        <p class="en">Mammal surveys in poorly sampled regions and analysis of richness, composition and beta diversity patterns, with voucher specimens deposited in the collection.</p>
+      </div>
+      <div class="line">
+        <h3><span class="pt">Variação morfológica</span><span class="en">Morphological variation</span></h3>
+        <p class="pt">Variação morfológica dentro e entre espécies e sua relação com filogenia, ambiente e função, por morfometria linear e geométrica e tomografia computadorizada.</p>
+        <p class="en">Morphological variation within and among species and its relationship to phylogeny, environment and function, using linear and geometric morphometrics and computed tomography.</p>
+      </div>
+      <div class="line">
+        <h3><span class="pt">Curadoria científica e museômica</span><span class="en">Scientific curation and museomics</span></h3>
+        <p class="pt">Pesquisa sobre e a partir do acervo: catalogação de material-tipo, digitalização 3D, bancos de tecidos e mitogenomas, e desenvolvimento de protocolos para obter dados genômicos de espécimes históricos.</p>
+        <p class="en">Research on and from the collection: cataloging type material, 3D digitization, tissue and mitogenome databases, and development of protocols to obtain genomic data from historical specimens.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROJETOS -->
+  <section id="projetos">
+    <div class="sec-head">
+      <p class="label"><span class="pt">Projetos</span><span class="en">Projects</span></p>
+      <div>
+        <h2><span class="pt">Projetos do laboratório</span><span class="en">Lab projects</span></h2>
+      </div>
+    </div>
+
+    <div class="proj">
+      <article class="umbrella">
+        <p class="label">FAPESP · JP 2022/12632-0</p>
+        <div>
+          <h3><span class="pt">Amostra velha é que conta história boa</span><span class="en">Old samples tell the best stories</span></h3>
+          <p class="who">Joyce Prado</p>
+          <p class="pt">Projeto Jovem Pesquisador que articula as linhas do laboratório. Usa espécimes históricos da coleção para reconstruir a história evolutiva de pequenos mamíferos da Diagonal de Vegetações Abertas.</p>
+          <p class="en">Young Investigator grant that ties the lab's research lines together. It uses historical collection specimens to reconstruct the evolutionary history of small mammals across the Open Vegetation Diagonal.</p>
+        </div>
+      </article>
+    </div>
+
+    <h3 class="proj-line"><span class="pt">Filogeografia e genômica de populações</span><span class="en">Phylogeography and population genomics</span></h3>
+    <div class="proj">
+      <article>
+        <p class="label"><span class="pt">Pós-doutorado</span><span class="en">Postdoctoral</span> · FAPESP 2023/09464-1</p>
+        <div>
+          <h3><span class="pt">O que está perdido está perdido: revelando a diversidade morfológica e genética perdida de <em class="sp">Brachyteles</em> (Primates: Atelidae)</span><span class="en">What is lost is lost: revealing the bygone morphological and genetic diversity of <em class="sp">Brachyteles</em> (Primates: Atelidae)</span></h3>
+          <p class="who">José E. Serrano-Villavicencio</p>
+          <p class="pt">Investiga como a fragmentação da Mata Atlântica afetou, ao longo do tempo, a diversidade morfológica e genética dos muriquis (<em class="sp">Brachyteles arachnoides</em> e <em class="sp">B. hypoxanthus</em>), comparando populações históricas e atuais com dados morfológicos e genômicos de espécimes de coleções, para subsidiar a conservação dessas espécies ameaçadas.</p>
+          <p class="en">Investigates how Atlantic Forest fragmentation has affected the morphological and genetic diversity of muriquis (<em class="sp">Brachyteles arachnoides</em> and <em class="sp">B. hypoxanthus</em>) over time, comparing historical and present-day populations with morphological and genomic data from collection specimens to inform the conservation of these threatened primates.</p>
+        </div>
+      </article>
+      <article>
+        <p class="label"><span class="pt">Doutorado</span><span class="en">PhD</span> · FAPESP 2025/03610-1</p>
+        <div>
+          <h3><span class="pt">História evolutiva dos marsupiais e roedores do Centro de Endemismo Pernambuco</span><span class="en">Evolutionary history of marsupials and rodents of the Pernambuco Center of Endemism</span></h3>
+          <p class="who">Larissa Eler · <span class="pt">coorientação</span><span class="en">co-advisor</span>: <span class="pt">Profa. Dra.</span><span class="en">Prof.</span> Ana Paula Carmignotto (Universidade Federal de São Carlos)</p>
+          <p class="pt">Investiga a história evolutiva de marsupiais e roedores do Centro de Endemismo Pernambuco e suas relações com populações da Mata Atlântica, Amazônia, Caatinga e Cerrado. Usa dados genômicos para entender como esses pequenos mamíferos se diversificaram e quais processos explicam sua diversidade atual.</p>
+          <p class="en">Investigates the evolutionary history of marsupials and rodents of the Pernambuco Center of Endemism and their relationships with populations from the Atlantic Forest, Amazonia, Caatinga and Cerrado. Uses genomic data to understand how these small mammals diversified and which processes explain their current diversity.</p>
+        </div>
+      </article>
+      <article>
+        <p class="label"><span class="pt">Mestrado</span><span class="en">MSc</span> · FAPESP 2025/11812-3</p>
+        <div>
+          <h3><span class="pt">Efeitos da paisagem na estruturação genética e na diversificação de <em class="sp">Thrichomys</em> (Rodentia: Echimyidae)</span><span class="en">Landscape effects on the genetic structure and diversification of <em class="sp">Thrichomys</em> (Rodentia: Echimyidae)</span></h3>
+          <p class="who">Amanda Tsuruta · <span class="pt">coorientação</span><span class="en">co-advisor</span>: <span class="pt">Profa. Dra.</span><span class="en">Prof.</span> Andrea Tonolli Thomaz (Universidad Nacional de Colombia)</p>
+          <p class="pt">Investiga como gradientes ambientais, a instabilidade climática histórica e o rio São Francisco como barreira geográfica moldaram a diversidade genômica dos complexos de espécies de <em class="sp">Thrichomys</em> nas formações abertas da América do Sul.</p>
+          <p class="en">Investigates how environmental gradients, historical climatic instability and the São Francisco River as a geographic barrier shaped genomic diversity in <em class="sp">Thrichomys</em> species complexes across South American open formations.</p>
+        </div>
+      </article>
+      <article>
+        <p class="label"><span class="pt">Estágio sanduíche</span><span class="en">Research internship abroad</span> · FAPESP 2026/10190-1</p>
+        <div>
+          <h3><span class="pt">Assinaturas genômicas de adaptação climática local e respostas às mudanças climáticas em um complexo de espécies de roedores (Echimyidae: <em class="sp">Thrichomys</em>)</span><span class="en">Genomic signatures of local climate adaptation and climate change responses in a rodent species complex (Echimyidae: <em class="sp">Thrichomys</em>)</span></h3>
+          <p class="who">Amanda Tsuruta · <span class="pt">supervisão</span><span class="en">host supervisor</span>: <span class="pt">Profa. Dra.</span><span class="en">Prof.</span> Ana Carolina Carnaval (The City University of New York) · <span class="pt">coorientação</span><span class="en">co-advisor</span>: <span class="pt">Profa. Dra.</span><span class="en">Prof.</span> Andrea Tonolli Thomaz (Universidad Nacional de Colombia)</p>
+          <p class="pt">Avalia o papel da adaptação local ao clima na estruturação da variação genômica do complexo de espécies de <em class="sp">Thrichomys</em>. Integra dados genômicos e variáveis climáticas por associação genótipo-ambiente para detectar loci candidatos sob seleção e estimar o <em>genomic offset</em> em cenários climáticos futuros.</p>
+          <p class="en">Evaluates the role of local climate adaptation in shaping genomic variation in the <em class="sp">Thrichomys</em> species complex. Combines genomic data and climate variables through genotype–environment association to detect candidate loci under selection and estimate genomic offset under future climate scenarios.</p>
+        </div>
+      </article>
+      <article>
+        <p class="label"><span class="pt">Mestrado</span><span class="en">MSc</span> · FAPESP 2024/11973-4</p>
+        <div>
+          <h3><span class="pt">Filogeografia de duas espécies simpátricas de <em class="sp">Micronycteris</em> (Chiroptera, Phyllostomidae)</span><span class="en">Phylogeography of two sympatric species of <em class="sp">Micronycteris</em> (Chiroptera, Phyllostomidae)</span></h3>
+          <p class="who">Ana Carolina Pallante · <span class="pt">coorientação</span><span class="en">co-advisor</span>: <span class="pt">Profa. Dra.</span><span class="en">Prof.</span> Maria João Ramos Pereira (Universidade Federal do Rio Grande do Sul)</p>
+          <p class="pt">Compara dois morcegos simpátricos e morfologicamente semelhantes, <em class="sp">Micronycteris minuta</em> e <em class="sp">M. sanborni</em>, que ocorrem juntos no Cerrado e na Caatinga. Testa se responderam da mesma forma à história dessas paisagens, com dados genômicos, morfológicos e ambientais.</p>
+          <p class="en">Compares two sympatric, morphologically similar bats, <em class="sp">Micronycteris minuta</em> and <em class="sp">M. sanborni</em>, which co-occur in the Cerrado and Caatinga. Tests whether they responded alike to the history of these landscapes, using genomic, morphological and environmental data.</p>
+        </div>
+      </article>
+      <article>
+        <p class="label"><span class="pt">Mestrado</span><span class="en">MSc</span> · FAPESP 2025/28500-4</p>
+        <div>
+          <h3><span class="pt">Efeitos da paisagem, do clima e do modo de locomoção na estruturação genética de vertebrados homeotérmicos</span><span class="en">Effects of landscape, climate and locomotion mode on the genetic structure of homeothermic vertebrates</span></h3>
+          <p class="who">Maria Clara Irumé</p>
+          <p class="pt">Investiga se o modo de locomoção influencia a diferenciação genômica de mamíferos e aves da Diagonal de Vegetações Abertas, comparando morcegos-da-fruta (<em class="sp">Artibeus</em>), punarés (<em class="sp">Thrichomys</em>) e bacuraus (<em class="sp">Nyctidromus</em>) e o papel da paisagem e do clima.</p>
+          <p class="en">Investigates whether locomotion mode shapes genomic differentiation in mammals and birds of the Open Vegetation Diagonal, comparing fruit bats (<em class="sp">Artibeus</em>), punarés (<em class="sp">Thrichomys</em>) and pauraques (<em class="sp">Nyctidromus</em>), and assessing the role of landscape and climate.</p>
+        </div>
+      </article>
+      <article>
+        <p class="label"><span class="pt">Iniciação científica</span><span class="en">Undergraduate</span> · FAPESP 2026/21850-2</p>
+        <div>
+          <h3><span class="pt">Influência da heterogeneidade ambiental na diferenciação fenotípica, ecológica e genômica de <em class="sp">Necromys lasiurus</em> (Rodentia: Cricetidae)</span><span class="en">Influence of environmental heterogeneity on phenotypic, ecological and genomic differentiation in <em class="sp">Necromys lasiurus</em> (Rodentia: Cricetidae)</span></h3>
+          <p class="who">Lucas Politchuk</p>
+          <p class="pt">Integra dados de genoma completo de baixa cobertura (lcWGS), morfometria geométrica do crânio, distribuição e preferências climáticas de <em class="sp">Necromys lasiurus</em> para entender sua diversificação em diferentes ambientes sul-americanos e a influência da heterogeneidade ambiental sobre sua variação intraespecífica.</p>
+          <p class="en">Combines low-coverage whole-genome sequencing (lcWGS), skull geometric morphometrics, distribution records and climatic preferences of <em class="sp">Necromys lasiurus</em> to understand its diversification across South American environments and how environmental heterogeneity shapes intraspecific variation.</p>
+        </div>
+      </article>
+    </div>
+
+    <h3 class="proj-line"><span class="pt">Sistemática e taxonomia</span><span class="en">Systematics and taxonomy</span></h3>
+    <div class="proj">
+      <article>
+        <p class="label"><span class="pt">Mestrado</span><span class="en">MSc</span> · FAPESP 2026/16853-2</p>
+        <div>
+          <h3><span class="pt">Filogenômica dos morcegos nectarívoros da tribo Lonchophyllini (Chiroptera, Phyllostomidae)</span><span class="en">Phylogenomics of nectar-feeding bats of the tribe Lonchophyllini (Chiroptera, Phyllostomidae)</span></h3>
+          <p class="who">Davi Nunes</p>
+          <p class="pt">Investiga as relações de parentesco entre os morcegos-beija-flor da tribo Lonchophyllini, 16 espécies polinizadoras ainda pouco conhecidas da América do Sul. O projeto gera os primeiros dados de genoma completo para o grupo.</p>
+          <p class="en">Investigates evolutionary relationships among the nectar-feeding bats of the tribe Lonchophyllini, 16 pollinator species that remain poorly known in South America. The project generates the first whole-genome data for the group.</p>
+        </div>
+      </article>
+    </div>
+
+    <h3 class="proj-line"><span class="pt">Variação morfológica</span><span class="en">Morphological variation</span></h3>
+    <div class="proj">
+      <article>
+        <p class="label"><span class="pt">Mestrado</span><span class="en">MSc</span> · FAPESP 2024/12921-8</p>
+        <div>
+          <h3><span class="pt">Entre a presença e a ausência: morfologia comparada dos membros superiores em Atelidae, com ênfase no polegar vestigial de <em class="sp">Brachyteles</em></span><span class="en">Between presence and absence: comparative upper-limb morphology in Atelidae, with emphasis on the vestigial thumb of <em class="sp">Brachyteles</em></span></h3>
+          <p class="who">Isabela Cavalcante · <span class="pt">coorientação</span><span class="en">co-advisors</span>: Dr. José Eduardo Serrano-Villavicencio (Museu de Zoologia da Universidade de São Paulo), <span class="pt">Profa. Dra.</span><span class="en">Prof.</span> Tracy Kivell (Max Planck Institute for Evolutionary Anthropology)</p>
+          <p class="pt">Compara a morfologia externa dos ossos da mão e do braço dos primatas da família Atelidae, com ênfase no polegar vestigial dos muriquis (<em class="sp">Brachyteles</em>), com base em tomografias e radiografias analisadas por morfometria geométrica.</p>
+          <p class="en">Compares the external morphology of hand and arm bones in atelid primates, focusing on the vestigial thumb of muriquis (<em class="sp">Brachyteles</em>), based on CT scans and X-rays analyzed with geometric morphometrics.</p>
+        </div>
+      </article>
+      <article>
+        <p class="label"><span class="pt">Estágio sanduíche</span><span class="en">Research internship abroad</span> · FAPESP 2026/01477-5</p>
+        <div>
+          <h3><span class="pt">Arquitetura trabecular do úmero em primatas neotropicais: relações com padrões locomotores</span><span class="en">Trabecular architecture of the humerus in Neotropical primates: relationships with locomotor patterns</span></h3>
+          <p class="who">Isabela Cavalcante · <span class="pt">supervisão</span><span class="en">host supervisor</span>: <span class="pt">Profa. Dra.</span><span class="en">Prof.</span> Tracy Kivell (Max Planck Institute for Evolutionary Anthropology) · <span class="pt">coorientação</span><span class="en">co-advisor</span>: <span class="pt">Profa. Dra.</span><span class="en">Prof.</span> Marine Cazenave (Max Planck Institute for Evolutionary Anthropology)</p>
+          <p class="pt">Analisa a arquitetura trabecular da epífise proximal do úmero de primatas neotropicais da coleção do MZUSP por microtomografia e cHMA, comparando volume ósseo (BV/TV) e anisotropia entre grupos locomotores.</p>
+          <p class="en">Analyzes trabecular architecture of the proximal humerus in Neotropical primates from the MZUSP collection using micro-CT and cHMA, comparing bone volume fraction (BV/TV) and anisotropy among locomotor groups.</p>
+        </div>
+      </article>
+      <article>
+        <p class="label"><span class="pt">Estágio sanduíche</span><span class="en">Research internship abroad</span> · FAPESP 2025/21304-5</p>
+        <div>
+          <h3><span class="pt">Variação na morfologia e biomecânica do úmero de <em class="sp">Micronycteris minuta</em> em diferentes biomas neotropicais</span><span class="en">Variation in humeral morphology and biomechanics of <em class="sp">Micronycteris minuta</em> across Neotropical biomes</span></h3>
+          <p class="who">Ana Carolina Pallante · <span class="pt">supervisão</span><span class="en">host supervisor</span>: Sharlene E. Santana (University of Washington) · <span class="pt">coorientação</span><span class="en">co-advisor</span>: <span class="pt">Profa. Dra.</span><span class="en">Prof.</span> Maria João Ramos Pereira (Universidade Federal do Rio Grande do Sul)</p>
+          <p class="pt">Avalia se a forma, a resistência e as proporções do úmero de <em class="sp">Micronycteris minuta</em> variam entre populações de diferentes biomas neotropicais e ao longo de gradientes de clima e vegetação, com base em tomografias computadorizadas.</p>
+          <p class="en">Tests whether the shape, strength and proportions of the humerus of <em class="sp">Micronycteris minuta</em> vary among populations from different Neotropical biomes and along climate and vegetation gradients, using CT scans.</p>
+        </div>
+      </article>
+      <article>
+        <p class="label"><span class="pt">Iniciação científica</span><span class="en">Undergraduate</span> · PUB/USP</p>
+        <div>
+          <h3><span class="pt">Relação entre dieta e variação da forma mandibular em primatas neotropicais</span><span class="en">Diet and mandibular shape variation in Neotropical primates</span></h3>
+          <p class="who">Emanuelle Fernanda Emygdio · <span class="pt">coorientação</span><span class="en">co-advisor</span>: Isabela Cavalcante</p>
+          <p class="pt">Investiga se a forma da mandíbula dos primatas neotropicais (Platyrrhini) varia de acordo com a dieta, usando morfometria geométrica.</p>
+          <p class="en">Investigates whether mandible shape in Neotropical primates (Platyrrhini) varies with diet, using geometric morphometrics.</p>
+        </div>
+      </article>
+    </div>
+
+    <h3 class="proj-line"><span class="pt">Curadoria científica e museômica</span><span class="en">Scientific curation and museomics</span></h3>
+    <div class="proj">
+      <article>
+        <p class="label"><span class="pt">Treinamento técnico</span><span class="en">Technical fellowship</span> · FAPESP 2026/22390-5</p>
+        <div>
+          <h3><span class="pt">MastoDigital: modernização e democratização do acesso a dados tridimensionais da coleção de mamíferos do MZUSP</span><span class="en">MastoDigital: modernizing and broadening access to three-dimensional data from the MZUSP mammal collection</span></h3>
+          <p class="who">Ana Paula Gomes Bispo</p>
+          <p class="pt">Produz modelos tridimensionais de espécimes da coleção de mamíferos do MZUSP, com prioridade para material-tipo e pequenos mamíferos da Diagonal de Vegetações Abertas, e os disponibiliza para pesquisa, ensino e divulgação científica.</p>
+          <p class="en">Produces three-dimensional models of specimens from the MZUSP mammal collection, prioritizing type material and small mammals from the Open Vegetation Diagonal, and makes them available for research, teaching and outreach.</p>
+        </div>
+      </article>
+      <article>
+        <p class="label"><span class="pt">Treinamento técnico</span><span class="en">Technical fellowship</span> · FAPESP 2026/20575-8</p>
+        <div>
+          <h3><span class="pt">Digitalização e organização do acervo de roedores do Museu de Zoologia da USP</span><span class="en">Digitization and organization of the rodent collection of the Museum of Zoology, University of São Paulo</span></h3>
+          <p class="who">Talita da Costa Marçal</p>
+          <p class="pt">Digitaliza as informações dos roedores da coleção de mamíferos do MZUSP no banco de dados Specify e organiza e digitaliza toda a coleção de tecidos.</p>
+          <p class="en">Digitizes rodent records of the MZUSP mammal collection into the Specify database and organizes and digitizes the entire tissue collection.</p>
+        </div>
+      </article>
+      <article>
+        <p class="label"><span class="pt">Treinamento técnico</span><span class="en">Technical fellowship</span> · TT-4 FAPESP 2026/05453-3</p>
+        <div>
+          <h3><span class="pt">Infraestrutura genômica para estudos da Diagonal Seca Sul-Americana: construção e curadoria de um banco de dados de mitogenomas de pequenos mamíferos</span><span class="en">Genomic infrastructure for studies of the South American Dry Diagonal: construction and curation of a mitochondrial genome database for small mammals</span></h3>
+          <p class="who">Maria Clara Santos Ribeiro</p>
+          <p class="pt">Constrói e faz a curadoria de um banco de dados de mitogenomas de pequenos mamíferos (Chiroptera, Didelphimorphia e Rodentia) do Cerrado e da Caatinga, como base genética para estudos sistemáticos e evolutivos e para testar hipóteses biogeográficas sobre as formações secas sul-americanas.</p>
+          <p class="en">Builds and curates a mitogenome database of small mammals (Chiroptera, Didelphimorphia and Rodentia) from the Cerrado and Caatinga, providing a genetic foundation for systematic and evolutionary studies and for testing biogeographic hypotheses on South American dry formations.</p>
+        </div>
+      </article>
+    </div>
+
+
+    <h3 class="proj-line"><span class="pt">Concluídos</span><span class="en">Completed</span></h3>
+    <div class="proj">
+      <article>
+        <p class="label"><span class="pt">Mestrado</span><span class="en">MSc</span> · FAPESP 2023/09120-0 · <span class="pt">defendido em 2026</span><span class="en">defended in 2026</span></p>
+        <div>
+          <h3><span class="pt">Diversificação das catitas da espécie <em class="sp">Thylamys karimii</em> (Mammalia: Didelphimorphia) nos biomas Cerrado e Caatinga</span><span class="en">Diversification of <em class="sp">Thylamys karimii</em> (Mammalia: Didelphimorphia) in the Cerrado and Caatinga biomes</span></h3>
+          <p class="who">Ana Paula Gomes Bispo</p>
+          <p class="pt">Investigou a variação genética, morfológica e ecológica de <em class="sp">Thylamys karimii</em> no Cerrado e na Caatinga, integrando dados genômicos, morfometria do crânio e da mandíbula e modelagem de nicho ecológico para reconstruir a variação geográfica e a história evolutiva da espécie.</p>
+          <p class="en">Investigated genetic, morphological and ecological variation in <em class="sp">Thylamys karimii</em> across the Cerrado and Caatinga, integrating genomic data, cranial and mandibular morphometrics and ecological niche modeling to reconstruct the species’ geographic variation and evolutionary history.</p>
+        </div>
+      </article>
+      <article>
+        <p class="label"><span class="pt">Iniciação científica</span><span class="en">Undergraduate</span> · FAPESP 2023/07504-6 · <span class="pt">concluída em 2025</span><span class="en">completed in 2025</span></p>
+        <div>
+          <h3><span class="pt">Diversidade de morcegos (Mammalia: Chiroptera) do Médio Rio Madeira</span><span class="en">Bat diversity (Mammalia: Chiroptera) of the Middle Madeira River</span></h3>
+          <p class="who">Davi Nunes</p>
+          <p class="pt">Fez a curadoria dos morcegos coletados pelo Programa de Monitoramento da UHE Jirau (2010–2015), na Amazônia, para produzir uma lista comentada dos quirópteros do Médio Rio Madeira e estimar o efeito da usina sobre essas populações ao longo dos anos.</p>
+          <p class="en">Curated the bats collected by the Jirau hydroelectric dam monitoring program (2010–2015) in Amazonia to produce an annotated checklist of the bats of the Middle Madeira River and estimate the dam’s effects on these populations over time.</p>
+        </div>
+      </article>
+      <article>
+        <p class="label"><span class="pt">Iniciação científica</span><span class="en">Undergraduate</span> · FAPESP 2024/12125-7 · <span class="pt">concluída em 2025</span><span class="en">completed in 2025</span></p>
+        <div>
+          <h3><span class="pt">Padrões de diversidade de pequenos mamíferos do Cerrado</span><span class="en">Diversity patterns of small mammals in the Cerrado</span></h3>
+          <p class="who">Amanda Tsuruta</p>
+          <p class="pt">Investigou padrões de diversidade de roedores no Cerrado e sua relação com variações ambientais e geográficas, usando modelos de distribuição de espécies e o índice de Sørensen para avaliar a diversidade beta do bioma em diferentes escalas e regionalizações.</p>
+          <p class="en">Investigated rodent diversity patterns in the Cerrado and their relationship with environmental and geographic variation, using species distribution models and the Sørensen index to assess the biome’s beta diversity across scales and regionalizations.</p>
+        </div>
+      </article>
+      <article>
+        <p class="label"><span class="pt">Iniciação científica</span><span class="en">Undergraduate</span> · FAPESP 2025/06816-0 · <span class="pt">concluída em 2025</span><span class="en">completed in 2025</span></p>
+        <div>
+          <h3><span class="pt">Padrões de morfologia dentária em Odontoceti (Artiodactyla, Cetacea)</span><span class="en">Dental morphology patterns in Odontoceti (Artiodactyla, Cetacea)</span></h3>
+          <p class="who">Talita da Costa Marçal · <span class="pt">coorientação</span><span class="en">co-advisor</span>: <span class="pt">Dra.</span><span class="en">Dr.</span> Thayara Silveira Carrasco (IB/USP)</p>
+          <p class="pt">Investigou se a forma dos dentes de cetáceos odontocetos está relacionada à dieta, ao modo de alimentação e ao habitat, combinando morfometria geométrica de dentes de espécimes do MZUSP com dados ecológicos e de isótopos estáveis.</p>
+          <p class="en">Investigated whether tooth shape in odontocete cetaceans is associated with diet, feeding mode and habitat, combining geometric morphometrics of teeth from MZUSP specimens with ecological and stable isotope data.</p>
+        </div>
+      </article>
+    </div>
+
+  </section>
+
+  <!-- COLABORAÇÕES -->
+  <section id="colaboracoes">
+    <div class="sec-head">
+      <p class="label"><span class="pt">Colaborações</span><span class="en">Collaborations</span></p>
+      <div><h2><span class="pt">Redes e parcerias</span><span class="en">Networks and partners</span></h2></div>
+    </div>
+    <h3 class="proj-line"><span class="pt">Redes e projetos em andamento</span><span class="en">Ongoing networks and projects</span></h3>
+    <div class="proj proj-collab">
+      <article>
+        <p class="label">FAPESP · <span class="pt">Projeto Temático</span><span class="en">Thematic Project</span> 2020/11444-0</p>
+        <div>
+          <h3><span class="pt">Diversidade de roedores neotropicais (Rodentia: Sciuridae, Cricetidae, Echimyidae): origem, evolução e biogeografia</span><span class="en">Diversity of Neotropical rodents (Rodentia: Sciuridae, Cricetidae, Echimyidae): origin, evolution and biogeography</span></h3>
+          <p class="who"><span class="pt">Coordenação</span><span class="en">Coordinator</span>: Alexandre Reis Percequillo (ESALQ/USP)</p>
+        </div>
+      </article>
+      <article>
+        <p class="label">FAPESP · <span class="pt">Programas Especiais</span><span class="en">Special Programs</span> 2022/11560-6</p>
+        <div>
+          <h3><span class="pt">Explorando DNA histórico em museus: um centro de museômica para expandir o valor das coleções biológicas e promover a descoberta da biodiversidade</span><span class="en">Exploring historical DNA in museums: a museomics center to expand the value of biological collections and foster biodiversity discovery</span></h3>
+          <p class="who"><span class="pt">Coordenação</span><span class="en">Coordinator</span>: Luís Fábio Silveira (MZUSP) · <span class="pt">Coordenação do Centro de Museômica</span><span class="en">Museomics Center coordinators</span>: Joyce Prado e Gabriela Camacho (MZUSP)</p>
+        </div>
+      </article>
+      <article>
+        <p class="label">FAPESP · <span class="pt">Jovem Pesquisador</span><span class="en">Young Investigator</span> 2023/12809-0</p>
+        <div>
+          <h3><span class="pt">Desvendando padrões ocultos: diversidade e endemismo filogenético das formigas da Mata Atlântica com dados genômicos</span><span class="en">Uncovering hidden patterns: diversity and phylogenetic endemism of Atlantic Forest ants using genomic data</span></h3>
+          <p class="who"><span class="pt">Coordenação</span><span class="en">Coordinator</span>: Gabriela Camacho (MZUSP)</p>
+        </div>
+      </article>
+      <article>
+        <p class="label">CNPq · Universal 408648/2023-6</p>
+        <div>
+          <h3><span class="pt">Evolução dos marsupiais neotropicais do gênero <em class="sp">Gracilinanus</em></span><span class="en">Evolution of Neotropical marsupials of the genus <em class="sp">Gracilinanus</em></span></h3>
+          <p class="who"><span class="pt">Coordenação</span><span class="en">Coordinator</span>: <span class="pt">Profa. Dra.</span><span class="en">Prof.</span> Ana Paula Carmignotto (UFSCar)</p>
+        </div>
+      </article>
+      <article>
+        <p class="label">National Science Foundation <span class="pt">(EUA)</span><span class="en">(USA)</span></p>
+        <div>
+          <h3><span class="pt">BRC-BIO Marajó: origem e evolução da diversidade de vertebrados na maior ilha fluvial do planeta</span><span class="en">BRC-BIO Marajó: the origin and evolution of vertebrate diversity in the planet's largest fluvial island</span></h3>
+          <p class="who"><span class="pt">Coordenação</span><span class="en">Coordinator</span>: Silvia E. Pavan (Cal Poly Humboldt)</p>
+        </div>
+      </article>
+      <article>
+        <p class="label"><span class="pt">Consórcio internacional</span><span class="en">International consortium</span></p>
+        <div>
+          <h3><span class="pt">Illumina Tetrapoda Consortium</span><span class="en">Illumina Tetrapoda Consortium</span></h3>
+          <p class="who"><span class="pt">Coordenação</span><span class="en">Coordinator</span>: Jean Philippe Boubli (University of Salford)</p>
+        </div>
+      </article>
+      <article>
+        <p class="label">CAPES/CNPq · INCT</p>
+        <div>
+          <h3><span class="pt">Instituto Brasileiro de Genômica da Biodiversidade (INCT-GB)</span><span class="en">Brazilian Institute of Biodiversity Genomics (INCT-GB)</span></h3>
+          <p class="who"><span class="pt">Coordenação</span><span class="en">Coordinator</span>: Eduardo Eizirik (PUC-RS)</p>
+        </div>
+      </article>
+      <article>
+        <p class="label">FAPESP · <span class="pt">Auxílio Regular</span><span class="en">Regular Research Grant</span> 2025/02034-7</p>
+        <div>
+          <h3><span class="pt">Subsídios à avaliação do risco de extinção de vertebrados terrestres: o metabarcoding no apoio à tomada de decisão</span><span class="en">Supporting extinction risk assessment of terrestrial vertebrates: metabarcoding for decision-making</span></h3>
+          <p class="who"><span class="pt">Coordenação</span><span class="en">Coordinator</span>: Marcio Roberto Costa Martins (IB/USP)</p>
+        </div>
+      </article>
+      <article>
+        <p class="label">FAPESP · <span class="pt">Programas Especiais</span><span class="en">Special Programs</span> 2025/24508-0</p>
+        <div>
+          <h3><span class="pt">Revisão, informatização e disponibilização pública dos acervos do Museu de Zoologia da Universidade de São Paulo (MZUSP)</span><span class="en">Review, digitization and public availability of the collections of the Museum of Zoology of the University of São Paulo (MZUSP)</span></h3>
+          <p class="who"><span class="pt">Coordenação</span><span class="en">Coordinator</span>: Luís Fábio Silveira (MZUSP)</p>
+        </div>
+      </article>
+    </div>
+
+    <h3 class="proj-line"><span class="pt">Instituições colaboradoras</span><span class="en">Partner institutions</span></h3>
+    <div class="collab-inst">
+      <p class="collab-g"><span class="pt">Nacionais</span><span class="en">National</span></p>
+      <ul class="collab">
+        <li><a href="https://www.ufscar.br/" target="_blank" rel="noopener">Universidade Federal de São Carlos (UFSCar)</a></li>
+        <li><a href="https://www.ufrgs.br/" target="_blank" rel="noopener">Universidade Federal do Rio Grande do Sul (UFRGS)</a></li>
+        <li><a href="https://www.ufpb.br/" target="_blank" rel="noopener">Universidade Federal da Paraíba (UFPB)</a></li>
+        <li><a href="https://www.esalq.usp.br/" target="_blank" rel="noopener">Escola Superior de Agricultura “Luiz de Queiroz” (ESALQ/USP)</a></li>
+        <li><a href="https://www.ib.usp.br/" target="_blank" rel="noopener">Instituto de Biociências da Universidade de São Paulo (IB/USP)</a></li>
+      </ul>
+      <p class="collab-g"><span class="pt">Internacionais</span><span class="en">International</span></p>
+      <ul class="collab">
+        <li><a href="https://unal.edu.co/" target="_blank" rel="noopener">Universidad Nacional de Colombia (UNAL)</a></li>
+        <li><a href="https://www.cuny.edu/" target="_blank" rel="noopener">The City University of New York (CUNY)</a></li>
+        <li><a href="https://www.washington.edu/" target="_blank" rel="noopener">University of Washington (UW)</a></li>
+        <li><a href="https://www.eva.mpg.de/" target="_blank" rel="noopener">Max Planck Institute for Evolutionary Anthropology (MPI-EVA)</a></li>
+        <li><a href="https://www.izw-berlin.de/" target="_blank" rel="noopener">Leibniz Institute for Zoo and Wildlife Research (Leibniz-IZW)</a></li>
+        <li><a href="https://www.angelo.edu/" target="_blank" rel="noopener">Angelo State University (ASU)</a></li>
+        <li><a href="https://www.humboldt.edu/" target="_blank" rel="noopener">California State Polytechnic University, Humboldt (Cal Poly Humboldt)</a></li>
+      <li><a href="https://naturalhistory.si.edu/" target="_blank" rel="noopener">Smithsonian Institution, National Museum of Natural History (NMNH)</a></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- EXPEDIÇÕES -->
+  <section id="expedicoes">
+    <div class="sec-head">
+      <p class="label"><span class="pt">Expedições</span><span class="en">Field expeditions</span></p>
+      <div>
+        <h2><span class="pt">Trabalho de campo</span><span class="en">Fieldwork</span></h2>
+        <p class="pt">Campanhas de inventário de pequenos mamíferos em unidades de conservação. Os espécimes coletados são tombados na coleção do MZUSP.</p>
+        <p class="en">Small-mammal survey campaigns in protected areas. Collected specimens are cataloged in the MZUSP collection.</p>
+      </div>
+    </div>
+    <ol class="exp">
+      <li>
+        <img class="exp-photo" src="fotos/exp-diamantina-2026.jpg" alt="Equipe do laboratório no Parque Nacional da Chapada Diamantina">
+        <span class="exp-yr">2026</span>
+        <h3>Parque Nacional da Chapada Diamantina</h3>
+        <p>Bahia · <span class="pt">Caatinga e Cerrado</span><span class="en">Caatinga and Cerrado</span></p>
+      </li>
+      <li>
+        <img class="exp-photo" src="fotos/exp-veadeiros-2025.jpg" alt="Equipe do laboratório na entrada do Parque Nacional da Chapada dos Veadeiros">
+        <span class="exp-yr">2025</span>
+        <h3>Parque Nacional da Chapada dos Veadeiros</h3>
+        <p>Goiás · Cerrado</p>
+      </li>
+      <li>
+        <img class="exp-photo" src="fotos/exp-guimaraes-2024.jpg" alt="Equipe do laboratório em mirante do Parque Nacional da Chapada dos Guimarães">
+        <span class="exp-yr">2024</span>
+        <h3>Parque Nacional da Chapada dos Guimarães</h3>
+        <p>Mato Grosso · Cerrado</p>
+      </li>
+      <li>
+        <img class="exp-photo" src="fotos/exp-furnas-2023.jpg" alt="Equipe do laboratório na entrada do Parque Estadual Furnas do Bom Jesus">
+        <span class="exp-yr">2023</span>
+        <h3>Parque Estadual Furnas do Bom Jesus</h3>
+        <p>São Paulo · Cerrado</p>
+      </li>
+    </ol>
+  </section>
+
+  <!-- EQUIPE -->
+  <section id="equipe">
+    <div class="sec-head">
+      <p class="label"><span class="pt">Equipe</span><span class="en">People</span></p>
+      <div><h2><span class="pt">Quem faz o laboratório</span><span class="en">Lab members</span></h2></div>
+    </div>
+
+    <div class="pi">
+      <div>
+        <div class="pi-head"><img class="av av-lg" src="fotos/joyce-prado.jpg" alt=""><h3>Joyce Rodrigues do Prado</h3></div>
+        <p class="role"><span class="pt">Professora Doutora · Curadora de Mamíferos do MZUSP</span><span class="en">Professor · Curator of Mammals, MZUSP</span></p>
+        <p class="pi-links">
+          <a href="http://lattes.cnpq.br/2819543972366537">Lattes</a>
+          <a href="https://www.researchgate.net/profile/Joyce-Prado">ResearchGate</a>
+          <a href="https://bv.fapesp.br/pt/pesquisador/80697/joyce-rodrigues-do-prado/">BV FAPESP</a>
+          <a href="https://orcid.org/0000-0002-2025-5479">ORCID</a>
+          <span class="pi-mail" data-u="joyce.prado" data-r="br.usp">[e-mail]</span>
+        </p>
+        <p class="pt">Bióloga pela USP (2008), com mestrado (2012) e doutorado (2017) pela USP e período sanduíche na University of Michigan. MBA em Data Science and Analytics pela USP (2023). Coordena o Laboratório de Mastozoologia e a curadoria da coleção de mamíferos do MZUSP desde 2022.</p>
+        <p class="en">BSc (2008), MSc (2012) and PhD (2017) from USP, with a visiting period at the University of Michigan. MBA in Data Science and Analytics from USP (2023). Has led the Mammalogy Laboratory and curated the MZUSP mammal collection since 2022.</p>
+      </div>
+      <div>
+        <p class="label" style="margin-bottom:.6rem"><span class="pt">Outras funções</span><span class="en">Other roles</span></p>
+        <ul>
+          <li><span class="pt">Presidente da Comissão de Inclusão e Pertencimento (CIP) do MZUSP</span><span class="en">Chair, MZUSP Inclusion and Belonging Committee (CIP)</span></li>
+          <li><span class="pt">Vice-presidente da Comissão de Pós-Graduação (CPG) do MZUSP</span><span class="en">Vice-chair, MZUSP Graduate Committee (CPG)</span></li>
+          <li><span class="pt">Vice-coordenadora do Programa de Pós-Graduação em Sistemática, Taxonomia Animal e Biodiversidade (PPG-STBio)</span><span class="en">Vice-coordinator, Graduate Program in Systematics, Animal Taxonomy and Biodiversity (PPG-STBio)</span></li>
+          <li><span class="pt">Coordenadora do Centro de Museômica do MZUSP</span><span class="en">Coordinator, MZUSP Museomics Center</span></li>
+          <li><span class="pt">Editora Associada: <em>Papéis Avulsos de Zoologia</em>, <em>Arquivos de Zoologia</em>, <em>Zoologia</em>, <em>Journal of Mammalian Evolution</em> e <em>Mammal Review</em></span><span class="en">Associate Editor: <em>Papéis Avulsos de Zoologia</em>, <em>Arquivos de Zoologia</em>, <em>Zoologia</em>, <em>Journal of Mammalian Evolution</em> and <em>Mammal Review</em></span></li>
+          <li><span class="pt">Pesquisadora responsável, Projeto Jovem Pesquisador FAPESP</span><span class="en">PI, FAPESP Young Investigator grant</span></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="team-group">
+      <span class="label"><span class="pt">Equipe técnica</span><span class="en">Technical staff</span></span>
+      <div class="people">
+        <div class="person"><img class="av" src="fotos/juliana-gualda.jpg" alt="Foto de Juliana Gualda-Barros"><div class="txt"><strong>Juliana Gualda-Barros</strong><span class="pt p-bio">Bióloga contratada pela USP desde 2003, atua como técnica da Coleção de Mastozoologia, com interesse em taxonomia, sistemática e conservação de acervos científicos de mamíferos.</span><span class="en p-bio">A biologist employed by USP since 2003, she works as a technician for the MZUSP mammal collection, with interests in mammalian taxonomy, systematics and the preservation of scientific collections.</span><span class="p-links"><span class="p-mail" data-u="jgbarros" data-r="br.usp">[e-mail]</span></span></div></div>
+      </div>
+    </div>
+    <div class="team-group">
+      <span class="label"><span class="pt">Pós-doutorado</span><span class="en">Postdoctoral researchers</span></span>
+      <div class="people">
+        <div class="person"><img class="av" src="fotos/jose-serrano.jpg" alt="Foto de José E. Serrano-Villavicencio"><div class="txt"><strong>José E. Serrano-Villavicencio</strong><span class="pt p-bio">Biólogo e pesquisador especializado em sistemática, taxonomia e evolução de mamíferos. Suas pesquisas concentram-se na variação morfológica, na morfometria geométrica e na classificação de mamíferos recentes, contribuindo para o estudo da diversidade e da evolução da mastofauna neotropical.</span><span class="en p-bio">Biologist and researcher specializing in mammal systematics, taxonomy and evolution. His research focuses on morphological variation, geometric morphometrics and the classification of extant mammals, contributing to the study of the diversity and evolution of the Neotropical mammal fauna.</span><span class="p-links"><a href="http://lattes.cnpq.br/8845202677896141">Lattes</a><a href="https://orcid.org/0000-0002-6449-6813">ORCID</a><span class="p-mail" data-u="josesv_87" data-r="br.usp">[e-mail]</span></span></div></div>
+      </div>
+    </div>
+    <div class="team-group">
+      <span class="label"><span class="pt">Doutorado</span><span class="en">PhD students</span></span>
+      <div class="people">
+        <div class="person"><img class="av" src="fotos/larissa-eler.jpg" alt="Foto de Larissa Eler"><div class="txt"><strong>Larissa Eler</strong><span class="pt p-bio">Bióloga pela UFSCar (2018), mestra (2024) e doutoranda pelo PPG-STBio do MZUSP. Interessa-se por compreender os processos evolutivos e biogeográficos que atuaram na diversificação dos pequenos mamíferos do Centro de Endemismo Pernambuco.</span><span class="en p-bio">BSc in Biology from UFSCar (2018), MSc (2024) and PhD student in PPG-STBio at MZUSP. Interested in the evolutionary and biogeographic processes that shaped the diversification of small mammals in the Pernambuco Center of Endemism.</span><span class="p-links"><a href="http://lattes.cnpq.br/3998617154051047">Lattes</a><a href="https://orcid.org/0000-0003-1137-5062">ORCID</a><span class="p-mail" data-u="larissaeler" data-r="br.usp">[e-mail]</span></span></div></div>
+      </div>
+    </div>
+    <div class="team-group">
+      <span class="label"><span class="pt">Mestrado</span><span class="en">MSc students</span></span>
+      <div class="people">
+        <div class="person"><img class="av" src="fotos/amanda-tsuruta.jpg" alt="Foto de Amanda Tsuruta"><div class="txt"><strong>Amanda Tsuruta</strong><span class="pt p-bio">Bacharela e licenciada em Ciências Biológicas pela USP (2025) e mestranda no PPG-STBio do MZUSP. Interessa-se pela evolução e pela conservação genômica de roedores, com foco nos efeitos da paisagem e do clima.</span><span class="en p-bio">Bachelor’s and teaching degrees in Biological Sciences from USP (2025). Master’s student in PPG-STBio at MZUSP, with interests in rodent evolution and conservation genomics, particularly regarding landscape and climate effects.</span><span class="p-links"><a href="http://lattes.cnpq.br/4610136457330816">Lattes</a><a href="https://orcid.org/0009-0008-0373-7274">ORCID</a><span class="p-mail" data-u="amandakimie" data-r="br.usp">[e-mail]</span></span></div></div>
+        <div class="person"><img class="av" src="fotos/ana-pallante.jpg" alt="Foto de Ana Carolina Pallante"><div class="txt"><strong>Ana Carolina Pallante</strong><span class="pt p-bio">Bióloga pela Universidade São Judas Tadeu (2022) e mestranda no PPG-STBio do MZUSP. Interessa-se por como o ambiente molda forma, função e diversidade genética de mamíferos neotropicais, usando genômica, morfometria, microtomografia e biomecânica.</span><span class="en p-bio">BSc in Biology from Universidade São Judas Tadeu (2022) and master’s student in PPG-STBio at MZUSP. Interested in how the environment shapes form, function and genetic diversity of Neotropical mammals, using genomics, morphometrics, micro-CT and biomechanics.</span><span class="p-links"><a href="http://lattes.cnpq.br/2585417226395740">Lattes</a><a href="https://orcid.org/0009-0006-6012-287X">ORCID</a><span class="p-mail" data-u="pallanteana" data-r="br.usp">[e-mail]</span></span></div></div>
+        <div class="person"><img class="av" src="fotos/davi-nunes.jpg" alt="Foto de Davi Nunes"><div class="txt"><strong>Davi Nunes</strong><span class="pt p-bio">Bacharel e licenciado em Ciências Biológicas pela USP (2026) e mestrando no PPG-STBio do MZUSP. Interessa-se por diversificação, filogenômica e delimitação de espécies, com foco em morcegos neotropicais.</span><span class="en p-bio">Bachelor’s and teaching degrees in Biological Sciences from USP (2026) and master’s student in PPG-STBio at MZUSP. Interested in diversification, phylogenomics and species delimitation, with a focus on Neotropical bats.</span><span class="p-links"><a href="http://lattes.cnpq.br/4675205025898168">Lattes</a><a href="https://orcid.org/0009-0006-7301-3525">ORCID</a><span class="p-mail" data-u="davinunes2002" data-r="br.usp">[e-mail]</span></span></div></div>
+        <div class="person"><img class="av" src="fotos/isabela-cavalcante.jpg" alt="Foto de Isabela Cavalcante"><div class="txt"><strong>Isabela Cavalcante</strong><span class="pt p-bio">Bacharela em Ciências Biológicas pela Universidade Anhembi Morumbi (2023) e mestranda no PPG-STBio do MZUSP. Interessa-se pela evolução e pela morfologia funcional, investigando como forma, função e ecologia se relacionam no esqueleto, com foco em primatas neotropicais.</span><span class="en p-bio">Bachelor’s degree in Biological Sciences from Universidade Anhembi Morumbi (2023) and master’s student in PPG-STBio at MZUSP. Interested in evolution and functional morphology, investigating how form, function and ecology relate in the skeleton, with a focus on Neotropical primates.</span><span class="p-links"><a href="http://lattes.cnpq.br/9972591556971865">Lattes</a><a href="https://orcid.org/0009-0009-8668-3984">ORCID</a><span class="p-mail" data-u="belacavalcante" data-r="br.usp">[e-mail]</span></span></div></div>
+        <div class="person"><img class="av" src="fotos/maria-clara-irume.jpg" alt="Foto de Maria Clara Irumé"><div class="txt"><strong>Maria Clara Irumé</strong><span class="pt p-bio">Bacharela em Ciências Biológicas pela USP (2025) e mestranda no PPG-STBio do MZUSP. Tem interesse na evolução e nos efeitos da heterogeneidade ambiental nos padrões de diversidade genética de mamíferos neotropicais.</span><span class="en p-bio">Bachelor’s degree in Biological Sciences from USP (2025) and master’s student in PPG-STBio at MZUSP. Interested in evolution and in the effects of environmental heterogeneity on patterns of genetic diversity in Neotropical mammals.</span><span class="p-links"><a href="http://lattes.cnpq.br/2700890226238519">Lattes</a><a href="https://orcid.org/0009-0005-5836-790X">ORCID</a><span class="p-mail" data-u="mariairume" data-r="br.usp">[e-mail]</span></span></div></div>
+      </div>
+    </div>
+    <div class="team-group">
+      <span class="label"><span class="pt">Iniciação científica</span><span class="en">Undergraduate researchers</span></span>
+      <div class="people">
+        <div class="person"><img class="av" src="fotos/emanuelle-emygdio.jpg" alt="Foto de Emanuelle Fernanda Emygdio"><div class="txt"><strong>Emanuelle Fernanda Emygdio</strong><span class="pt p-bio">Graduanda em Ciências Biológicas (IB-USP). Interessa-se por morfologia funcional, ecologia e evolução de mamíferos neotropicais.</span><span class="en p-bio">Undergraduate student in Biological Sciences (IB-USP). Interested in functional morphology, ecology and evolution of Neotropical mammals.</span><span class="p-links"><a href="http://lattes.cnpq.br/4370974138982139">Lattes</a><a href="https://orcid.org/0009-0008-9334-3673">ORCID</a><span class="p-mail" data-u="emanuelleemygdio" data-r="br.usp">[e-mail]</span></span></div></div>
+        <div class="person"><img class="av" src="fotos/lucas-politchuk.jpg" alt="Foto de Lucas Politchuk"><div class="txt"><strong>Lucas Politchuk</strong><span class="pt p-bio">Graduando em Ciências Biológicas na USP. Interessa-se por compreender como os fatores abióticos influenciam os processos de diversificação em pequenos mamíferos neotropicais.</span><span class="en p-bio">Undergraduate student in Biological Sciences at USP. Interested in understanding how abiotic factors influence diversification processes in Neotropical small mammals.</span><span class="p-links"><a href="http://lattes.cnpq.br/8100705271875801">Lattes</a><a href="https://orcid.org/0009-0000-7841-157X">ORCID</a><span class="p-mail" data-u="lucaspolitchuk" data-r="br.usp">[e-mail]</span></span></div></div>
+      </div>
+    </div>
+    <div class="team-group">
+      <span class="label"><span class="pt">Treinamento técnico</span><span class="en">Technical fellows</span></span>
+      <div class="people">
+        <div class="person"><img class="av" src="fotos/ana-paula-bispo.jpg" alt="Foto de Ana Paula Gomes Bispo"><div class="txt"><strong>Ana Paula Gomes Bispo</strong><span class="pt p-bio">Bióloga pela UESB (2022) e mestra em Ciências pelo PPG-STBio do MZUSP (2026), com pesquisa em filogeografia, genômica de populações e variação morfológica em marsupiais. Atua atualmente na digitalização tridimensional de espécimes por escaneamento 3D e na curadoria da coleção científica.</span><span class="en p-bio">BSc in Biology from UESB (2022) and MSc from PPG-STBio at MZUSP (2026), with research on phylogeography, population genomics and morphological variation in marsupials. She currently works on 3D digitization of specimens and on scientific collection curation.</span><span class="p-links"><a href="http://lattes.cnpq.br/3845768315456504">Lattes</a><a href="https://orcid.org/0009-0003-1744-8557">ORCID</a><span class="p-mail" data-u="paulabispo" data-r="br.usp">[e-mail]</span></span></div></div>
+        <div class="person"><img class="av" src="fotos/maria-ribeiro.jpg" alt="Foto de Maria Clara Santos Ribeiro"><div class="txt"><strong>Maria Clara Santos Ribeiro</strong><span class="pt p-bio">Licenciada em Ciências Biológicas pela UEMG, mestre em Biologia Animal pela UFV e doutora em Genética pela UFRJ. É bolsista de Treinamento Técnico (FAPESP) no MZUSP. Atua em genética molecular evolutiva, sistemática e taxonomia de pequenos mamíferos neotropicais, com ênfase em Didelphimorphia.</span><span class="en p-bio">Teaching degree in Biological Sciences from UEMG, MSc in Animal Biology from UFV and PhD in Genetics from UFRJ. Technical fellow (FAPESP) at MZUSP. Works on evolutionary molecular genetics, systematics and taxonomy of Neotropical small mammals, with emphasis on Didelphimorphia.</span><span class="p-links"><a href="http://lattes.cnpq.br/4662188428446395">Lattes</a><a href="https://orcid.org/0000-0003-2904-080X">ORCID</a><span class="p-mail" data-u="mclararib18" data-r="com.gmail">[e-mail]</span></span></div></div>
+        <div class="person"><img class="av" src="fotos/talita-marcal.jpg" alt="Foto de Talita da Costa Marçal"><div class="txt"><strong>Talita da Costa Marçal</strong><span class="pt p-bio">Bacharela e licenciada em Ciências Biológicas pela USP (2026) e bolsista técnica no Laboratório de Mastozoologia do MZUSP. Tem interesse em evolução e filogeografia de cetáceos.</span><span class="en p-bio">Bachelor’s and teaching degrees in Biological Sciences from USP (2026) and technical fellow at the MZUSP Mammalogy Laboratory. Her research interests include cetacean evolution and phylogeography.</span><span class="p-links"><a href="http://lattes.cnpq.br/8679041366260950">Lattes</a><a href="https://orcid.org/0009-0008-8441-4695">ORCID</a><span class="p-mail" data-u="talitacmarcal" data-r="br.usp">[e-mail]</span></span></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PUBLICAÇÕES -->
+  <section id="publicacoes">
+    <div class="sec-head">
+      <p class="label"><span class="pt">Publicações</span><span class="en">Publications</span></p>
+      <div>
+        <h2><span class="pt">Seleção recente</span><span class="en">Selected papers</span></h2>
+        <p class="pt">Autores do laboratório em negrito.</p>
+        <p class="en">Lab authors in bold.</p>
+      </div>
+    </div>
+    <ol class="pubs">
+      <li><span class="yr">2026</span><div>
+        <div class="t">Systematics of <em class="sp">Marmosa</em> subgenus <em class="sp">Micoureus</em> with emphasis in the ‘<em class="sp">rapposa</em>’ group (Didelphidae, Marmosini): geographic variation and revalidation of <em class="sp">M. budini</em></div>
+        <div class="a"><b>Ribeiro MCS</b>, Caccavo A, <b>Prado JR</b>, Bonvicino CR</div>
+        <div class="j"><em>Zoologica Scripta</em> · <a href="https://doi.org/10.1111/zsc.70057">doi:10.1111/zsc.70057</a></div></div></li>
+      <li><span class="yr">2025</span><div>
+        <div class="t">Recent, intricate speciation in Amazonia uncovered by a multilayered genomic analysis of tree squirrels</div>
+        <div class="a">Abreu EF, <b>Prado JR</b>, Maldonado JE, Wilson DE, Percequillo AR, Pavan SE</div>
+        <div class="j"><em>Systematic Biology</em> 74: 778–798 · <a href="https://doi.org/10.1093/sysbio/syaf013">doi:10.1093/sysbio/syaf013</a></div></div></li>
+      <li><span class="yr">2025</span><div>
+        <div class="t">Mammalian diversity and conservation status of Brazilian primates: insights from a museum collection</div>
+        <div class="a"><b>Cavalcante I</b>, <b>Prado JR</b>, <b>Serrano-Villavicencio JE</b></div>
+        <div class="j"><em>Biological Journal of the Linnean Society</em> 146 · <a href="https://doi.org/10.1093/biolinnean/blaf101">doi:10.1093/biolinnean/blaf101</a></div></div></li>
+      <li><span class="yr">2025</span><div>
+        <div class="t">A historical reassessment of the authorship year of <em class="sp">Brachyteles arachnoides</em> (Primates: Atelidae)</div>
+        <div class="a"><b>Serrano-Villavicencio JE</b>, <b>Prado JR</b></div>
+        <div class="j"><em>American Journal of Primatology</em> 87 · <a href="https://doi.org/10.1002/ajp.70064">doi:10.1002/ajp.70064</a></div></div></li>
+      <li><span class="yr">2025</span><div>
+        <div class="t">A comprehensive survey of mammal collections and genetic resources in South America: challenges and directions</div>
+        <div class="a">Weksler M, D’Elía G, Teta P <span class="pt">e colaboradores, incluindo</span><span class="en">et al., including</span> <b>Prado JR</b></div>
+        <div class="j"><em>Biological Journal of the Linnean Society</em> 146 · <a href="https://doi.org/10.1093/biolinnean/blaf069">doi:10.1093/biolinnean/blaf069</a></div></div></li>
+      <li><span class="yr">2025</span><div>
+        <div class="t">Catalog of type specimens of recent mammals in the Museu de Zoologia da Universidade de São Paulo (MZUSP)</div>
+        <div class="a">Vendramel RL, <b>Nascimento FO</b>, Garbino GST, <b>Gualda-Barros J</b>, Silveira LF, <b>Prado JR</b>, <b>Serrano-Villavicencio JE</b></div>
+        <div class="j"><em>Papéis Avulsos de Zoologia</em> 65: 1–54 · <a href="https://doi.org/10.11606/1807-0205/2025.65.021">doi:10.11606/1807-0205/2025.65.021</a></div></div></li>
+      <li><span class="yr">2024</span><div>
+        <div class="t">Phylogenomics and species delimitation of an abundant and little-studied Amazonian forest spiny rat</div>
+        <div class="a">Dalapicolla J, <b>Prado JR</b>, Knowles LL, Percequillo AR</div>
+        <div class="j"><em>Molecular Phylogenetics and Evolution</em> 191: 107992 · <a href="https://doi.org/10.1016/j.ympev.2023.107992">doi:10.1016/j.ympev.2023.107992</a></div></div></li>
+      <li><span class="yr">2024</span><div>
+        <div class="t">Catálogo Taxonômico da Fauna do Brasil: setting the baseline knowledge on the animal diversity in Brazil</div>
+        <div class="a">Boeger WA, Valim MP, Zaher H <span class="pt">e colaboradores, incluindo</span><span class="en">et al., including</span> <b>Prado JR</b></div>
+        <div class="j"><em>Zoologia</em> 41: e24005 · <a href="https://doi.org/10.1590/S1984-4689.v41.e24005">doi:10.1590/S1984-4689.v41.e24005</a></div></div></li>
+      <li><span class="yr">2023</span><div>
+        <div class="t">Patterns of genetic and epigenetic diversity across a range expansion in the white-footed mouse (<em class="sp">Peromyscus leucopus</em>)</div>
+        <div class="a">Rubi TL, <b>Prado JR</b>, Knowles LL, Dantzer B</div>
+        <div class="j"><em>Integrative Organismal Biology</em> 5 · <a href="https://doi.org/10.1093/iob/obad038">doi:10.1093/iob/obad038</a></div></div></li>
+      <li><span class="yr">2022</span><div>
+        <div class="t">Phylogeography of the Neotropical sciurid <em class="sp">Guerlinguetus brasiliensis</em> (Rodentia: Sciuridae)</div>
+        <div class="a">Rocha RG, Loss ACC, <b>Prado JR</b>, Reis R, Duda R, Costa LP</div>
+        <div class="j"><em>Biological Journal of the Linnean Society</em> 135: 812–824 · <a href="https://doi.org/10.1093/biolinnean/blab177">doi:10.1093/biolinnean/blab177</a></div></div></li>
+      <li><span class="yr">2022</span><div>
+        <div class="t">Expert range maps of global mammal distributions harmonised to three taxonomic authorities</div>
+        <div class="a">Marsh CJ, Sica YV, Burgin CJ <span class="pt">e colaboradores, incluindo</span><span class="en">et al., including</span> <b>Prado JR</b></div>
+        <div class="j"><em>Journal of Biogeography</em> · <a href="https://doi.org/10.1111/jbi.14330">doi:10.1111/jbi.14330</a></div></div></li>
+      <li><span class="yr">2022</span><div>
+        <div class="t">Phenotypic and genomic differences between biomes of the South America marsh rat, <em class="sp">Holochilus brasiliensis</em></div>
+        <div class="a"><b>Prado JR</b>, Percequillo AR, Pirani RM, Thomaz AT</div>
+        <div class="j"><em>Biological Journal of the Linnean Society</em> 135: 98–116 · <a href="https://doi.org/10.1093/biolinnean/blab132">doi:10.1093/biolinnean/blab132</a></div></div></li>
+      <li><span class="yr">2022</span><div>
+        <div class="t">Small mammal diversity of a poorly known and threatened Amazon region, the Tapajós Area of Endemism</div>
+        <div class="a"><b>Prado JR</b>, Rocha RG, Bissoli-Silva H, Mendes-Oliveira AC, Pontes RCL, Maués PCRA, Costa LP</div>
+        <div class="j"><em>Biodiversity and Conservation</em> · <a href="https://doi.org/10.1007/s10531-022-02450-5">doi:10.1007/s10531-022-02450-5</a></div></div></li>
+      <li><span class="yr">2022</span><div>
+        <div class="t">Postglacial colonization in the Great Lakes Region by the white-footed mouse (<em class="sp">Peromyscus leucopus</em>): conflicts between genomic and field data</div>
+        <div class="a"><b>Prado JR</b>, Rubi T, Baumgartner J, Hoffman SM, Dantzer B, Knowles LL</div>
+        <div class="j"><em>Journal of Mammalogy</em> 103 · <a href="https://doi.org/10.1093/jmammal/gyab158">doi:10.1093/jmammal/gyab158</a></div></div></li>
+    </ol>
+  </section>
+
+  <!-- COLEÇÃO -->
+  <section id="colecao">
+    <div class="sec-head">
+      <p class="label"><span class="pt">Coleção</span><span class="en">Collection</span></p>
+      <div><h2><span class="pt">A coleção de mamíferos do MZUSP</span><span class="en">The MZUSP mammal collection</span></h2></div>
+    </div>
+    <div class="coll-intro">
+      <p class="pt">O laboratório é responsável pela curadoria da coleção de mamíferos do Museu de Zoologia da USP, uma das mais antigas do país, com peles, crânios, esqueletos, material em via líquida, tecidos para análises moleculares e exemplares-tipo catalogados.</p>
+      <p class="en">The lab curates the mammal collection of the Museum of Zoology, University of São Paulo, one of the oldest in Brazil, holding skins, skulls, skeletons, fluid-preserved specimens, tissue samples for molecular work and cataloged type specimens.</p>
+    </div>
+    <div class="coll">
+      <figure class="coll-detail"><img src="fotos/colecao-frasco.jpg" alt="Esqueleto preservado em frasco da coleção de mamíferos do MZUSP"></figure>
+      <figure class="coll-main"><img src="fotos/colecao-corredor.jpg" alt="Corredor da coleção de mamíferos do MZUSP com gavetas abertas mostrando séries de peles de roedores"></figure>
+    </div>
+    <div class="coll-data">
+      <dl class="coll-stats">
+        <div><dt><span class="pt">espécimes</span><span class="en">specimens</span></dt><dd>~66.000</dd></div>
+        <div><dt><span class="pt">espécies</span><span class="en">species</span></dt><dd>882</dd></div>
+        <div><dt><span class="pt">exemplares-tipo</span><span class="en">type specimens</span></dt><dd>257</dd></div>
+        <div><dt><span class="pt">estados com localidades-tipo</span><span class="en">Brazilian states with type localities</span></dt><dd>21</dd></div>
+        <div><dt><span class="pt">amostras de tecido</span><span class="en">tissue samples</span></dt><dd>~11.500</dd></div>
+      </dl>
+      <div class="coll-charts">
+        <figure class="bars" aria-labelledby="bars-ordem">
+          <figcaption id="bars-ordem"><span class="pt">Exemplares-tipo por ordem</span><span class="en">Type specimens by order</span></figcaption>
+          <div class="bar"><span class="b-lab">Rodentia</span><span class="b-track"><span class="b-fill" style="width:59.5%"></span></span><span class="b-val">153</span></div>
+          <div class="bar"><span class="b-lab">Chiroptera</span><span class="b-track"><span class="b-fill" style="width:17.9%"></span></span><span class="b-val">46</span></div>
+          <div class="bar"><span class="b-lab"><span class="pt">Outras 5 ordens</span><span class="en">5 other orders</span></span><span class="b-track"><span class="b-fill b-alt" style="width:22.6%"></span></span><span class="b-val">58</span></div>
+          <p class="b-note"><span class="pt">Didelphimorphia, Pilosa, Primates, Carnivora e Artiodactyla.</span><span class="en">Didelphimorphia, Pilosa, Primates, Carnivora and Artiodactyla.</span></p>
+        </figure>
+      </div>
+      <div class="pie-row">
+      <figure class="pie-fig" aria-labelledby="pie-dig">
+          <figcaption id="pie-dig"><span class="pt">Espécimes digitalizados por ordem</span><span class="en">Digitized specimens by order</span></figcaption>
+          <div class="pie-wrap">
+            <div class="pie" role="img" aria-label="Chiroptera 44%, Rodentia 30%, Primates 9%, Didelphimorphia 8%, Carnivora 4%, outras 5%" style="background:conic-gradient(#2F5D50 0.00% 43.57%, #8A5A12 43.57% 73.24%, #C9963F 73.24% 82.30%, #5B7A8C 82.30% 90.85%, #8C3F2B 90.85% 94.77%, #A9A196 94.77% 100.00%)"></div>
+            <ul class="pie-leg">
+            <li><span class="sw" style="background:#2F5D50"></span><span class="lg-n">Chiroptera</span><span class="lg-v"><span class="pt">44%</span><span class="en">44%</span></span></li>
+            <li><span class="sw" style="background:#8A5A12"></span><span class="lg-n">Rodentia</span><span class="lg-v"><span class="pt">30%</span><span class="en">30%</span></span></li>
+            <li><span class="sw" style="background:#C9963F"></span><span class="lg-n">Primates</span><span class="lg-v"><span class="pt">9%</span><span class="en">9%</span></span></li>
+            <li><span class="sw" style="background:#5B7A8C"></span><span class="lg-n">Didelphimorphia</span><span class="lg-v"><span class="pt">8%</span><span class="en">8%</span></span></li>
+            <li><span class="sw" style="background:#8C3F2B"></span><span class="lg-n">Carnivora</span><span class="lg-v"><span class="pt">4%</span><span class="en">4%</span></span></li>
+            <li><span class="sw" style="background:#A9A196"></span><span class="lg-n"><span class="pt">Outras 7 ordens</span><span class="en">Other 7 orders</span></span><span class="lg-v"><span class="pt">5%</span><span class="en">5%</span></span></li>
+            </ul>
+          </div>
+          <p class="b-note"><span class="pt">Cerca de 30 mil dos ~66 mil espécimes da coleção já estão digitalizados. Outras ordens: Pilosa, Cetacea, Artiodactyla, Cingulata, Lagomorpha, Perissodactyla e Sirenia.</span><span class="en">About 30,000 of the collection's ~66,000 specimens are digitized so far. Other orders: Pilosa, Cetacea, Artiodactyla, Cingulata, Lagomorpha, Perissodactyla and Sirenia.</span></p>
+        </figure>
+      <figure class="pie-fig" aria-labelledby="pie-spp">
+          <figcaption id="pie-spp"><span class="pt">Espécies representadas nos dados digitalizados, por ordem</span><span class="en">Species represented in the digitized data, by order</span></figcaption>
+          <div class="pie-wrap">
+            <div class="pie" role="img" aria-label="Rodentia 32%, Chiroptera 30%, Primates 11%, Carnivora 9%, Didelphimorphia 8%, outras 10%" style="background:conic-gradient(#8A5A12 0.00% 32.59%, #2F5D50 32.59% 62.40%, #C9963F 62.40% 73.22%, #8C3F2B 73.22% 82.06%, #5B7A8C 82.06% 90.24%, #A9A196 90.24% 100.00%)"></div>
+            <ul class="pie-leg">
+            <li><span class="sw" style="background:#8A5A12"></span><span class="lg-n">Rodentia</span><span class="lg-v"><span class="pt">32%</span><span class="en">32%</span></span></li>
+            <li><span class="sw" style="background:#2F5D50"></span><span class="lg-n">Chiroptera</span><span class="lg-v"><span class="pt">30%</span><span class="en">30%</span></span></li>
+            <li><span class="sw" style="background:#C9963F"></span><span class="lg-n">Primates</span><span class="lg-v"><span class="pt">11%</span><span class="en">11%</span></span></li>
+            <li><span class="sw" style="background:#8C3F2B"></span><span class="lg-n">Carnivora</span><span class="lg-v"><span class="pt">9%</span><span class="en">9%</span></span></li>
+            <li><span class="sw" style="background:#5B7A8C"></span><span class="lg-n">Didelphimorphia</span><span class="lg-v"><span class="pt">8%</span><span class="en">8%</span></span></li>
+            <li><span class="sw" style="background:#A9A196"></span><span class="lg-n"><span class="pt">Outras 7 ordens</span><span class="en">Other 7 orders</span></span><span class="lg-v"><span class="pt">10%</span><span class="en">10%</span></span></li>
+            </ul>
+          </div>
+          <p class="b-note"><span class="pt">Outras ordens: Cetacea, Artiodactyla, Cingulata, Pilosa, Perissodactyla, Lagomorpha e Sirenia.</span><span class="en">Other orders: Cetacea, Artiodactyla, Cingulata, Pilosa, Perissodactyla, Lagomorpha and Sirenia.</span></p>
+        </figure>
+      </div>
+      <figure class="tl-fig" aria-labelledby="tl-t">
+          <figcaption id="tl-t"><span class="pt">Espécimes coletados por década</span><span class="en">Specimens collected per decade</span></figcaption>
+          <svg class="lc" viewBox="0 0 700 250" role="img" aria-label="Número de espécimes coletados por década, de 1890 a 2020, com picos nos anos 1960 (5.910) e 1970 (5.345)"><line x1="10" x2="690" y1="152.7" y2="152.7" class="lc-grid"/><text x="690" y="148.7" class="lc-gl" text-anchor="end">2.000</text><line x1="10" x2="690" y1="89.3" y2="89.3" class="lc-grid"/><text x="690" y="85.3" class="lc-gl" text-anchor="end">4.000</text><line x1="10" x2="690" y1="26.0" y2="26.0" class="lc-grid"/><text x="690" y="22.0" class="lc-gl" text-anchor="end">6.000</text><path d="M10.0,205.7 L62.3,169.1 L114.6,201.6 L166.9,209.6 L219.2,150.4 L271.5,183.9 L323.8,150.1 L376.2,28.9 L428.5,46.7 L480.8,129.9 L533.1,160.1 L585.4,122.6 L637.7,205.8 L637.7,216 L10.0,216 Z" class="lc-area"/><polyline points="10.0,205.7 62.3,169.1 114.6,201.6 166.9,209.6 219.2,150.4 271.5,183.9 323.8,150.1 376.2,28.9 428.5,46.7 480.8,129.9 533.1,160.1 585.4,122.6 637.7,205.8" class="lc-line"/><polyline points="637.7,205.8 690.0,208.4" class="lc-line lc-dash"/><circle cx="10.0" cy="205.7" r="3.5" class="lc-dot"><title>1890s: 325</title></circle><circle cx="62.3" cy="169.1" r="3.5" class="lc-dot"><title>1900s: 1.480</title></circle><circle cx="114.6" cy="201.6" r="3.5" class="lc-dot"><title>1910s: 454</title></circle><circle cx="166.9" cy="209.6" r="3.5" class="lc-dot"><title>1920s: 203</title></circle><circle cx="219.2" cy="150.4" r="3.5" class="lc-dot"><title>1930s: 2.070</title></circle><circle cx="271.5" cy="183.9" r="3.5" class="lc-dot"><title>1940s: 1.015</title></circle><circle cx="323.8" cy="150.1" r="3.5" class="lc-dot"><title>1950s: 2.082</title></circle><circle cx="376.2" cy="28.9" r="3.5" class="lc-dot"><title>1960s: 5.910</title></circle><circle cx="428.5" cy="46.7" r="3.5" class="lc-dot"><title>1970s: 5.345</title></circle><circle cx="480.8" cy="129.9" r="3.5" class="lc-dot"><title>1980s: 2.718</title></circle><circle cx="533.1" cy="160.1" r="3.5" class="lc-dot"><title>1990s: 1.766</title></circle><circle cx="585.4" cy="122.6" r="3.5" class="lc-dot"><title>2000s: 2.949</title></circle><circle cx="637.7" cy="205.8" r="3.5" class="lc-dot lc-pend"><title>2010s: 321</title></circle><circle cx="690.0" cy="208.4" r="3.5" class="lc-dot lc-pend"><title>2020s: 241</title></circle><text x="376.2" y="19.9" class="lc-pk" text-anchor="middle">5.910</text><text x="436.5" y="37.7" class="lc-pk" text-anchor="start">5.345</text><text x="10.0" y="234" class="lc-x" text-anchor="middle">1890</text><text x="62.3" y="234" class="lc-x lc-odd" text-anchor="middle">1900</text><text x="114.6" y="234" class="lc-x" text-anchor="middle">1910</text><text x="166.9" y="234" class="lc-x lc-odd" text-anchor="middle">1920</text><text x="219.2" y="234" class="lc-x" text-anchor="middle">1930</text><text x="271.5" y="234" class="lc-x lc-odd" text-anchor="middle">1940</text><text x="323.8" y="234" class="lc-x" text-anchor="middle">1950</text><text x="376.2" y="234" class="lc-x lc-odd" text-anchor="middle">1960</text><text x="428.5" y="234" class="lc-x" text-anchor="middle">1970</text><text x="480.8" y="234" class="lc-x lc-odd" text-anchor="middle">1980</text><text x="533.1" y="234" class="lc-x" text-anchor="middle">1990</text><text x="585.4" y="234" class="lc-x lc-odd" text-anchor="middle">2000</text><text x="637.7" y="234" class="lc-x" text-anchor="middle">2010</text><text x="690.0" y="234" class="lc-x lc-odd" text-anchor="middle">2020</text></svg>
+          <p class="b-note"><span class="pt">Contagem feita sobre os espécimes já digitalizados, pela data de coleta. O trecho tracejado (anos 2010 e 2020) está subestimado, porque a maior parte do material recente ainda não foi digitalizada.</span><span class="en">Counts based on specimens digitized so far, by collection date. The dashed segment (2010s and 2020s) is underestimated because most recent material has not yet been digitized.</span></p>
+        </figure>
+      <figure class="map-fig" aria-labelledby="map-c">
+          <figcaption id="map-c"><span class="pt">Procedência dos espécimes digitalizados no Brasil</span><span class="en">Origin of digitized specimens in Brazil</span></figcaption>
+          <div class="map-wrap">
+            <svg class="br-map" viewBox="0 0 613 639" role="img" aria-labelledby="map-t"><title id="map-t">Mapa do Brasil com o número de espécimes digitalizados por estado</title><path d="m 30.7,238 -2.1,-0 0.5,-1.8 -0.2,-0.8 -0.2,-0.5 -1.2,-0.7 -0.1,-0.5 0.3,-1.1 -0.8,-1.9 -1.1,-0.6 -5.6,-1.2 -7.3,-0.2 0.3,-0.6 2.5,-2.3 0.9,-1.2 0.3,-1.2 -0.2,-1.2 -0.7,-0.9 -0.8,-0.4 -1.7,-3 -0.8,-0.4 -0.9,-0.2 -1.1,-1.1 -0.9,-2.4 -2,-1.5 -1,-3.6 -0.9,-1.6 -1.9,-1.1 -0.1,-1.2 0.8,0.1 0.4,-0.5 0.1,-0.7 -0.2,-0.4 -2.1,-0.9 -0.4,-0.7 -2.2,-1.9 0,-0.4 0.6,-0.1 0.5,-1.3 -0,-1.3 3,-0.4 0.5,-0.4 -0.2,-1.4 -1.2,-1.6 0,0 17.9,7.5 23.7,5.7 12.1,3.1 26.4,14.2 28.5,12.1 0,0 3,1.3 0,0 -0.3,0.5 -1.6,0.7 -2.1,1.6 -2.9,2.8 -1.6,0.9 -0.7,-0.2 -1.5,0.2 -0.1,0.6 -1.9,1.3 -2.1,1 -1.4,1.8 -0.4,1.2 -0.6,0.3 -1.2,-0.8 -0.8,-0.1 -2.4,0.1 -0.7,0.3 -0.6,0.5 -0.4,0.9 -2.4,3.5 -3.8,1.2 -0.8,0.7 -1.9,0.5 -1,0 0.1,-2.1 -1.4,0.2 -3.5,-0.8 -5.2,-0.5 -5.1,0.4 -0.7,-0.6 -2.3,-0.2 -3.6,1.8 -2.7,0.6 -1.7,-0.7 -1.4,-1.4 -1.6,1.2 0,-17.6 0.1,-1.1 0.5,-0.7 0.1,-2.4 -0.3,-0.9 1,-1.2 0.5,-1.1 -1.2,0.2 -3,2.6 -1.6,1 -2.1,2.4 -1.9,0.7 -0.7,1.1 -1.8,1 z" fill="#DDBF8A"><title>Acre: 156</title></path><path d="m 562.2,230.6 -0.2,-0.7 -1.4,-0.8 -0.5,0.1 -1,-0.3 -0.5,-1.4 0,0 1.3,-1.1 0.6,-1.1 2.2,-0.8 2.4,-3.3 0.1,-0.7 0.8,-0.6 1,1.2 1.7,0.3 1.1,-0.1 2.5,2 1.9,2.1 1.8,1.1 1.9,0.5 2.5,-0.7 3.1,0.3 1.2,-0.1 1.9,-1.1 1.2,0.1 1.8,-1.1 2.2,-2.3 0.1,-0.5 1.6,-1.2 2,-0.2 2.2,0.8 2.6,-1.3 1.5,-0.2 1.9,0.8 2.9,0.3 0.3,0.2 0,0 -2.8,5 -4.5,5.1 -3.6,3.6 -3,4.6 -3.3,2.9 -1,2 -1.3,1.8 0,0 -0.6,-1.3 -3.6,-2.2 -0.5,-0 -1.7,-0.8 -1.8,-1.4 -1.3,-2.5 -5.4,-3.1 -3.7,-0.9 z" fill="#DDBF8A"><title>Alagoas: 181</title></path><path d="m 345.2,100 -0.9,-0.1 -0.8,0.3 -1.3,0.1 -2.8,-0.7 -1.4,-1 -0.4,-1.5 -1.9,-1.4 -0.1,-1.3 0.2,-0.7 -0.3,-1.6 -0.3,-0.5 -0.9,-0.2 -0.4,-0.9 0.1,-2.4 -2.9,-3.3 -0.8,0.4 -0.8,-0.2 -1.5,-3.5 0.1,-1.6 -0.6,-1.8 -0.6,-0.6 -0.7,-1.5 -0.2,-2.1 0.4,-3.1 -0.2,-0.3 -2.6,-0.7 -2,-2.3 -0.8,-2.8 0.2,-0.7 0.7,-0.2 -0.5,-1.2 -0.7,0 -2.8,-2.7 -0.9,0.1 -0.4,0.4 -1.3,0.1 -0.8,-0.3 -0.8,-1 -1.1,-0.8 -1.2,-0.1 -0.5,-1.3 -0.7,-0.8 -1.9,-1.1 -1.3,-0.5 -3.4,-0.4 -1.1,0.3 -1.2,-0 -0.3,-0.5 -0.2,-1.4 0.2,-4.5 0.6,-1.3 -0.4,-2.3 -0.6,-0.6 0,0 0.3,-0.2 1,0.3 -0,0.8 -0.3,0.2 0.3,1 1.5,-0.1 0.8,0.2 0.3,0.9 0.8,0.7 2.2,0.8 3.3,0.8 2.8,-1.8 0.3,-0.8 1.7,-1.2 0.8,-0.3 0.7,0.9 2.7,0.9 1.1,-0.1 1.7,-1 0.1,-0.4 0.3,0 1.5,1.3 -0.2,0.9 2.4,-0.2 0.5,0.5 0.9,0.2 0.6,-0 0.9,-0.5 1.7,-1.5 1.8,-1.1 1.8,-2.3 0.4,-1 -0.2,-0.5 3.1,-6.5 0.1,-1.8 1.1,-1.3 0.7,-0.2 3.6,-5.8 0.2,-1.1 0.8,-1.2 1.8,-1.6 0.6,-1.7 2.1,-1.1 0.5,-0.9 1,-0.6 0.6,1.5 0.9,1.4 -1.7,-4.8 -0.1,-1.3 0.2,-0.3 3.4,2.4 1.1,1.2 0.9,1.2 0.5,1.2 0,1.6 0.4,0.3 0.3,-0.5 0.4,-0.1 0.2,0.4 0.2,7.9 0.7,3.9 2.7,6 2.7,8.9 3.3,5 1,0.3 3.3,-0.1 2.8,0.9 1.3,0.8 0.8,2.6 -0.2,3.3 -1.3,1 -1.7,0.4 -0.4,0.3 1.8,-0.1 1,-0.4 0.3,0.2 0.1,0.6 -0.2,0.7 -5,4.1 -1.2,2.1 -2.1,1.4 -1.9,3.7 -2.9,3.5 -0.7,0.5 -0.9,-0.1 -1.4,0.5 -2.1,3 0,0 -1.3,0.1 -0.8,0.9 0,0 -1.5,1.7 -1,2.2 -1.1,1.9 -0.8,0.7 -3,3.5 -0.4,2.4 0.2,1.8 -1.9,1.8 -1,0.1 z m 23.4,-47 -0.5,-0.3 -1.1,-1.9 0.1,-0.9 0.2,-0.4 1.7,-0.5 0.4,0.4 0.8,2.3 -1,1.1 -0.7,0.2 z m 2.5,17.6 -0.4,-0.2 -0.1,-0.7 1.1,-1.1 0.9,-0.1 1.2,0.2 0.5,-0.1 0.4,-0.6 0.1,0.6 -1,1.4 -1,0.5 -1.8,0.2 z m 3.4,-2.9 -0.8,-0.2 0,-0.6 0.7,-1 1.2,-0.1 0.2,0.3 -0.1,0.5 -1.3,1.1 z m -7.2,-18.4 -0.8,-0.5 0.3,-0.8 0.9,-0.2 0.9,0.3 0,0.7 -1.2,0.5 z" fill="#DDBF8A"><title>Amapá: 176</title></path><path d="m 166.1,47.6 0.7,0.8 0.8,0.3 0.6,0 1.1,-0.4 0.6,0.1 0.1,1 1.2,1.2 1,0.4 0.9,-0.2 1.4,0.1 1.9,0.9 0.5,0.7 -0.9,3.3 -0.7,1.5 2.7,3.7 1.7,4.8 0.2,2.3 0.9,1.1 0.1,0.5 -1.6,1.5 0.4,1.6 0.7,1.6 -0.8,3 -0.6,1 0.3,5 0.9,2.2 1.2,0.8 0.6,0.9 1.1,4.3 -0.1,0.6 -1.1,1.3 -1.8,-0.3 -0.1,1.1 5,4.4 0.5,0 2,1.3 1.5,1.6 1,2 0.5,0.1 1.3,-0.4 2.4,1 -0.4,-2.1 0.8,-2.3 0.2,-1.7 -0.4,-1.8 0.8,-3 1,-1.3 1.3,-0.7 2.1,-0.7 0.6,-0.9 1.6,-0.1 2.8,0.9 1.9,2 0.9,2.5 1.8,0.2 1.2,-0.5 1.4,-1.4 2,-0.6 0.4,-0.4 0,-0.5 -1.1,-1.4 -0.2,-0.7 0.1,-0.7 1.1,-2.6 0.1,-1.1 1.7,-3 2.3,-3.3 -0,-0.7 18.5,0.1 0,0 0.4,4.9 -0.4,1.4 0.2,2.3 0.2,0.7 1.7,0.8 0.2,0.4 -0.3,0.7 -0.1,2.1 1.8,2 0.4,0.2 0.7,-0.2 1.8,1.2 0.6,1.8 0,0.9 0.3,0.5 4.6,3.8 4.6,2.5 0.6,0.9 1.4,1.1 1.9,0.7 2.4,1.3 2.3,0.7 1.4,0.1 1.3,0.8 0.1,0.6 1.3,1.3 2.7,1.4 1.1,2.2 1.9,0.8 0.8,-0.6 1.4,-0.3 0.2,0.5 -0.1,0.8 1.8,1.7 -29.9,64.2 -0.8,1.3 -1.4,1.1 -0.6,1 -0,1.1 0.8,2.3 0.4,0.6 1.1,0.6 1.6,1.6 0.6,1.3 0.1,2 0.6,0.6 0,0 -1.2,1.2 -0.2,0.6 -0.1,0.8 0.3,0.8 -0.3,1 -1.2,1.8 -0.9,0.6 -0.4,0.8 0.1,0.8 0.7,1.4 0.5,1.9 -1.4,4.2 -1.2,5.2 -1.2,0.7 -47.9,0.3 0,0 0,-0.7 -0.4,-0.4 -1.4,-0.3 -1.9,1.1 -0.5,1.7 -0.7,0.2 -3.2,-1.5 -0.7,-2.9 -0.6,-0.2 -1,0.1 -0.5,-0.2 -1.2,-3.3 -2.5,-1 -1.3,-1.3 -0.8,-1.9 -0.5,-0.5 -2.1,-1.1 -10.8,0.1 -1.4,2.6 -1.7,0.5 0.1,1.2 -0.3,0.2 -2.5,0.5 -1.2,1.6 -0.1,0.7 0.9,0.7 0.2,0.5 -0.4,1 -0.8,1.1 -2.1,1.2 -0.1,1.8 0.2,1.5 -3.9,-0.5 -2.1,0.4 -1.2,1.1 -1.8,-0.1 -0.8,-0.6 -0.5,-0 -1.8,1.3 -0.5,0.8 0.3,1.8 -2.5,3.2 -0.7,0.1 -0.7,-0.5 -0.6,-2.3 -0.4,-0.1 -1.8,1 -1.3,1.2 -1.4,0.4 -0.8,-0.1 -1.1,0.5 -0.4,0.5 -0.1,0.7 -1.2,0.8 -0.4,0 -2.3,-2.3 -0.7,-0.4 -2.9,0.3 -4,-0.3 0.2,1.3 -0.1,0.6 -1.6,1.8 -1.9,0.6 -3.3,2.6 0,0 -28.5,-12.1 -26.4,-14.2 -12.1,-3.1 -23.7,-5.7 -17.9,-7.5 0,0 -0.1,-0.7 0.7,-2.9 1.2,-1.4 4.9,-3.5 2.3,-0.2 0.5,-0.3 1,-1.6 0.1,-1 -1.7,-4.5 0.4,-1.2 1.2,-2.2 1.3,-1.3 0.9,-1.2 0.4,-1 0.3,-1.7 -0.3,-1.3 0.7,-2 0.3,-2.3 0.7,-0.8 3.7,-1.6 2.2,-1.2 1.1,-1 0.4,-1.4 0.8,-0.4 1.4,-0.1 1.6,-0.9 3.5,-2.7 2.4,-0.4 1.5,0.3 4.2,-1.2 1.5,-0.8 1.8,-0.4 3.3,0.4 1.3,-1.6 0.6,-1.4 1.1,-0.6 2.1,0.2 0.6,0.5 1.3,-0.2 1.1,-0.7 1.7,0.1 0.3,0.5 -0,1.2 1.6,1.3 2.8,0.1 0.6,-0.4 0.5,-0.8 -0.1,-0.4 1.2,-4.9 6.7,-37.2 1.2,-2.9 -1,-5 0.1,-0.3 -1.3,-1.1 -1.5,-2.8 -0,-0.5 0.7,-1.4 -0.5,-1.8 -0.4,-0.4 -1.7,-0.6 -3,-2.4 -1.9,-2.3 0.2,-11.5 3.9,-0.3 1.8,-1.2 3.5,-0.9 2.7,1.8 1.2,0.1 1.3,-0.4 -0.5,-1.7 0.3,-1.7 -1.4,-2.1 -0.6,-0.5 -1.1,-0.6 -1.5,0.5 -2.8,-0.6 -3.6,0.1 -0.1,-9.9 1,0 1.3,-0.6 2.3,-0.6 2.8,0.9 19,0.1 -0.5,-0.7 -0.8,-0.1 -0.4,-1.2 0.9,-1.9 1.4,0.4 0.6,1.5 0.9,1.3 0.7,0.3 0.8,0 1.6,-0.6 1.9,-2.1 0.3,-0.8 1.3,-1.2 2.5,-1.4 1.3,0.5 1.2,2.6 1.6,2 0.7,1.3 0.7,1.8 0.2,1.6 -0.5,3.6 0.2,1.8 3.2,-0.8 8.3,7.1 0.8,0.3 2.5,0.2 2.3,-1 1.7,-1.7 2.1,-1.2 2.2,-0.1 0.6,0.3 0.8,1.1 -0,1 -1.1,1.7 0.4,1 0.6,0.3 1.3,-0.7 0.6,-0.9 0.2,-1.3 1,-1.2 0.5,-0.2 1,0.2 0.6,-0.2 0.4,-0.7 0.5,-2.3 0.5,-0.4 1.5,-0.4 2.9,-1.8 1,0.6 0.9,-0.3 1.6,-1 1,-1.6 2.1,-1.2 2,0.6 2.4,-1.6 0.6,-0.8 0.4,-2.7 -0,-1.3 0.8,-0.9 1,-0.4 1.7,-0 1.3,-0.4 2.1,-1.6 1,-0.4 2.3,-0.3 z" fill="#6E4A0E"><title>Amazonas: 1.589</title></path><path d="m 527.8,365.6 -0.4,-0.8 0.7,-1.4 -0,-0.5 -0.5,-1 -4.1,-3 -0.1,-0.5 0.2,-1.5 -0.6,-1.2 -0.7,0.2 -0.2,0.5 -0.3,0.2 -0.2,-0.2 0.5,-4.4 0.8,-3.3 0.8,-0.9 2.5,0.2 1,-0.7 0,-0.4 -0.6,-1 0.2,-2.6 5,-4.2 1.5,-3.1 -0.4,-1.2 -0.8,-1 -0.9,-0.1 -0.7,-0.4 -2.8,-2.5 -2.1,0 -2.2,-0.6 -2.3,-1.1 -2.7,-0.6 -2,-0.1 -1.3,1 -1.5,0.5 -2.6,-0.5 -0.6,0.2 -0.4,-4 -6.5,-6.2 -0.4,-0.2 -4.4,1.2 -1.5,-1.2 -0.5,0.2 -0.9,-0.2 -2.5,-1.2 -2.2,-1.6 -1,0.2 -4.3,-3.6 -1.1,-0.5 -2.7,-0.8 -1.8,0.2 -1.9,0.9 -0.8,1.1 -0.6,0.2 -5.3,-1.5 -0.6,-0.5 -0.3,-1.5 0.1,-0.9 1.3,-2.7 -0.9,-0.5 -2.3,-0.5 -2.2,-0 -1.2,-0.5 -1.8,-0.1 -3.8,1.6 -4.3,3 -0.6,1.1 -3.4,1.9 -2,0.4 -0.9,1.2 -1.8,1.6 -1.4,0.5 -1,-0.1 -1.9,2.6 -1,0.8 -2.1,-0.4 -0.7,0.1 -0.7,1 -1.3,0.9 -0.4,-0.2 1.4,-3.4 -0.5,-2.4 0,0 1.5,-2 0.2,-0.8 -0.2,-1.3 -0.7,-1.7 0.1,-0.7 0.7,-1.4 -0.1,-0.5 -3.2,-2.6 -1.7,-3.5 -0.6,-3.5 0.1,-1.6 1.2,-3.8 1.6,-1 0.2,-0.4 0.1,-0.9 -1.6,-0.8 -0.1,-0.3 0.5,-2.5 1.4,-1.1 -0,-0.4 -2.7,-2.5 0,0 -0,-0.9 1.4,-2.4 -0,-1.1 -0.2,-0.4 -1.5,-0.5 -0.9,-0.7 -0.3,-1.3 0.1,-2.9 0.2,-0.8 1.9,-1.7 1.1,-0.4 1,-0.7 -0.3,-0.6 -0.6,-0.5 -0.9,-0.3 -1,0.2 -0.3,-0.3 -0.1,-0.5 0.4,-1 2,-0.8 0.6,-0.5 -0,-0.8 -1.9,-1 -3.6,-0.7 -1.9,-2 -0.2,-0.9 0.5,-1.2 1,-0.7 1.5,-3.5 0.9,-0.6 1,-0.3 0.3,-0.4 -1.3,-1.8 0.2,-0.4 3.2,-2.6 3.8,-2 0.6,-0.5 0.2,-1 0.7,-0.7 0,0 2.3,-0 1.4,1.3 0.7,1 0.5,2.2 1.8,2.5 4.2,1.9 1.8,-0.5 2.1,0.2 0.3,-0.2 0.8,-1.4 1.1,-0.4 0.7,-0.9 1.2,-0.9 2.2,-0.8 1.3,0.2 1.5,0.5 1.4,-0.4 3,-2.4 3,-5 0.7,-0.9 0.2,-0.9 0.3,-2.6 -0.1,-1.2 -2.2,-4.4 0.1,-0.9 3.2,-1.6 1.9,-0 1.5,0.5 0.4,0.9 0.3,0.2 2.1,-0.4 1.4,-0.5 1.3,0.4 1.7,1 -0.1,0.7 0.2,0.3 0.8,0.3 3,-0.1 1.5,-0.6 1.7,-0.1 0.8,-1.2 1.5,-1.3 2.7,-0.3 0.8,-0.4 0.8,-1 2.2,0 0.6,0.6 0.3,0.1 1.9,-1.8 -0.1,-2.4 2,-0.4 0.8,0.2 1.1,-0.7 1.5,-2.3 0.5,-1.1 0,0 0.9,0.4 1.2,-0.3 2.2,0.3 2.8,1.4 0.4,0.5 -0.1,2.7 0.7,1.9 2.2,0.9 0.3,2 -0.9,1.7 1.8,0.6 1,-0.2 0.8,-0.9 2.9,-0.9 0.8,-3.6 0.5,-0.9 0.8,-0.2 0.8,0.5 0.6,0.1 2.4,-1 1.1,-1.2 0.2,-0.6 -0.2,-1.4 0.3,-0.2 2.2,-0.5 0.8,-2 1.6,-0.4 2.5,-1.5 0.6,-0.1 1.5,0.6 0.8,1.4 1.4,0.8 2.4,0.8 3,0.4 1.6,1.1 0.5,1.6 0.4,0.3 0.4,-0.1 0.3,-1.8 0.4,-0.4 1,-0 0.5,0.3 0,0.6 -0.6,0.9 0.5,0.8 0.5,0.4 2.1,0.9 0,0.9 1.2,3 0,0 0.5,1.4 1,0.3 0.5,-0.1 1.4,0.8 0.2,0.7 0,0 -0.7,1.2 0.2,2.1 1.3,2.5 2,1.9 0.8,1.1 -0.1,3.1 -0.7,1.6 -0.1,0.9 0.8,2.8 -0.3,0.6 -0.7,0.6 -2.5,1 -1.1,-0.8 -1.7,-0 -0.3,0.3 -0.6,1.6 0,0.8 0.9,1.6 1.1,0.7 0.5,1.5 1.4,1.5 0.1,0.4 -0.1,1.4 -0.3,0.4 0.1,0.4 0.6,0.5 1.9,0.9 0.5,0.7 0.5,0.3 1.6,0.6 2.9,-0.9 0,0 0.6,-0 0.4,0.4 -4.1,8.8 -3.8,5.2 -1,2.3 -5,5.7 -2.5,1.3 -0.9,-0 0.3,-1.4 0.4,-0.1 0.1,-1.1 -0.5,-1.9 -1.9,-0.2 -0.4,-1.3 -0.7,-0.8 -0.4,0.6 -0.5,2.3 -0.5,0.9 -0.6,0.4 -0.6,-0.3 -0.5,-1.7 0.1,-0.3 0.3,-0.1 -0,-0.4 -0.9,1.3 0.9,1.7 0.5,0.2 0.4,-0.1 1.1,0.3 -0.5,1.8 -1.2,1.1 -0.2,1.8 -1.2,1 -0.3,0.7 -0.2,0.8 0.2,0.8 -1.4,-0.4 -0.2,0.4 -0.4,2.5 0.4,-0.7 0.8,0.2 0.2,0.5 -0.2,0.4 0.1,0.6 0.3,0.3 0.3,1 -1,2.5 0.6,3.4 -0.6,0.5 -0.6,-0.2 -0.1,1.1 0.6,0.5 1.2,-1.7 -0.5,-2.2 0.8,-0.6 0.2,0.5 -0.1,1.8 -1,2.6 -0.7,5.4 -0.5,1.8 0.2,2.5 0.8,2.9 0.2,4.5 0.9,6.4 1,3.4 -2.2,6.7 -1.4,6.7 -0.5,1 -0.2,2.9 -1.1,3.7 -0.1,2.3 0.4,4.4 0.9,1.7 -2.2,3 -1.8,0.7 -0.9,0.6 -2.7,3.9 -0.6,2 0,0 -8.1,-5.1 -0.3,-0.5 z m 22.3,-78 -0.2,-1.2 0.7,-0.4 1.1,-1 0.2,-0.6 -0.4,-0.7 0.8,0.1 0.8,1.1 -0.1,0.5 -2.9,2.3 z m -2.5,6.8 -0.6,-0 0,-0.7 0.3,-0.4 -0.8,-0.2 -0.4,-0.4 0.1,-1.1 1.9,-0.1 0.2,0.2 0.1,1.1 -0.7,1.6 z" fill="#A47328"><title>Bahia: 841</title></path><path d="m 574.1,157.1 -4.9,1.6 -2.6,2 -3.3,6.7 -0.8,1.1 -0.9,0.6 -0.7,1.7 0.1,0.7 -1.4,2.4 -1.5,1.5 -0.6,1.1 -1,0.3 -0.8,-0.5 -0.5,0.1 -0.8,0.9 -1.4,2.2 -0.3,2 0.6,0.2 0.7,-0.4 0,0 -0.1,0.5 -0.8,1.1 -1,3 0.5,1.3 -0.7,1.3 -1.1,0.6 -0.2,0.4 -0.1,0.9 0.2,0.4 0.6,0.3 0.3,0.7 -0,1.7 1.2,0.9 0.7,0.1 0.3,1.2 -1.6,3.5 -1.2,1.1 0.2,0.2 0,0 -1.6,0.5 -1.1,0.8 -1.5,2.3 -1.6,0.1 -0.6,-1.6 -0.8,-0.6 -1.4,-0.5 -1,-1.1 -0.5,-1 -1.8,-0.8 -2.9,-1.9 -3.1,-0.4 -1.3,0.1 -2.1,0.8 -1.6,0.2 -0.9,-0.2 -4.9,-0.2 0,0 0.1,-1.3 -0.7,-0.7 -0.1,-1 1.1,-3.1 1.5,-2.2 0,-0.7 -0.8,-1.2 -2.6,-0.5 -1.3,-0.7 -1,-2.7 -1.1,-5.2 -0.8,-2.6 0.2,-0.5 -0.9,-8.2 -0.1,-0.4 -0.9,-0.7 0.8,-0.6 0.6,-1.6 -0.6,-3 -1,-2 0.5,-1.6 -0.8,-3.9 0.7,-1.4 0,-0.8 -1.4,-1.6 -0.4,-1.7 -3.1,-6.4 -1.8,-4.7 -0.3,-1.3 0.2,-1.5 1.6,-2 1.1,-1.9 0.1,-0.8 0,0 0.2,-0.1 -0,-0.6 -0.4,-0.7 0.7,-0.8 6.7,-0.2 2.9,-0.4 2.1,-0.7 7.4,0.8 2.1,1.1 1.9,1.5 4.1,2.2 1.5,0.5 4.8,3 1.2,0.2 2.2,2.3 3,2.1 2.6,0.7 2.4,2.9 1.2,0.6 3,3.8 4.2,3.1 1.5,2 1,1 1.5,0.8 1.1,0 2.4,0.9 0.8,0.7 z" fill="#A47328"><title>Ceará: 1.268</title></path><path d="m 417,334.1 -14.7,-0 -0.5,-3.3 0.9,-1.8 0.4,-3.7 11.9,0 1.8,2 0.1,2.2 -0.6,1.2 -0.2,2.4 z" fill="#F0E4CC"><title>Distrito Federal: 34</title></path><path d="m 501.9,411.6 -0.3,-0.1 0.4,-2.3 0.6,-1.3 -0.6,-3.1 0.2,-0.4 1.7,-2.1 5.2,0 0.6,-0.3 1,-3.2 1.1,-1.3 0.9,-2.3 0.2,-1.7 0.3,-0.4 1.2,-0.9 1.7,-2.1 0.5,-3 -0.3,-2.4 -1.3,-2.8 -1.1,-1.3 -0.5,-0.1 -0.5,0.3 -0.8,-0.3 -0.5,-0.7 0.4,-0.6 1.5,-0.1 0.8,0.3 1,0 0.9,-0.2 0.3,-0.4 -0.2,-1.7 -1.3,-0.3 -0.2,-0.4 0.3,-1.5 0,-1.9 -0.5,-0.7 -1.3,-0.7 -0.3,-0.7 1.2,-1.9 2.2,-1.3 0.3,-0 1.1,0.7 1.1,0.1 0,-0.8 -1.7,-2.3 1.3,0.1 2.2,-0.3 0.8,-0.6 1.1,-0.3 1.6,-0.1 2.5,0.8 0.9,0.6 0,0 0,0 0,0 0.3,0.5 8.1,5.1 0,0 -0.9,3.4 -0.3,2.9 0.1,3.6 0.7,6.2 -0.3,2.5 -1.5,3.2 -2.8,1.4 -0.6,0.6 -1.7,3.3 -1,3.8 -0.8,1.5 -0.8,-0.7 -0.9,-0.1 -0.3,1.3 1.4,0.5 -1.9,4.2 -3.5,3.8 -0.2,-0.3 -1.9,0.7 -0.8,1.2 -0.1,1.4 -0.4,1.2 -1.6,2 -0.3,1.1 0,0 -1.6,-1.1 -3,0.4 -4.3,-1 -2.5,-1.1 -0.7,-4.7 z" fill="#C39A55"><title>Espírito Santo: 328</title></path><path d="m 417,334.1 -0.9,-1 0.2,-2.4 0.6,-1.2 -0.1,-2.2 -1.8,-2 -11.9,-0 -0.4,3.7 -0.9,1.8 0.5,3.3 14.7,0 0,0 0,0 0,0 -0.5,1.5 0.3,1.6 -0.7,1.6 -1,1.2 -0.4,1.5 0.8,1.2 0.8,0.3 1.4,1 1.6,4.6 0,0.6 -2.3,2.7 -3.2,3 -0.4,2.1 1.1,1.1 0.9,-0.5 1.6,0.6 0.5,0.6 0.2,1 -0.2,0.7 -0.7,0.9 -0.5,1.9 1.2,3.5 -3.1,2.1 -1.2,0.2 -0.9,0.9 -0.5,1.1 -4.9,2.7 -0.7,-0.8 -4.3,-1.9 -0.6,0.5 -0.6,0.1 -1.8,0 -1.5,-0.3 -3.9,0.2 -2,-0.9 -4.1,2.6 -2.9,2.9 -0.3,0 -1.3,-1.4 -1.5,-0.3 -3.2,1.6 -3.7,-0.6 -2.5,1 -2.2,0.5 -1.4,2.1 -1.2,2.5 0.1,1 -0.8,1.3 -0.8,0.3 -0.8,-0.2 -0.5,0.1 -0.9,0.7 -1.6,2.1 -0.6,1.9 0.6,0.6 -0,0.3 -0.4,0.2 -0.9,-0.5 0,0 -0.2,-0.5 -2.7,-2.2 -3.1,-0.6 -1.6,-1.6 -1.9,-0.4 -1.5,-0 -3.4,-1.3 -0.7,-0.8 -3.1,-1.6 -0.7,-0.6 -1.4,-0.7 -1.1,-0.2 -2.7,-1.7 -2.8,0.2 -3.8,-0.7 -0.1,-0.3 0.3,-0.8 0.6,-1.2 1.3,-1.8 -0.1,-0.4 -2.2,-0.9 -1.1,0.7 -0.7,-0.2 -0.3,-0.4 -0.2,-1.1 0.3,-2.6 -0.2,-1.8 0,0 -0.9,-2.2 -0.2,-3.4 -1.4,-2.2 -0.2,-0.7 0.4,-3.4 2.5,-3.9 0.4,-2.9 0.7,-0.8 2,-0.8 1.9,-1.8 1.2,-2 0.3,-1.9 0.5,-1 1.3,-1 0.8,-1.4 0.1,-1.5 1.8,-1 1.4,-2.6 2.6,-0.1 2.7,-0.9 0.3,-0.3 2,-4.2 0.7,-1 0.6,-4.1 0.4,-0.7 1.9,-1.9 1.6,-1 1.1,-0.3 1.2,0.7 1.2,-0.7 1.4,-1.4 0.8,-2.9 1.2,-2.9 -0,-0.8 -0.5,-1.1 0.6,-2.7 1.6,-3.1 -0.1,-5.2 1.2,-0.8 1,-2.6 2,-3.2 0.4,-1.1 -0.2,-2.7 0.3,-0.9 1,-0.9 0.3,-1.1 -0.1,-0.6 0,0 0.3,-0.5 0.2,-1.9 0.7,-1.2 1.8,-2.1 0.6,-0.3 -0,1.7 -1.2,1.9 -0.5,2.3 2.4,0.4 2.2,1 3.9,0.4 3.1,1.7 4.1,1.4 0.6,-0.2 1.6,-5.9 1.5,-2.4 1.2,-1 1.1,1.3 1,1.9 1.1,3.7 0.6,3.1 1.1,0.1 0.8,-0.8 0.3,-1 0.6,-0.5 2.8,0.3 4.5,-0.5 0.2,0.7 -0.6,1.6 3.1,1.5 3.4,0.7 0.7,-0.1 0.5,-3.3 0.6,0 1.5,2.6 0.5,0.2 1.8,-0.9 2.5,-2.1 4.5,-1 1.6,0 2.6,-1.1 1.7,-1.3 5.4,-1.4 0,0 2.7,2.5 0,0.4 -1.4,1.1 -0.5,2.5 0.1,0.3 1.6,0.8 -0.1,0.9 -0.2,0.4 -1.6,1 -1.2,3.8 -0.1,1.6 0.6,3.5 1.7,3.5 3.2,2.6 0.1,0.5 -0.7,1.4 -0.1,0.7 0.7,1.7 0.2,1.3 -0.2,0.8 -1.5,2 0,0 -1,1 -3.2,-0.3 -0.9,-1.8 -2.4,-1.5 -1.2,1.5 0.6,3.8 -0.6,0.5 -0.4,0.1 -2.8,-1.1 -1.2,0.2 -0.4,0.3 -0.7,3.2 0.7,0.1 0.5,1.2 -0.6,0.9 -0.7,0.7 0,1.9 0.4,0.6 0.5,0.2 0.7,4.3 -0.5,0.5 -3.4,0.9 -2.3,1.5 z" fill="#C39A55"><title>Goiás: 410</title></path><path d="m 458.8,129.2 -0,0.3 -2,2.1 -0.4,0.2 -0,1.4 2,-1.7 0.7,-1.2 2.1,-1.6 0.9,-1.1 1,-6.3 1.1,-0.7 1.1,-0.1 1.7,-0.9 0.7,-0.1 0.5,0.1 0.1,1.6 -0.2,0.5 -1.4,1.9 -3.2,1.8 -0,0.7 0.7,0.1 0.5,-0.8 1.1,-0.3 0.2,0.8 -0.6,0.5 0.2,0.3 4.2,-5 0.9,0.3 2.6,-0.9 4,0.4 -0.5,-2.4 0.6,-0.2 2.4,0.1 1.8,0.4 2.6,1.1 1,0.1 2.1,1.4 1.4,0 1.3,1.3 1.9,1.3 2.5,0.6 1.2,-0.2 0.6,0.8 0.3,0.1 1.6,-0.1 2.5,0.7 0.3,-0.9 -0.7,-0.5 1.7,-0.4 0.6,0.1 -0.1,0.4 0,0 -0.5,1.4 0.2,0.7 0.6,0.5 -0.4,1.5 -1.8,2.3 -4.1,4 -3.3,0.5 -0.8,-0.2 -2.9,3.4 0,1.8 -0.9,1.8 -1.9,1.9 -0.8,2 -0.6,0.2 -0.8,1.1 0.4,1.9 1.2,0.8 0.4,1.3 -0.3,1.5 -1.1,2.9 1.6,2.8 0.6,3 -0.1,2.4 -0.2,0.6 -4.1,4.4 -0.2,2.5 0.1,2.1 0.5,2.3 1.8,2 1.6,0.9 0.2,0.5 0.1,0.8 -0.4,2.2 -0.3,0.4 -0.1,1.2 -0.5,1.5 -1.2,1.3 -2.3,0.3 -0.7,-0.3 -0.8,0 -2.4,0.9 -1.5,0.1 -2.5,-1.8 -1,-0.2 -1.5,0.2 -1,0.6 -1.1,0.3 -0.2,-0.3 -0.8,0.2 -0.5,0.2 -1.9,1.9 0,0.5 -0.6,0.9 -2,2 -2.3,0.9 -2.9,2.6 -1.3,0.5 -1.1,0 -1.7,1.5 -1.1,0.4 -2.6,0.3 -2.7,0.8 -2.1,1.9 -1,3 -0.4,3 -0.6,2.3 -1.4,2.7 -0.3,0.2 -0.3,0.8 -0.1,1.5 -1.2,2.5 -1.7,1.4 -0.7,2 0.7,1.9 0.5,3.2 1.7,3.1 -0,0.5 -0.8,1.4 -0.1,6.4 -1.1,2.5 -0.3,1.1 -0.1,1.9 0,0 -1.3,-0.7 -0.6,-0.8 -0.8,-0.5 -1,-0.3 -1.8,0.2 -0.7,-0.2 -1.4,-2 -1,-2.9 -2.1,-1.6 -0.1,-1.6 1.6,-1.8 -0.1,-0.5 -3.9,-1.9 -0.6,-1.1 -0.1,-1.7 -0.8,-1.6 -0.9,-0.7 -2.1,-0.3 -0.2,-0.4 0.3,-0.7 2.6,-2.5 -0.4,-1.3 0.7,-2.7 0.7,-1.4 0.6,-0.6 1.3,-0.5 3.4,-0.3 -0.4,-1.4 0.6,-3.2 -0.1,-1.8 -1.8,-1.2 -4.3,0.9 -2.1,1.3 -2.3,-3 -0.9,-0.8 -3,-4.2 -0.9,0.1 -0.8,-1.4 0.6,-1.2 -0.1,-0.9 -0.2,-0.3 -1.4,-0.2 -0.4,0.3 -1.9,-1.3 0.2,-0.7 1.8,-0.7 1.8,-2 0.2,-1.6 -0.3,-1 0.3,-2.4 1.8,-6.2 0,-0.4 -0.7,-1.1 -0.2,-1.1 0.2,-3.7 -0.6,-1.5 -0.5,-3.5 -0.8,-1 -3.4,-1.4 -1.2,-0 -0.3,-0.3 -0.1,-1 -0.6,-0.7 -1.7,-0.3 -1,0.5 -1.4,-0.1 -2.8,-1.5 -0.9,-0.1 -2,0.5 -2.6,1.9 -0.5,0.6 0,0 -0.5,-0.1 14.7,-11.8 2.4,0.2 1.2,-0.9 1.6,-2.2 0.4,-1.1 1.6,-1.2 0.6,-2.9 1.1,-0.5 2.4,-2.3 0.5,-1.2 0.3,-1.9 1.6,-4.7 2,-1.5 1.5,-1.8 0.8,-1.4 0.5,-1.3 -0.2,-1.8 0.8,-0.8 -1,-1.6 3.7,-3.1 -0.1,-1.6 0.5,-2.4 1.7,-1.6 0.4,-0.7 0.9,-3 0.1,-1.6 -0.4,-0.5 -1,0.2 -0.3,-0.5 0.1,-0.6 1.1,-0.1 0.6,-0.7 0.7,-4.4 -0.2,-1.4 0.5,-1 0.8,-0.5 0,0 0.6,0 0.2,-0.2 -0.1,-0.5 0.3,-0.7 0.6,-0.5 1.3,1 0.5,1.8 1.2,0.1 0.8,-1.4 0.6,2.9 1,0 0.3,-0.5 0.1,-0.9 0.8,-0 1.7,0.5 0.5,0.7 -1.4,1.7 0.7,0.7 0,0.6 1.2,-2 0.5,-1.5 0.5,0 0.4,1 0,0.6 -0.9,0.9 -0.3,1 0.1,2.7 0.3,0.3 0.5,0.1 0.6,-0.1 1,-0.9 -0.5,-1 0.1,-0.6 1.3,-1.4 1.1,-0.2 2.1,0.6 1.5,-1.1 0.1,0.9 -0.4,0.2 -1.1,1.5 0.6,0.6 0.1,-0.4 1.2,-0.6 0.6,0.8 -0.1,1.2 1.6,1.8 0.9,-0.4 1.6,0.7 0.8,2.4 -0.1,0.9 -2.2,2.7 -0.4,0.9 0.1,0.7 0.6,-1 1.8,-1.7 0.8,-0 0.9,0.8 0.5,1.9 -0.3,1.2 -1,0.2 -1,0.9 -1.2,1.5 0.1,0.8 -1.2,2.4 -0.6,3.5 0.2,0.3 0.9,0.2 z m 0.5,0.5 -0.1,-0.8 0.5,-1.5 -0.4,-1.1 0.1,-0.7 0.9,-1.2 0.6,-0.2 0.1,2.4 -0.2,1.3 -0.8,0.6 -0.7,1.2 z m -6.3,-25.8 -0.4,-0.5 -0.1,-0.6 0.8,-1.1 0.8,-0 0.7,0.4 0.1,0.3 -0.2,0.4 -1.7,1.1 z m 3.5,4.2 -0.3,-0.3 0.1,-0.5 1.1,-0.9 0.5,0.1 0.5,0.8 -0.1,0.6 -0.4,-0.2 -1.3,0.4 z m -14.2,-4.8 -0.2,-0.1 0.9,-3.6 0.3,0.1 0,0.2 -0.4,3.1 -0.7,0.2 z" fill="#DDBF8A"><title>Maranhão: 185</title></path><path d="m 207.2,296.3 1.5,-1.4 4.1,-2.6 0.5,-2.5 1.4,-3.8 0.9,-1.1 1.6,-0.5 0.4,-0.4 0.6,-0.8 0.5,-2.2 1.7,-2 0.6,-2.2 0.1,-1.7 -0.6,-1.5 0,-2 -1.5,-3.3 -0.9,0 -0.6,-0.5 -0.4,-3.2 0.1,-1.3 1.4,-1.1 1.4,-1.8 0.2,-0.8 -1.4,-3.6 -1.1,-0.4 -1.1,-0.1 -3.5,0.1 -1.2,-1.1 0.2,-0.6 -17.2,-0.1 0.9,-9 -1.5,-2.8 -0.3,-1.8 0,-0.8 1,-3.5 -0.4,-1.9 0.9,-1.7 -0.8,-2.3 -0.1,-1.4 -0.3,-0.6 -0.8,-0.5 -0.1,-0.3 1.3,-5 0.8,-1.4 -0.6,-1.2 -1.4,-1 0,0 47.9,-0.3 1.2,-0.7 1.2,-5.2 1.4,-4.2 -0.5,-1.9 -0.7,-1.4 -0.1,-0.8 0.4,-0.8 0.9,-0.6 1.2,-1.8 0.3,-1 -0.3,-0.8 0.1,-0.8 0.2,-0.6 1.2,-1.2 0,0 1.2,1.1 2.5,4.1 0.4,1.8 1.4,4 1.3,1.9 0.8,1.6 -0.2,2.4 0.5,2.4 0.7,2.2 1.5,1.1 3,2.8 3.4,1.7 0.2,0.9 -0,1.1 0.2,0.5 0.9,0.4 0.8,-0.2 1.6,0.5 0.5,0.7 0.2,1.1 0.3,0.3 1.4,-0.5 3.7,1.5 34,2.4 63,3.5 0,0 -0.7,1 -0.6,1.9 -1.1,1.2 -0.4,3.1 -0.4,0.8 -0.4,0.3 -1.9,5.3 -0.5,3 -0,3 -1.9,6 0.1,0.9 1.4,1.3 -0.2,0.9 -0.8,0.9 -0.1,0.5 1.1,2.2 -0.5,3.3 0,1.6 0.5,0.6 0.4,3 -0.7,2.8 1,3.3 1,0.5 0.8,0 0,0 0.1,0.6 -0.3,1.1 -1,0.9 -0.3,0.9 0.2,2.7 -0.4,1.1 -2,3.2 -1,2.6 -1.2,0.8 0.1,5.2 -1.6,3.1 -0.6,2.7 0.5,1.1 0,0.8 -1.2,2.9 -0.8,2.9 -1.4,1.4 -1.2,0.7 -1.2,-0.7 -1.1,0.3 -1.6,1 -1.9,1.9 -0.4,0.7 -0.6,4.1 -0.7,1 -2,4.2 -0.3,0.3 -2.7,0.9 -2.6,0.1 -1.4,2.6 -1.8,1 -0.1,1.5 -0.8,1.4 -1.3,1 -0.5,1 -0.3,1.9 -1.2,2 -1.9,1.8 -2,0.8 -0.7,0.8 -0.4,2.9 -2.5,3.9 -0.4,3.4 0.2,0.7 1.4,2.2 0.2,3.4 0.9,2.2 0,0 -1.6,0.3 -1.2,-0.6 -0.9,-0.1 -2.7,0.1 -0.6,0.6 -4.6,-0.3 -1.7,-1.3 -1.3,-0.1 -0.1,-0.5 0.2,-0.5 1.7,-2.8 1.8,-0.7 1.2,-6.6 -1.3,0.1 -5.6,6 -1,-0.1 -2.1,0.9 -1,-0 -0.2,-0.2 -0.3,-1.4 -1.6,-1 -2.4,-0.1 -1.4,0.6 -0.5,0.8 -1.3,0.8 -4.5,0.6 -1.2,-0.6 -1.3,-1.1 -3,-1.2 -0.8,-1 -0.3,-0.9 -0.7,-0.3 -2.6,-0.5 -2.8,-1.2 -0.8,-1.1 -1.3,-0.2 -2,0.5 -1.4,1.2 -1.7,0.5 -0.8,-0.3 -1.6,0.2 -2.6,-0 -1.4,1.4 -0.1,1.2 -2,3 -2,2 -5.6,2 -2.1,-1.5 -1,-1.1 -0.7,-0.2 0,0 -0.7,-0.7 -0.3,-0.8 0.5,-0.7 -2.4,-2.1 -1.3,0.6 -0.5,-0.1 -1.2,-0.7 -0.5,-0.7 -2,-1.4 -1.9,-0.8 -0.3,-0.3 -0.3,-1.1 -0.2,-2.9 -0.6,-1.8 -0.2,-3.7 0.9,-1.6 1.1,-1.1 0.3,-1.8 -0.1,-1.9 -1,0.1 -0.4,0.6 -0.4,0.2 -26.9,-1.1 -1.1,-12.7 -5.4,-6.1 4.9,-0.1 -0.3,-7.5 -2.6,-5.3 -0.5,-2 0.3,-1.1 0.6,-0.6 0.7,-1.3 -1.4,-2.9 -3.1,-1 z" fill="#A47328"><title>Mato Grosso: 812</title></path><path d="m 359.2,400.1 -0.4,2.5 -0.3,0.4 -1.5,0.8 -1.3,0 -0.5,0.2 -1.2,1 -2,2.7 -0.7,0.7 -1,0.3 -0.6,1.7 -0.2,2.9 -2.6,3.6 -1,0.5 -0.2,0.4 0.3,1.9 -0.1,0.9 -1.2,2.3 -2,2.3 0.3,0.8 -0.3,1.2 -1.4,1 -0.4,1.2 -1.7,1.7 -1.3,2.4 -1.9,1.9 -7.6,4.5 -1.3,1.1 -0.7,1.5 -0.8,1.1 0,0 -5.4,2.3 -1.1,0.8 -0.9,2.3 0,1.1 -1.4,3.6 -0.7,0.7 -1.7,1 -1.1,0.3 -0.3,0.3 -1.6,7.9 -0.4,0.8 -2.4,1.6 0,0 -2.5,-2.3 -3.4,-1.9 -4,2 -0.7,0.8 -1.7,0.5 -2.6,0.4 -2.4,-0.5 -1,-0.7 -0.5,-4.3 -0.3,-0.7 -0.9,-0.9 -0.2,-2.5 0.5,-1.3 -0.6,-0.8 -0.1,-0.4 0,-2.9 -0.9,-2 -0.6,-2.7 -0.1,-0.7 0.6,-1.4 0,-1.6 -1.6,-1.1 -0.4,-0.8 -0.2,-2.2 -1.6,-1.8 -2.2,-0.3 -1.5,0.3 -1.8,-0.3 -2.5,-2 -0.6,-1.5 -1.5,0.3 -2.2,2.7 -1,-0.6 -1.7,0.8 -1.1,0.2 -1.7,-0.7 -2.6,-0.5 -3.5,0.2 -3.7,-0.7 -0.5,-0.9 -2,-0.1 -0.9,0.5 -2.5,-0.9 0.9,-7.3 -0.4,-2.4 0.6,-1.4 1,-1.5 0.6,-6 -0.7,-2.3 -0.1,-1.7 -0.8,-1 -0.4,-0.1 -0.5,0.7 -0.6,-3.3 -0.8,-1.9 -1.2,-2 -0.3,-1.8 4,-2.3 0.8,-0.9 -4.2,-3.9 5.4,-11.4 1.1,-0.1 -0.3,-2.1 -0.7,-0.1 3.2,-10.3 0.7,-1.2 -3.1,-5.8 0,-1.9 0,0 0.7,0.2 1,1.1 2.1,1.5 5.6,-2 2,-2 2,-3 0.1,-1.2 1.4,-1.4 2.6,0 1.6,-0.2 0.8,0.3 1.7,-0.5 1.4,-1.2 2,-0.5 1.3,0.2 0.8,1.1 2.8,1.2 2.6,0.5 0.7,0.3 0.3,0.9 0.8,1 3,1.2 1.3,1.1 1.2,0.6 4.5,-0.6 1.3,-0.8 0.5,-0.8 1.4,-0.6 2.4,0.1 1.6,1 0.3,1.4 0.2,0.2 1,0 2.1,-0.9 1,0.1 5.6,-6 1.3,-0.1 -1.2,6.6 -1.8,0.7 -1.7,2.8 -0.2,0.5 0.1,0.5 1.3,0.1 1.7,1.3 4.6,0.3 0.6,-0.6 2.7,-0.1 0.9,0.1 1.2,0.6 1.6,-0.3 0,0 0.2,1.8 -0.3,2.6 0.2,1.1 0.3,0.4 0.7,0.2 1.1,-0.7 2.2,0.9 0.1,0.4 -1.3,1.8 -0.6,1.2 -0.3,0.8 0.1,0.3 3.8,0.7 2.8,-0.2 2.7,1.7 1.1,0.2 1.4,0.7 0.7,0.6 3.1,1.6 0.7,0.8 3.4,1.3 1.5,0 1.9,0.4 1.6,1.6 3.1,0.6 2.7,2.2 0.2,0.5 0,0 -0.6,0.2 -1,4.2 0.6,3.2 z" fill="#A47328"><title>Mato Grosso do Sul: 953</title></path><path d="m 527.8,365.6 -0.9,-0.6 -2.5,-0.8 -1.6,0.1 -1.1,0.3 -0.8,0.6 -2.2,0.3 -1.3,-0.1 1.7,2.3 -0,0.8 -1.1,-0.1 -1.1,-0.7 -0.3,0 -2.2,1.3 -1.2,1.9 0.3,0.7 1.3,0.7 0.5,0.7 -0,1.9 -0.3,1.5 0.2,0.4 1.3,0.3 0.2,1.7 -0.3,0.4 -0.9,0.2 -1,-0 -0.8,-0.3 -1.5,0.1 -0.4,0.6 0.5,0.7 0.8,0.3 0.5,-0.3 0.5,0.1 1.1,1.3 1.3,2.8 0.3,2.4 -0.5,3 -1.7,2.1 -1.2,0.9 -0.3,0.4 -0.2,1.7 -0.9,2.3 -1.1,1.3 -1,3.2 -0.6,0.3 -5.2,-0 -1.7,2.1 -0.2,0.4 0.6,3.1 -0.6,1.3 -0.4,2.3 0.3,0.1 0,0 -2.5,2.4 -1.2,0.3 -0.6,0.5 0.7,0.7 -2.4,6 -1.9,3.7 -0.1,0.8 1.4,0.1 0.3,0.6 -0.2,0.5 -2.5,1 -9.5,4.5 -1.4,0.2 0,-0.5 -0.5,-0.2 -2.5,-0.3 -0.6,0.1 -1.6,0.9 -1.2,0.2 -3.2,0.1 -0.4,-0.3 -0.5,0.1 -4.1,1.8 -1.1,0.8 -1.7,0.8 -0.5,-0.3 -2.6,0.2 -2.9,1.3 -2.4,0.7 -0.7,0.5 0,0 -1.2,0.7 -2.2,0.2 -1.9,1 -1.2,1.2 -1.8,0.7 -2.4,0.2 -2.3,-0.1 -0,-0.5 0.3,-0.5 -0.1,-0.3 -1.2,0.3 -0.2,2.3 0.2,0.2 -0.1,0.8 -0.8,1 -1.3,0.3 -0.6,-0.4 -3.6,1 -0.2,-0.5 -2,0.2 -1.1,-0.2 -2,-3.3 1.2,-0.7 -0.5,-1.7 -1.8,-0.8 -1.8,-1.2 -0.7,-1.6 0.5,-1.6 0.2,-3.5 -0.3,-2.9 1.9,-2.7 0.7,-2.2 0.1,-1.3 -0.2,-0.4 -3.7,-1.3 -1,0.1 -0.3,0.4 -0.8,0.3 -1.6,0.1 0,-0.8 -0.8,-2 -1.3,-1.8 -0.4,-2.2 -0.3,-0.6 -0.8,-0.7 0.2,-1.9 1.5,-2 0.1,-0.6 -0.4,-1.6 -1.9,-1.2 -0.6,-0.6 0.3,-2.4 0.6,-1 -0.2,-1 -3.3,-3.4 -1.3,0.3 -0.8,0.6 -1.6,-0.8 -2.4,0.1 -0.3,0.6 0.2,0.5 -0.4,1 -2.8,0.7 -1.1,-0.4 -1.5,-1.4 -1,1.2 -8.2,0.7 -0.5,0.5 -0.5,1.2 0.3,2.5 -0.4,0.4 -1.2,-0.5 -0,-2.8 -0.2,-1 -0.4,-0.4 -0.6,-0.1 -0.3,0.2 -0.4,1.1 -0.7,0.9 -0.5,0.3 -0.6,-0 -1.2,-2.1 -0.3,-1.4 0.1,-0.9 -1.7,-0.8 -2.2,-1.4 -2,0.6 -1.6,-0.2 -1.7,0.3 -4.3,-1 -2.5,-0.1 -1.7,-1.6 -0.8,-0.1 -1.5,0.6 -1.4,1.7 -1.9,0.4 -2.1,1.1 -1.2,1.1 0,0 0.3,-2.6 -0.6,-3.2 1,-4.2 0.6,-0.2 0,0 0.9,0.5 0.4,-0.2 0,-0.3 -0.6,-0.6 0.6,-1.9 1.6,-2.1 0.9,-0.7 0.5,-0.1 0.8,0.2 0.8,-0.3 0.8,-1.3 -0.1,-1 1.2,-2.5 1.4,-2.1 2.2,-0.5 2.5,-1 3.7,0.6 3.2,-1.6 1.5,0.3 1.3,1.4 0.3,0 2.9,-2.9 4.1,-2.6 2,0.9 3.9,-0.2 1.5,0.3 1.8,-0 0.6,-0.1 0.6,-0.5 4.3,1.9 0.7,0.8 4.9,-2.7 0.5,-1.1 0.9,-0.9 1.2,-0.2 3.1,-2.1 -1.2,-3.5 0.5,-1.9 0.7,-0.9 0.2,-0.7 -0.2,-1 -0.5,-0.6 -1.6,-0.6 -0.9,0.5 -1.1,-1.1 0.4,-2.1 3.2,-3 2.3,-2.7 0,-0.6 -1.6,-4.6 -1.4,-1 -0.8,-0.3 -0.8,-1.2 0.4,-1.5 1,-1.2 0.7,-1.6 -0.3,-1.6 0.5,-1.5 1.3,-0.1 2.3,-1.5 3.4,-0.9 0.5,-0.5 -0.7,-4.3 -0.5,-0.2 -0.4,-0.6 -0,-1.9 0.7,-0.7 0.6,-0.9 -0.5,-1.2 -0.7,-0.1 0.7,-3.2 0.4,-0.3 1.2,-0.2 2.8,1.1 0.4,-0.1 0.6,-0.5 -0.6,-3.8 1.2,-1.5 2.4,1.5 0.9,1.8 3.2,0.3 1,-1 0,0 0.5,2.4 -1.4,3.4 0.4,0.2 1.3,-0.9 0.7,-1 0.7,-0.1 2.1,0.4 1,-0.8 1.9,-2.6 1,0.1 1.4,-0.5 1.8,-1.6 0.9,-1.2 2,-0.4 3.4,-1.9 0.6,-1.1 4.3,-3 3.8,-1.6 1.8,0.1 1.2,0.5 2.2,0 2.3,0.5 0.8,0.5 -1.3,2.7 -0.1,0.9 0.3,1.5 0.6,0.5 5.3,1.5 0.6,-0.2 0.8,-1.1 1.9,-0.9 1.8,-0.3 2.7,0.8 1.1,0.5 4.3,3.6 1,-0.2 2.2,1.6 2.5,1.2 0.9,0.2 0.5,-0.2 1.5,1.2 4.4,-1.2 0.4,0.2 6.5,6.2 0.4,4 0.6,-0.2 2.6,0.5 1.5,-0.5 1.3,-1 2,0.1 2.7,0.6 2.3,1.1 2.2,0.6 2.1,-0 2.8,2.5 0.7,0.4 0.9,0.1 0.8,1 0.4,1.2 -1.5,3.1 -5,4.2 -0.1,2.6 0.6,1 0,0.4 -1,0.7 -2.5,-0.2 -0.8,0.9 -0.8,3.3 -0.5,4.4 0.2,0.2 0.3,-0.2 0.2,-0.5 0.6,-0.2 0.6,1.2 -0.2,1.5 0.1,0.5 4.1,3.1 0.5,1 0,0.5 -0.7,1.4 z" fill="#C39A55"><title>Minas Gerais: 509</title></path><path d="m 371.3,235.5 -63,-3.5 -34,-2.4 -3.7,-1.5 -1.4,0.5 -0.3,-0.3 -0.2,-1.1 -0.6,-0.7 -1.6,-0.5 -0.8,0.2 -0.9,-0.4 -0.2,-0.5 0,-1.1 -0.2,-0.9 -3.4,-1.7 -3,-2.8 -1.5,-1.1 -0.7,-2.2 -0.5,-2.4 0.2,-2.4 -0.8,-1.6 -1.3,-1.9 -1.4,-4 -0.4,-1.8 -2.5,-4.1 -1.2,-1.1 0,0 -0.6,-0.6 -0.1,-2 -0.6,-1.3 -1.6,-1.6 -1.1,-0.6 -0.4,-0.6 -0.8,-2.3 0,-1.1 0.6,-1 1.4,-1.1 0.8,-1.3 29.9,-64.2 -1.8,-1.7 0.1,-0.8 -0.2,-0.5 -1.4,0.3 -0.8,0.6 -1.9,-0.8 -1.1,-2.2 -2.7,-1.4 -1.3,-1.3 -0.1,-0.6 -1.3,-0.8 -1.4,-0.1 -2.2,-0.7 -2.4,-1.3 -1.9,-0.7 -1.4,-1.1 -0.6,-0.9 -4.6,-2.5 -4.6,-3.8 -0.3,-0.4 -0,-0.9 -0.6,-1.8 -1.8,-1.2 -0.7,0.2 -0.4,-0.2 -1.8,-2 0.1,-2.1 0.3,-0.7 -0.2,-0.4 -1.7,-0.8 -0.2,-0.7 -0.2,-2.3 0.4,-1.4 -0.4,-4.9 0,0 -1.6,-17 0,0 0.8,0.3 0.4,0.6 -0,0.5 0.5,0.4 0.9,0.3 1.4,-0.7 0.5,-0.8 2.7,0.2 0.8,-1.1 -0.5,-1.8 1.8,-0.4 1.4,-1.6 2.6,1 1.9,0 0.5,-1.5 3.3,-1.6 2,0.4 1.2,-0.1 0.5,-0.2 1.2,-1.5 0.4,-1.4 1.5,-1.1 0.9,-0.1 0.7,0.5 2.1,-1.1 0.4,0.1 0.4,1 0.7,0.5 2,0.5 1.6,0.2 0.6,-0.6 1.7,-0.4 0.8,0.3 0.8,-0 0.9,-0.3 2.2,0.3 4.7,1.4 1,-0.1 1,-0.9 -0,-2.3 -2.1,-2.5 -1.2,-0.6 0.5,-1.7 1.3,-1.4 0.3,-1.1 0.3,-0.2 0.7,0.2 0.8,0.8 2.4,1.1 11.6,-2.3 1.6,1.7 1,0.1 0.4,-0.3 0,0 0.6,0.6 0.4,2.3 -0.6,1.3 -0.2,4.5 0.2,1.4 0.3,0.5 1.2,0 1.1,-0.3 3.4,0.4 1.3,0.5 1.9,1.1 0.7,0.8 0.5,1.3 1.2,0.1 1.1,0.8 0.8,1 0.8,0.3 1.3,-0.1 0.4,-0.4 0.9,-0.1 2.8,2.7 0.7,-0 0.5,1.2 -0.7,0.2 -0.2,0.7 0.8,2.8 2,2.3 2.6,0.7 0.2,0.3 -0.4,3.1 0.2,2.1 0.7,1.5 0.6,0.6 0.6,1.8 -0.1,1.6 1.5,3.5 0.8,0.2 0.8,-0.4 2.9,3.3 -0.1,2.4 0.4,0.9 0.9,0.2 0.3,0.5 0.3,1.6 -0.2,0.7 0.1,1.3 1.9,1.4 0.4,1.5 1.4,1 2.8,0.7 1.3,-0.1 0.8,-0.3 0.9,0.1 0,0 -0.5,0.7 0.3,1.6 -0.2,0.5 -1.3,1.1 -1.4,0.2 -0.5,-0.2 -0.8,-0.8 -0.7,-0.1 -3.4,1.6 -0.4,0.5 -1.6,0.7 -0.6,-0 -1.6,0.6 0,0.6 6.5,-1.1 0.9,0.7 0.1,0.5 0,0.7 -0.6,0.5 0.3,0.4 0.6,-0.2 0.9,-1 1,-0 0.5,-0.3 0.6,0.1 1.1,-0.4 1.1,-0.6 3.3,-2.3 1.5,-0.3 1.8,-0.8 3.2,-1.8 0.5,-1 0.7,-0.5 2.1,-1 0.7,-0.7 -0.2,-0.7 0.2,-0.4 1.1,-0.3 1.1,0.1 0.4,0.2 0.4,3.8 -0.5,2.6 0.3,1.6 0.8,1.6 1.3,1.4 0.3,1.6 -0.1,0.5 -1.8,1.8 -0.5,0.1 -0.9,-0.5 -1.8,-0.5 -1.3,-0.3 -0.9,0.1 -2.1,-1 -0.3,-1.1 -0.9,-0.5 -2.3,3.8 -0.6,2.4 0.7,3 0.5,0.6 0.9,0.6 -1,-1.1 -0.4,-2.7 0.1,-0.5 2.6,-4.2 2.3,1.2 0.1,0.5 2.5,2.5 -0.2,2 -0.7,0.6 0.4,2.3 0.5,1.1 1.1,0.8 0.7,0.1 0.5,0.5 -0.3,-0.6 -0.8,-0.2 -1.2,-1 -0.2,-0.7 0.3,-4.2 0.8,-1.2 1.4,0.7 0.8,1.2 -0.1,0.8 1.2,0.9 0.2,-0.3 -1,-1.3 -0.9,-2.1 0,-0.4 2.3,-2.3 1.6,0.1 1.9,0.6 0.3,0.6 -0.6,0.6 0.3,0.3 0.5,0 1,-0.2 1.3,-0.9 4.1,-1 0.8,0.2 1.7,1.1 3.2,-0.4 1.1,-0.4 1,-1 1,-0.6 1.7,-0.5 0.8,0.1 0.1,0.8 -2,4 -0.2,1.5 -0.5,1.1 -0.8,1 -0,0.9 0.6,1.4 -0.3,2.5 0.9,-1.2 0,-1.4 1.5,-3 1.1,-3.2 1.1,-1.6 0.3,-0.3 0.8,-0.1 0.6,-0.3 1.8,-0.2 0.9,-1.4 1.5,-1.7 1.4,-2.3 0.5,-0.5 0.8,0.5 0.6,-0.5 1.6,2.3 1.2,0.6 -0.1,-0.7 -0.3,-0.8 0.6,-1 3.5,-0.5 -1,-0.3 -3.5,0.5 -0.3,-0.2 0.3,-2.4 0.5,-0.3 0.7,0.4 1,0.1 1.1,-3.1 -0.7,-1.4 0,-0.7 1.2,-1.8 2.8,-2.5 0.4,-0.1 1.1,1.1 2.9,-2.1 0.5,-0.1 0.4,0.5 0.1,0.6 -0.3,0.7 1.1,-0.2 0.8,-0.6 0.4,-0.8 0.6,-0.2 0.3,0.1 0.7,1.4 1.3,1.2 0.2,-0.6 -0.1,-0.4 -1,-0.5 -0.1,-0.3 -0.1,-1.2 0.2,-0.4 0.4,-0.2 2.3,0.3 1.2,0.7 0.6,1 1.6,0.7 1.6,-0.8 0.5,2.1 -0.5,0.3 -0,0.6 0.9,-0.5 1.2,-2.4 0.4,0.2 -0.2,1.3 0.4,0.4 2.5,-0.3 0.5,0.7 0.5,1.7 -0.6,0.9 0.8,-0.5 0.3,0.4 1.9,0.1 3.5,-1.2 -0.3,1.6 -0.8,1.8 1.5,-0.5 0.6,-0.6 0.6,1.6 0,0 -0.8,0.5 -0.5,1 0.2,1.4 -0.7,4.4 -0.6,0.7 -1.1,0.1 -0.1,0.6 0.3,0.5 1,-0.2 0.4,0.5 -0.1,1.6 -0.9,3 -0.4,0.7 -1.7,1.6 -0.5,2.4 0.1,1.6 -3.7,3.1 1,1.6 -0.8,0.8 0.2,1.8 -0.5,1.3 -0.8,1.4 -1.5,1.8 -2,1.5 -1.6,4.7 -0.3,1.9 -0.5,1.2 -2.4,2.3 -1.1,0.5 -0.6,2.9 -1.6,1.2 -0.4,1.1 -1.6,2.2 -1.2,0.9 -2.4,-0.2 -14.7,11.8 0.5,0.1 0,0 2.3,0.8 1.9,-0.2 1.3,0.1 1,1.7 0.4,0.3 0.9,0.1 1.3,1.2 -0,0.6 -0.4,0.7 -0.7,0.4 -1,0.1 -0.3,0.3 0.1,1.4 1,1.3 -0.9,2.8 -0.6,0.5 -1.5,0.5 -0.2,0.5 0.3,1.2 -0.2,1.3 -1.3,0.1 -1.5,1.3 -0.8,1.3 0.1,1.5 -0.2,0.5 -2.5,1.2 -3.4,1.1 -2.5,1.8 -0.2,0.3 0.4,2.2 0.1,2.7 -1.3,2.1 -1.4,1.7 -0.1,0.6 0.2,0.9 0.6,1 1.7,1.7 0.8,0.3 0.1,0.3 -0.7,4 -1.8,5.2 -1.1,0.8 -1.7,3.2 -0.2,1 -0.9,1.5 -0.7,0.8 -1.1,0.2 -1.4,0.9 -1,1.9 -1.2,1.7 -1.2,1.1 -1.1,1.6 -1.1,4.5 -1.6,3.7 z m 21.2,-130.3 -4.5,2 -3.4,0.5 -2,-0.3 -0.7,1.1 -1.8,1.2 -0.7,-0.6 -0.6,-1.5 -0.2,0.3 0.4,1.2 -0.3,0.8 -0.7,0.4 -3.8,-1.6 -0.8,0.7 -4.2,1.3 -3.2,-0.6 -0.8,-0.6 -0.2,-1.9 -0.2,-0.4 -1.1,-1 -1.1,-1.6 -0.2,-1.8 0.5,-2.8 0.6,-0.4 1.8,0.4 0.9,-0.7 0.1,-0.6 -1.3,0.4 -1.2,-0.1 -0.9,-0.7 -0.2,-1.1 0.3,-5.1 0.7,-0.8 0.3,0.8 1.8,0.6 0.6,-0.1 -0.5,-0.4 -1.3,-0.2 -0.9,-2.2 0.4,-1.7 0.9,-2 1.3,-1.3 1,-0.6 1.3,-0.5 1.3,-0.1 3.5,0.5 7.2,1.8 3.7,-0.5 0.1,-0.3 1.1,-0.6 2.2,-0.4 2.9,0.3 2.8,0.8 6.5,0.8 0.6,0.5 -0.1,1.2 -0.7,0.7 -0.7,1.5 -0.4,2.6 -0.9,3.3 -1.3,0.7 -0.3,0.7 0.2,1.2 -2,2.6 -1.4,3.5 -0.5,0.5 z m -47.2,-0.2 -0.8,-0.5 1.1,-2.2 -0.1,-1.8 0.2,-0.2 2.3,-0.5 0.9,-0.9 0.1,-0.5 -0.2,-2.3 0.9,-2.6 1.3,-1.5 2.3,-1.5 2.9,-0.2 0.7,2.4 -1.1,2.2 -0.8,3 -1.1,0.7 -1.3,2 -0.8,0.7 -4.9,3.3 -1.6,0.4 z m 28.5,-22.9 -1,-0.2 -2.5,0.1 -0.8,-0.2 -0.3,-0.3 -0.4,-1.1 0,-1.2 1.5,-0.4 1.9,0 2.2,-1.3 4.8,-0.6 0.8,0.3 0.7,0.7 -0.2,1 -2.6,1.4 -1.8,2.5 -1.1,0.5 -1.3,-1.1 z m 4.8,0 1.9,-1.2 2,0 1.6,0.6 0.5,1 0.1,0.6 -0.9,0.8 -2.9,0.3 -1.2,0.3 -2.3,-0.9 -0.2,-0.5 1.3,-1 z m -17,4.4 -0.5,-0.3 -0.6,0 -1.5,-0.7 0.2,-1.2 0.6,-0.9 1.9,-0.4 2.4,-0.9 1.3,0.1 0.8,0.7 0.1,0.1 -1.9,1.6 -1.1,0.3 -1.7,1.4 z m 9.4,-9.7 -0.8,-0.3 -0.2,-1.7 0.1,-0.6 1.2,-1.3 2.5,-0.9 0.2,0.1 0.5,0.7 0,0.9 -1.9,2 -1.6,1.1 z m -13.8,20.2 -0.1,-0.4 0.2,-0.9 1,-2.8 2.6,-1.7 0.7,-0.3 0.7,0.1 -0.2,1.8 -1.6,0.4 -1.6,2.2 -1.8,1.6 z m 10.9,-17.6 -1.2,-0.3 -0.3,-0.5 0.9,-1 0.7,-4 0.9,-1.2 0.3,0.1 0.1,0.3 -0,2.5 0.6,1.9 -0.3,0.9 -1,0.4 -0.6,0.8 z m -14.8,10.2 -0.3,-0.2 0.1,-0.6 0.6,-0.4 1.2,-1.7 0.8,-1.5 0.7,-0.7 1.4,-0.5 -0.2,1.5 -0.4,1 -1.7,1.7 -2.2,1.5 z m 13.9,-7 -0.6,-0.1 -0.8,-0.7 -1,-1.6 -0.1,-0.4 0.2,-0.3 0.8,-0.6 1.9,0.8 0.3,0.4 0.2,2.1 -1,0.4 z m -5.4,30.6 -0.7,-0.1 -0.9,-0.5 -0.7,0.5 -0.8,-0.3 -1.7,-1.7 0,-0.6 1.3,-0 3.1,1.3 0.3,1.5 z m -21.1,-5.5 0,-1 -0.2,-0.3 0.6,-1 2.4,-0.9 0.8,0.4 0.9,0.9 -0.3,0.3 -1,0.5 -2.5,0.4 -0.6,0.7 z m 12.7,-6.7 -0.2,-0 0,-0.3 0.5,-0.9 1.8,-1.6 0.4,-1.2 0.1,-1.3 0.2,-0.3 0.3,0.4 0,1.5 -0.9,2.7 -0.6,0.6 -1.7,0.5 z m 6.3,-9.9 1.6,-3 0.9,-0.2 0.7,0.2 0.3,0.9 -0.6,0.7 -2.9,1.4 z m 31.4,19 -0.8,-0.3 -0.3,-1.1 1,-1.7 1.1,-0.3 0.2,0.1 -0,0.7 -0.7,2.2 -0.4,0.4 z m -33.5,-19.5 -0.5,-0.2 0.3,-2 1.3,-1.8 0.2,0 1.3,0.9 -0,0.2 -1.6,0.6 -1.1,2.2 z m 2.2,5 0.7,0 -0.4,0.5 -0.9,0.3 -0.1,1.1 -0.8,0.7 -1.7,0.8 -0.2,-0.2 0.3,-0.8 0.5,-0.6 1.7,-1.7 0.9,-0.1 z m -22.6,10.2 -0.6,-0.2 -0.1,-0.3 0.4,-0.4 3.6,-1.6 0.5,0.7 -0,0.2 -1.4,0.7 -2.5,0.9 z m 63.5,-4.8 -1,-0.2 -0.8,-0.8 0.9,-1.2 1.3,-0 0.2,1.2 -0.1,0.6 -0.5,0.5 z m -37.2,-18.9 -2.4,0.7 -0.6,0 -0.2,-0.2 1,-1 1,-0.5 1,0.2 0.4,0.3 0.1,0.2 -0.1,0.2 -0.4,0.1 z m -5.3,8.6 -0.1,-0.8 0.2,-0.5 2.5,-1.5 -0.9,2 -0.8,0.6 -0.9,0.1 z m 2.1,4.5 -0.5,-0.1 -0.1,-0.2 0.8,-1.5 1.2,0 -0.1,1.4 -1.3,0.5 z m 28,15.8 -0.3,-0.2 0.9,-1.6 0.7,-0.4 0.2,0.8 0.5,0.4 -0.3,0.5 -0.4,0.3 -0.6,-0.2 -0.7,0.4 z m -26.7,-23.3 -0.9,-0.1 0,-0.2 2.4,-1.8 0,1 -0.2,0.6 -0.2,0.3 -1.1,0.2 z m 67.5,10.2 -0.4,-0.5 0.2,-0.8 1,-0.9 0.2,0.1 0.2,1.8 -1.3,0.3 z" fill="#6E4A0E"><title>Pará: 5.920</title></path><path d="m 610.7,199.4 -2.5,-2.1 -0.8,-0.3 -2.6,-0.2 -2.3,1.1 -1.5,1.3 -0.5,1.8 -1.9,1 -2,0.5 -1.1,-0 0,0.6 -0.8,0.5 -2.2,0.3 -3.9,-0.3 -1.6,0.9 -0.6,0.6 -1.8,0.1 -0.9,0.7 -0.5,0.8 0.4,0.7 0,0.5 -0.4,0.5 -1.8,1.5 -1.3,0.2 -1.6,0.8 -1.6,-0.8 -0.9,-0.9 -0.3,-2.2 0.2,-0.5 -0.2,-0.3 -1.1,-0.3 -0.4,0.3 -1.5,0.2 0,-0.5 2.5,-2.6 0.2,-0.4 -0.7,-1.9 -0,-0.5 0.4,-0.8 3,-1.1 0.1,-0.3 -0.5,-1.4 -3.5,-1.9 -1.5,0.4 -2.2,1.3 -0.9,1.5 -1.5,0.9 -1.1,0.3 -2.7,1.9 -1.5,1.6 -1.6,0.2 -2.6,1 -0.8,-0.3 0.1,-0.7 -0.6,-1.2 -0.4,-0.1 -0.9,0.7 -1.5,0.3 -1,-0.3 -1.4,-1.9 -0.4,-0.1 0,0 -0.2,-0.2 1.2,-1.1 1.6,-3.5 -0.3,-1.2 -0.7,-0.1 -1.2,-0.9 0,-1.7 -0.3,-0.7 -0.6,-0.3 -0.2,-0.4 0.1,-0.9 0.2,-0.4 1.1,-0.6 0.7,-1.3 -0.5,-1.3 1,-3 0.8,-1.1 0.1,-0.5 0,0 0.6,-0.5 1.9,1.6 0.9,0.4 2.9,0.6 1.2,-1.1 3.2,-1.7 0.8,-0.7 0.1,-1 0.4,-0.9 3.2,-1.2 1.4,-0.1 3.3,-1 0.6,0.1 0.5,0.4 0,1.2 -3,3.2 -0.4,1 -0.4,1.7 -0.4,0.4 -0.8,0.2 -0.2,0.3 -0.1,1.7 3.5,0.5 0.3,0.2 0.3,1.4 0.3,0.2 3.1,-1.3 1.8,-0.1 1.9,0.3 0.9,1.2 -0.5,1.5 0.8,0.7 2.4,-0.9 0.5,-0.7 0.6,-1.2 -0.5,-0.9 -0.2,-1.4 0.5,-0.6 1,0.3 -0.5,-1.5 -0.7,-0.8 0.3,-1.5 1.8,-1.4 1.4,-0.1 0.4,0.4 -0.1,1 0.6,0.5 3.4,0.4 0.5,0.3 5.8,-0.4 2.2,0.3 2.5,1.1 1,-0.4 3.5,0.2 0.9,-0.2 0,0 0.1,2.4 1.4,4.4 0.1,0.6 -0.2,0.9 -0.4,0.5 -0,0.9 0.6,-0.7 0.5,-1.5 0,2 0.6,1 -0.3,5.2 -0.4,0.6 z" fill="#DDBF8A"><title>Paraíba: 172</title></path><path d="m 397,499.7 -5.2,-0 -0.3,0.4 -1.7,0.2 -0.8,-0.1 -0.1,-0.4 -1.6,0.6 -1.4,1.4 -3.4,2.1 -1.4,-0.2 -1.2,-0.6 -3.1,-2.6 -1,-0.4 -0.8,-0 -2.8,0.7 -2.3,0.2 -0.8,-0 -1.4,-0.8 -1.1,0.1 -1.5,0.7 -0.6,1.5 -0.7,0.9 -1.9,1 -3.6,-0.4 -2,1.1 -0.7,0.8 -0.7,1.6 0.8,3 -0.9,0.9 -0.9,0 -0.8,0.4 -0.2,0.5 -1.3,-1.9 -4.2,0.1 -3.8,-0.4 -1.6,-1.2 -0.2,-0.4 -1,-0.6 -4.3,-0.4 -5.3,-1.7 -2.3,0.6 -2.7,-0 -2,-1.4 -0.3,-0.5 -1.1,-0.2 -0.5,-0 -0.7,0.4 -3.6,-0 0,0 -0.2,-1.2 -2.5,-4.2 0,-2.6 -1,-2.9 -3.4,-2.4 -1.1,1.1 -2.1,-0.1 -1.1,0.4 -1.1,0.9 -1.5,-1.1 -0.8,0.1 -0.3,-2.2 0.7,-1.6 1.1,-1.3 1.2,-2.2 0.1,-0.3 -0.5,-0.8 0,-1.2 0.9,-3.6 1.3,-3 -0.2,-2.3 1.3,-2.4 -0.2,-1 -0.8,-0.9 -0.3,-1.6 0.7,-1.1 0.8,-0.5 0,0 2.4,-1.6 0.4,-0.8 1.6,-7.9 0.3,-0.3 1.1,-0.3 1.7,-1 0.7,-0.7 1.4,-3.6 -0,-1.1 0.9,-2.3 1.1,-0.8 5.4,-2.3 0,0 3.3,-2.3 3.8,0.7 4,-0.1 3.3,0.3 1.2,-0.6 0.3,-0.6 0.7,-0.4 1.2,0.3 1.5,0.8 2.5,0.5 2.6,1.1 1.3,0.1 1.1,-0.5 2.6,-0 0.8,1 1.8,0.8 3.5,0.8 0.6,0.5 0.7,1.3 1.7,0.1 0.4,-0.3 1.6,0.1 0.7,0.5 5.3,0.1 3,-0.8 1.1,1.6 3.6,2.8 0.9,1.8 0,2.7 -0.4,0.6 -0.2,0.8 0.4,1.8 1.3,1.5 -0.1,1.8 -0.4,0.6 1.5,3 1.2,1.1 0.7,0.3 0.5,0.7 -0.1,0.9 0.9,2 0.6,0.3 0.2,0.4 -0.2,1.1 -1.3,2.1 0.3,2 0.6,0.4 1,0.2 2.4,-0.1 3.4,-0.5 0.5,0.4 1.6,-0.2 1.6,0.1 1.6,1.3 -0.1,0.4 -0.9,0.7 -0.7,3.3 0.3,0.8 1.1,0.5 0.7,-0.8 1.1,-2.8 0.8,-0.2 2.1,0.6 -0.4,1.9 0.7,3.3 1.4,0.6 0.2,1.3 0,0 -1.4,1 -0.6,1.5 -0.6,-0.1 0.3,-1.9 1.4,-0.9 -1.4,0.3 -0.9,0.5 -0.9,-0 -0.3,-0.4 -0.6,-0.2 -0.5,0.4 -0.3,0.9 0.5,0.8 -0.7,1 -0.3,0.1 -2.5,-0.5 -0.8,-0.5 -0.5,0.1 -0.2,0.9 0.3,0.4 1.6,0.6 1.4,-0.2 2.1,0.6 0.3,0.5 -1,0.7 -1.5,2.8 -1.2,0.8 -2.4,0.6 -0.2,0.5 3,-0.2 0.1,1.2 z" fill="#C39A55"><title>Paraná: 574</title></path><path d="m 558.5,227.5 -1.2,-3 -0,-0.9 -2.1,-0.9 -0.5,-0.4 -0.5,-0.8 0.6,-0.9 -0,-0.6 -0.5,-0.3 -1,0 -0.4,0.4 -0.3,1.7 -0.4,0.1 -0.4,-0.3 -0.5,-1.6 -1.6,-1.1 -3,-0.4 -2.4,-0.8 -1.4,-0.8 -0.8,-1.4 -1.5,-0.6 -0.6,0.1 -2.5,1.5 -1.6,0.4 -0.8,2 -2.2,0.5 -0.3,0.2 0.2,1.4 -0.2,0.6 -1.1,1.2 -2.4,1 -0.6,-0.1 -0.8,-0.5 -0.8,0.2 -0.5,0.9 -0.8,3.6 -2.9,0.9 -0.8,0.9 -1,0.2 -1.8,-0.6 0.9,-1.7 -0.3,-2 -2.2,-0.9 -0.7,-1.9 0.1,-2.7 -0.4,-0.5 -2.8,-1.4 -2.2,-0.3 -1.2,0.3 -0.9,-0.4 0,0 2.6,-1.3 2,-1.7 0.5,-0.9 2.3,-1.3 1,-0.3 3.9,-3.9 0.7,-1.8 0.1,-2.3 -0.3,-0.5 -1.6,-1.6 0.1,-2.2 -0.6,-1.1 -0.1,-0.9 0.1,-0.5 0.5,-0.3 1.8,-0.2 0,0 4.9,0.2 0.9,0.2 1.6,-0.2 2.1,-0.8 1.3,-0.1 3.1,0.4 2.9,1.9 1.8,0.8 0.5,1 1,1.1 1.4,0.5 0.8,0.6 0.6,1.6 1.6,-0.1 1.5,-2.3 1.1,-0.8 1.6,-0.5 0,0 0.4,0.1 1.4,1.9 1,0.3 1.5,-0.3 0.9,-0.7 0.4,0.1 0.6,1.2 -0.1,0.7 0.8,0.3 2.6,-1 1.6,-0.2 1.5,-1.6 2.7,-1.9 1.1,-0.3 1.5,-0.9 0.9,-1.5 2.2,-1.3 1.5,-0.4 3.5,1.9 0.5,1.4 -0.1,0.3 -3,1.1 -0.4,0.8 0,0.5 0.7,1.9 -0.2,0.4 -2.5,2.6 -0,0.5 1.5,-0.2 0.4,-0.3 1.1,0.3 0.2,0.3 -0.2,0.5 0.3,2.2 0.9,0.9 1.6,0.8 1.6,-0.8 1.3,-0.2 1.8,-1.5 0.4,-0.5 -0,-0.5 -0.4,-0.7 0.5,-0.8 0.9,-0.7 1.8,-0.1 0.6,-0.6 1.6,-0.9 3.9,0.3 2.2,-0.3 0.8,-0.5 0,-0.6 1.1,0 2,-0.5 1.9,-1 0.5,-1.8 1.5,-1.3 2.3,-1.1 2.6,0.2 0.8,0.3 2.5,2.1 0,0 0.9,0.2 0.6,1.2 -1.3,1.7 -0.1,0.6 0,0.5 0.7,0.4 0.3,0.5 0.2,1.1 -2,6.4 -3.2,8.9 0,0 -0.3,-0.2 -2.9,-0.3 -1.9,-0.8 -1.5,0.2 -2.6,1.3 -2.2,-0.8 -2,0.2 -1.6,1.2 -0.1,0.5 -2.2,2.3 -1.8,1.1 -1.2,-0.1 -1.9,1.1 -1.2,0.1 -3.1,-0.3 -2.5,0.7 -1.9,-0.5 -1.8,-1.1 -1.9,-2.1 -2.5,-2 -1.1,0.1 -1.7,-0.3 -1,-1.2 -0.8,0.6 -0.1,0.7 -2.4,3.3 -2.2,0.8 -0.6,1.1 z" fill="#6E4A0E"><title>Pernambuco: 1.599</title></path><path d="m 506,127.2 1.3,0.1 0.7,-0.2 2.2,0.5 1,0.8 0.3,0.6 0,0 -0.1,0.8 -1.1,1.9 -1.6,2 -0.2,1.5 0.3,1.3 1.8,4.7 3.1,6.4 0.4,1.7 1.4,1.6 -0,0.8 -0.7,1.4 0.8,3.9 -0.5,1.6 1,2 0.6,3 -0.6,1.6 -0.8,0.6 0.9,0.7 0.1,0.4 0.9,8.2 -0.2,0.5 0.8,2.6 1.1,5.2 1,2.7 1.3,0.7 2.6,0.5 0.8,1.2 -0,0.7 -1.5,2.2 -1.1,3.1 0.1,1 0.7,0.7 -0.1,1.3 0,0 -1.8,0.2 -0.5,0.3 -0.1,0.5 0.1,0.9 0.6,1.1 -0.1,2.2 1.6,1.6 0.3,0.5 -0.1,2.3 -0.7,1.8 -3.9,3.9 -1,0.3 -2.3,1.3 -0.5,0.9 -2,1.7 -2.6,1.3 0,0 -0.5,1.2 -1.5,2.3 -1.1,0.7 -0.8,-0.2 -2,0.4 0.1,2.4 -1.9,1.8 -0.3,-0.1 -0.6,-0.6 -2.2,-0 -0.8,1 -0.8,0.4 -2.7,0.3 -1.5,1.3 -0.8,1.2 -1.7,0.1 -1.5,0.6 -3,0.1 -0.8,-0.3 -0.2,-0.3 0.1,-0.7 -1.7,-1 -1.3,-0.4 -1.4,0.6 -2.1,0.4 -0.3,-0.2 -0.4,-0.9 -1.5,-0.5 -1.9,0 -3.2,1.6 -0.1,0.9 2.2,4.4 0.1,1.1 -0.3,2.6 -0.2,0.9 -0.7,0.9 -3,5 -3,2.4 -1.4,0.4 -1.5,-0.5 -1.3,-0.2 -2.2,0.8 -1.2,0.9 -0.7,0.9 -1.1,0.4 -0.8,1.4 -0.3,0.2 -2.1,-0.2 -1.8,0.5 -4.2,-1.9 -1.8,-2.5 -0.5,-2.2 -0.7,-1 -1.4,-1.3 -2.3,0 0,0 -2.9,-0.2 0,0 0.1,-1.9 0.3,-1.1 1.1,-2.5 0.1,-6.4 0.8,-1.4 0,-0.5 -1.7,-3.1 -0.5,-3.2 -0.7,-1.9 0.7,-2 1.7,-1.4 1.2,-2.5 0.1,-1.5 0.3,-0.8 0.3,-0.2 1.4,-2.7 0.6,-2.3 0.4,-3 1,-3 2.1,-1.9 2.7,-0.8 2.6,-0.3 1.1,-0.4 1.7,-1.5 1.1,-0 1.3,-0.5 2.9,-2.6 2.3,-0.9 2,-2 0.6,-0.9 0,-0.5 1.9,-1.9 0.5,-0.2 0.8,-0.2 0.2,0.3 1.1,-0.3 1,-0.6 1.5,-0.2 1,0.2 2.5,1.8 1.5,-0.1 2.4,-0.9 0.8,-0 0.7,0.3 2.3,-0.3 1.2,-1.3 0.5,-1.5 0.1,-1.2 0.3,-0.4 0.4,-2.2 -0.1,-0.8 -0.2,-0.5 -1.6,-0.9 -1.8,-2 -0.5,-2.3 -0.1,-2.1 0.2,-2.5 4.1,-4.4 0.2,-0.6 0.1,-2.4 -0.6,-3 -1.6,-2.8 1.1,-2.9 0.3,-1.5 -0.4,-1.3 -1.2,-0.8 -0.3,-1.9 0.8,-1.1 0.6,-0.2 0.8,-2 1.9,-1.9 0.9,-1.8 -0,-1.8 2.9,-3.4 0.8,0.2 3.3,-0.5 4.1,-4 1.8,-2.3 0.4,-1.5 -0.6,-0.5 -0.2,-0.7 0.5,-1.4 0,0 0.7,0.1 1.5,0.9 0.5,0.5 -0.1,0.3 z" fill="#A47328"><title>Piauí: 728</title></path><path d="m 468.6,450.5 -0.1,-0.8 0.4,-0.3 3.2,0.2 2.6,-0.6 -2.5,-1.6 -1.4,-0.5 -2.8,0.7 -1.4,1.6 -1,0.3 -0.7,-0.1 -1.4,-2.1 -0.5,0 -0.9,0.4 -1,1.1 -3.1,0.8 -0.3,0.9 -0.2,1.9 2.2,0.1 1.1,1 -1.1,1.1 -0.9,-0.2 -1.4,0.2 0,0 -0.5,-0.3 -1.6,-1.7 -0.1,-0.4 1.1,-3.5 1.1,-1.1 2.4,-1 0.5,0.1 2.8,-0.4 1.5,-0.7 1.6,-2.1 -0.8,-1.6 -1.7,-0 -3.1,0.5 -1.8,-0.4 -1.2,-1.6 -0.6,-1.2 -1.3,-0.5 0,0 0.7,-0.5 2.4,-0.7 2.9,-1.3 2.6,-0.2 0.5,0.3 1.7,-0.8 1.1,-0.8 4.1,-1.8 0.5,-0.1 0.4,0.3 3.2,-0.1 1.2,-0.2 1.6,-0.9 0.6,-0.1 2.5,0.3 0.5,0.2 -0,0.5 1.4,-0.2 9.5,-4.5 2.5,-1 0.2,-0.5 -0.3,-0.6 -1.4,-0.1 0.1,-0.8 1.9,-3.7 2.4,-6 -0.7,-0.7 0.6,-0.5 1.2,-0.3 2.5,-2.4 0,0 1.9,0.8 0.7,4.7 2.5,1.1 4.3,1 3,-0.4 1.6,1.1 0,0 -0.1,1.3 -0.9,1.6 -0.2,2.1 1.1,6.8 -0.5,0.7 -3.1,1.8 -6,1.9 -2.8,1.7 -3.5,3.7 -0.1,1.7 0.3,1.2 -0.2,1.6 -0.7,1.5 -1.8,0.5 -6.5,-0.2 -5.8,0.7 -2.4,-0.5 -0.5,-0.4 -0.1,-0.7 1,-1.5 0.7,-1.4 -0.1,-0.6 -0.8,-0.2 -2.8,1.1 -0.3,0.7 0.3,0.8 1.4,1.2 0.2,1 -0.6,0.5 -1.6,0.5 -1.6,-0 -8,1.1 -1.5,0.5 z m -5.1,2 -0.7,-1 2.1,-1.6 1.9,0.9 0.4,0.7 -2.5,0.5 -0.4,-0.3 -0.5,0 -0.4,0.7 z" fill="#C39A55"><title>Rio de Janeiro: 461</title></path><path d="m 609.6,183.2 -0.9,0.2 -3.5,-0.2 -1,0.4 -2.5,-1.1 -2.2,-0.3 -5.8,0.4 -0.5,-0.3 -3.4,-0.4 -0.6,-0.5 0.1,-1 -0.4,-0.4 -1.4,0.1 -1.8,1.4 -0.3,1.5 0.7,0.8 0.5,1.5 -1,-0.3 -0.5,0.6 0.2,1.4 0.5,0.9 -0.6,1.2 -0.5,0.7 -2.4,0.9 -0.8,-0.7 0.5,-1.5 -0.9,-1.2 -1.9,-0.3 -1.8,0.1 -3.1,1.3 -0.3,-0.2 -0.3,-1.4 -0.3,-0.2 -3.5,-0.5 0.1,-1.7 0.2,-0.3 0.8,-0.2 0.4,-0.4 0.4,-1.7 0.4,-1 3,-3.2 -0,-1.2 -0.5,-0.4 -0.6,-0.1 -3.3,1 -1.4,0.1 -3.2,1.2 -0.4,0.9 -0.1,1 -0.8,0.7 -3.2,1.7 -1.2,1.1 -2.9,-0.6 -0.9,-0.4 -1.9,-1.6 -0.6,0.5 0,0 -0.7,0.4 -0.6,-0.2 0.3,-2 1.4,-2.2 0.8,-0.9 0.5,-0.1 0.8,0.5 1,-0.3 0.6,-1.1 1.5,-1.5 1.4,-2.4 -0.1,-0.7 0.7,-1.7 0.9,-0.6 0.8,-1.1 3.3,-6.7 2.6,-2 4.9,-1.6 0,0 0.5,0.8 0.9,0.8 3.1,-0 1.2,0.4 1.7,1.8 1.3,0.5 3.3,-0.3 2.9,0.5 2.5,-0.2 2.3,-0.7 4.5,0.9 1.3,0 1.9,0.9 1,0.8 0.6,0.9 2.3,4.7 0.5,1.8 -0,0.8 1.5,5.4 0.2,1.7 0.7,0.5 1,2.7 z" fill="#F0E4CC"><title>Rio Grande do Norte: 1</title></path><path d="m 322.3,638.8 -0.4,0 -1.9,-1.1 -0.2,-0.5 0.5,-4.3 -0.5,-4.2 0.1,-1.1 0.6,-1.2 2.8,-2.4 0.8,-1.6 2.3,-2.6 -1.5,-1.6 -1.1,-0.6 -2.2,-0.6 -2.3,-2.2 -1.2,-1.6 -0.1,-1.6 -0.4,-1.2 -1.2,-2 -2.1,-2.2 -0.7,-0.6 -2.4,-1.2 -1.4,0.2 -1.9,-1.5 -1.5,-1.6 -1.2,-0.8 -0.1,-1.7 -1.9,-2.2 -3.3,-0.5 -0.9,-0.5 -1.7,-1.7 -1.8,0.1 -2.2,-1.4 -1.9,-3.7 -1.1,-1.5 -2.5,-2.1 -0.7,0.1 -0.7,1.8 -2.6,2.2 -2.7,0.1 0.1,-2.9 0.4,-1.3 -0.4,-1 -3.6,-4.3 -2.4,-1.8 -2.2,-2.1 -1.8,-2.1 -2.7,-2.2 -1.9,-0.1 -2.1,0.2 -1.1,1.4 -0.1,1 -1,1 -1.1,0 -0.6,-0.5 -3.2,0.1 -0.7,-0.5 -0.2,-0.9 -0.5,-0.2 0.8,-0.2 1,-0.7 2.5,-2.8 0.1,-1.8 0.6,-1.2 0.8,-0.5 1.3,-0.1 0.6,-0.3 0.9,-1 5.5,-6.5 0.6,-1.4 0.2,-1.1 0.8,-1.1 1.2,-0.8 1.4,-0.4 2,-4.2 0.1,-0.6 0.3,-0.4 1.6,-0.9 1.6,-1.8 0.8,-1.1 0.5,-1.3 1.3,-2.1 0.9,-0.3 1.6,0.2 0.6,0.8 0.5,-1.3 -0.2,-0.6 -1.4,-0.8 -0.1,-0.4 0.3,-0.3 1.1,-0.4 0.8,-1 2.8,-0.9 1.1,-1.1 0.1,-0.9 0.8,-0.9 2.2,-1.1 2.5,-0.4 1.8,-1.8 0.1,-1.1 1.3,-2.4 0.3,-0 0.1,0.4 0.3,0.2 1.3,-0.2 2.4,-1.1 2.7,-0.6 1.2,-0.6 2.1,-2.4 0.5,0 0.7,-0.4 1,-1.4 2.3,-0.7 0.3,0.4 0,0 3.5,0.4 3.3,-1.1 0.6,-0.8 1.4,0.6 -0.1,0.9 3.1,-0 1.6,1 2.6,-0.4 1.9,1.1 2.6,-0.4 1.5,0.2 2.8,-0.2 2.3,0.9 2.5,1.4 1,2.4 1.6,0.2 0.1,-0.5 1.8,-0.3 5.6,3.5 1.4,1.6 0.7,-0 1.6,1 3,3.5 1.6,2.2 0.5,1.5 2.2,2.7 1.2,0.6 6.7,1.1 2.1,-0.4 3.4,0.3 0.9,2.3 -2.1,1.6 -1.3,0.4 -0.7,1.9 0.2,2.2 -0.4,1.6 -0.5,1.3 -1.2,0.2 -1.3,1.7 -0,1.4 1.8,1.2 0.3,-0.2 -0.3,-1 0,-1 1.5,-0.8 1.6,0.6 0.7,0.9 1.2,0.8 0.5,-0 0,0 -1.4,1.7 -3.9,7 -4.2,11.6 -6.3,10.5 -5.4,6.7 -6.5,6 -6.1,3.7 -3.1,4.3 -0.2,-0.4 0.7,-1.6 0.3,-2.2 -1.2,-1.7 0.1,-0.4 0.9,-0.2 1,0.4 0.6,0.6 1,0 2.6,-1.4 0.8,-0.7 2.9,-3.7 0.8,-0.7 0.5,0.2 1,-0.2 1.1,-0.8 0.9,-1.3 0.4,-1.5 0.2,-0.9 -0.2,-2.1 0.2,-1.4 1.6,-0.1 0.7,0.3 0.3,0.8 0.3,-0.3 -0.3,-1.4 0.5,-2.1 0.5,-0.6 2.7,-1.6 0.7,-1.1 0.5,-2.8 -0.2,-2.3 0.6,-0.7 0.5,0.8 0.4,0 0.4,-0.4 0.5,-3.1 -0.1,-0.4 -0.9,-1.2 -0.7,-0 -0.3,0.7 0.2,0.4 -0.1,0.6 -0.3,0.2 -1.5,-0 -2,0.4 -0.3,1.6 -0.5,0.1 -0.8,-0.4 0.1,-1.7 -0.8,-0.9 -1,0.3 -0.6,-0.5 -0.7,-1.3 -0.4,-1.4 0.1,-0.6 -0.6,-0.7 -0.6,2.7 0.4,2.2 1.2,2.1 -0.6,0.8 -0.7,2.5 0.4,3 -0.2,0.8 -0.5,-0.4 0.3,-0.2 -0,-0.7 -0.5,-1.3 -0.5,-0.4 -0.5,0.7 -0,1.4 -1.4,3.3 -0.1,1.9 0.2,0.5 -0.7,0.7 -1.6,0.6 -0.6,1.6 -4.1,1.6 -0.7,0.5 -0.5,1.6 -0.1,2.3 -1,2.3 -2.4,1.3 -0.1,1.8 0.5,0.8 0.2,1 -0.9,0.6 -0.2,1.5 0.4,0.6 0.7,-0.1 1.3,0.6 0.1,0.9 -2.1,1.6 -2.3,4.5 -1.9,6.9 -2,4.5 -1.7,2.5 -7.8,7.5 z" fill="#DDBF8A"><title>Rio Grande do Sul: 286</title></path><path d="m 187.6,291.2 -1.3,-1.4 -0.4,-1.9 -1.6,-0.5 -0.9,0.3 -1.8,0.1 -4.1,-1.8 -0,-0.4 -0.7,-0.6 -1.3,0.6 -2,-1.7 -1.5,-1 -0.9,-1.5 -0.3,-1.4 -1,-0.4 -1.8,1.1 -1.2,-0 -1.4,-0.8 -0.9,-1.3 -3.1,-1.6 -2,-0.2 -1.1,0.5 -0.9,0.8 -1.4,-0.2 -0.3,-0.3 -2.1,-0.5 -3.1,-0.3 -0.8,-0.4 -1.2,-1.2 -0.3,-2 -1.6,-0.5 -1.9,-1 -0.8,-1.7 -0.3,-0.2 -2.7,-0.3 -0.4,-0.3 -0.8,-3.7 -0.9,-0.9 -0.5,1.2 -0.7,-0.3 -0.3,-0.6 0.6,-1.5 -0.8,-1.5 -1.4,-0.4 -1.3,-3.5 -0.2,-1.7 1.6,-2.9 -0.2,-1.7 -1.2,-2 -0.8,-2.2 -0.1,-2.3 0.6,-0.5 0.4,-1.4 1,-1.1 0.4,-1.5 -0.2,-1.5 -0.4,-0.9 -0.1,-1.5 0.5,-1.6 -1.2,-2.2 -1,-0.4 -1.1,1 -0.1,0.5 -0.8,1 -0.6,0 -2.2,-1 -5.2,0.1 -5.6,1.8 -1.7,-0 -1.5,0.5 0,0 -3,-1.3 0,0 3.3,-2.6 1.9,-0.6 1.6,-1.8 0.1,-0.6 -0.2,-1.3 4,0.3 2.9,-0.3 0.7,0.4 2.3,2.3 0.4,-0 1.2,-0.8 0.1,-0.7 0.4,-0.5 1.1,-0.5 0.8,0.1 1.4,-0.4 1.3,-1.2 1.8,-1 0.4,0.1 0.6,2.3 0.7,0.5 0.7,-0.1 2.5,-3.2 -0.3,-1.8 0.5,-0.8 1.8,-1.3 0.5,0 0.8,0.6 1.8,0.1 1.2,-1.1 2.1,-0.4 3.9,0.5 -0.2,-1.5 0.1,-1.8 2.1,-1.2 0.8,-1.1 0.4,-1 -0.2,-0.5 -0.9,-0.7 0.1,-0.7 1.2,-1.6 2.5,-0.5 0.3,-0.2 -0.1,-1.2 1.7,-0.5 1.4,-2.6 10.8,-0.1 2.1,1.1 0.5,0.5 0.8,1.9 1.3,1.3 2.5,1 1.2,3.3 0.5,0.2 1,-0.1 0.6,0.2 0.7,2.9 3.2,1.5 0.7,-0.2 0.5,-1.7 1.9,-1.1 1.4,0.3 0.4,0.4 -0,0.7 0,0 1.4,1 0.6,1.2 -0.8,1.4 -1.3,5 0.1,0.3 0.8,0.5 0.3,0.6 0.1,1.4 0.8,2.3 -0.9,1.7 0.4,1.9 -1,3.5 -0,0.8 0.3,1.8 1.5,2.8 -0.9,9 17.2,0.1 -0.2,0.6 1.2,1.1 3.5,-0.1 1.1,0.1 1.1,0.4 1.4,3.6 -0.2,0.8 -1.4,1.8 -1.4,1.1 -0.1,1.3 0.4,3.2 0.6,0.5 0.9,-0 1.5,3.3 -0,2 0.6,1.5 -0.1,1.7 -0.6,2.2 -1.7,2 -0.5,2.2 -0.6,0.8 -0.4,0.4 -1.6,0.5 -0.9,1.1 -1.4,3.8 -0.5,2.5 -4.1,2.6 -1.5,1.4 0,0 -0.7,-0 -2.6,-1.6 -1.3,-1.4 -7.1,1 -1.3,-0.4 -0.2,-0.3 -3.4,0.7 -0.5,-0.2 -0.5,-1.4 z" fill="#A47328"><title>Rondônia: 667</title></path><path d="m 234.9,61.7 1.6,17 0,0 -18.5,-0.1 0,0.7 -2.3,3.3 -1.7,3 -0.1,1.1 -1.1,2.6 -0.1,0.7 0.2,0.7 1.1,1.4 -0,0.5 -0.4,0.4 -2,0.6 -1.4,1.4 -1.2,0.5 -1.8,-0.2 -0.9,-2.5 -1.9,-2 -2.8,-0.9 -1.6,0.1 -0.6,0.9 -2.1,0.7 -1.3,0.7 -1,1.3 -0.8,3 0.4,1.8 -0.2,1.7 -0.8,2.3 0.4,2.1 -2.4,-1 -1.3,0.4 -0.5,-0.1 -1,-2 -1.5,-1.6 -2,-1.3 -0.5,-0 -5,-4.4 0.1,-1.1 1.8,0.3 1.1,-1.3 0.1,-0.6 -1.1,-4.3 -0.6,-0.9 -1.2,-0.8 -0.9,-2.2 -0.3,-5 0.6,-1 0.8,-3 -0.7,-1.6 -0.4,-1.6 1.6,-1.5 -0.1,-0.5 -0.9,-1.1 -0.2,-2.3 -1.7,-4.8 -2.7,-3.7 0.7,-1.5 0.9,-3.3 -0.5,-0.7 -1.9,-0.9 -1.4,-0.1 -0.9,0.2 -1,-0.4 -1.2,-1.2 -0.1,-1 -0.6,-0.1 -1.1,0.4 -0.6,-0 -0.8,-0.3 -0.7,-0.8 0,0 0.3,-0.5 0.2,-2.3 -0.3,-0.2 -3.4,-0.2 -3.8,0.1 -3.3,-0.7 -0.2,-0.6 0.8,-1.8 0.1,-1.5 -0.7,-1.8 -1.9,-3.5 -0.7,-2.1 -0.5,-3.7 0.8,-1.5 -0.1,-1 -1.8,-2 -2.2,-1.1 -2.8,-2.8 -1.1,-1.8 -0.3,-1 -1.1,-0.7 -0.2,-0.4 0,-0.8 0.3,-0.3 0.9,0.1 1.1,0.7 0.9,1.7 0.6,0.1 3.4,-0.5 1.4,0.1 1.9,0.6 0.6,1.2 0.6,1.9 0.5,0.3 1,-0.1 0.7,-0.7 0.9,-0.4 3.2,0.2 0.5,0.1 1.3,1.2 0.6,0.1 0.5,-0.1 0.6,-1.6 1.3,0.1 1.4,0.9 3.9,4.6 1.1,0.6 0.7,0.1 1.5,-0.7 0.7,-1.1 0.1,-0.8 -0.8,-2.8 0.4,-1.7 0.5,-0.3 1.9,-0.1 1,-1.1 1.6,-1.1 0.8,0.1 3.9,1.3 0.6,-0.2 0.8,-0.7 1,-0.3 1.1,0.3 1,-0.2 1.3,-1.3 1,-0.2 1.1,0.2 1.1,-0.1 0.7,-0.8 0.1,-1.4 3,-1.8 2.3,0.2 2.8,-0.4 0.9,-1.1 0.1,-0.7 0.6,-1.1 0.8,-0.1 1.9,-0.9 1.1,-1 1.1,-1.7 -1.2,-3.6 -1.2,-0.4 0.6,-0.2 1.4,0.1 0.8,0.3 3.6,-0.1 1.1,-0.9 0.7,-0.2 1.4,0.4 0.5,1.3 1,0.8 0.5,1.4 -0.7,4.9 -0.7,1.4 -1.2,0.7 0.1,0.8 1.6,0.4 1.6,-0.2 2.4,0.8 1.8,1.1 -0.9,1.4 -0,1.1 2.3,3.4 0.2,1.6 -1.5,2.9 -1.9,1.4 -0.7,1.5 0.3,0.4 0.1,2.2 -1.5,2.4 -0.9,2.8 -0.3,2.6 -0.1,2.7 1,1.9 0.5,1.8 -0,1.4 1.6,1 0.9,0.2 0.1,0.7 -0.5,5.2 0.1,0.7 1.8,0.3 -0.7,1.2 0.5,0.5 2.1,0.7 1.5,1.9 2.7,2.7 z" fill="#DDBF8A"><title>Roraima: 280</title></path><path d="m 379.6,558.3 -0.5,0 -1.2,-0.8 -0.7,-0.9 -1.6,-0.6 -1.5,0.8 -0,1 0.3,1 -0.3,0.2 -1.8,-1.2 0,-1.4 1.3,-1.7 1.2,-0.2 0.5,-1.3 0.4,-1.6 -0.2,-2.2 0.7,-1.9 1.3,-0.4 2.1,-1.6 -0.9,-2.3 -3.4,-0.3 -2.1,0.4 -6.7,-1.1 -1.2,-0.5 -2.2,-2.7 -0.5,-1.5 -1.6,-2.2 -3,-3.5 -1.6,-1 -0.7,0 -1.4,-1.6 -5.6,-3.5 -1.8,0.3 -0.1,0.5 -1.6,-0.2 -1,-2.4 -2.5,-1.4 -2.3,-0.9 -2.8,0.2 -1.5,-0.2 -2.6,0.4 -1.9,-1.1 -2.6,0.4 -1.6,-1 -3.1,0 0.1,-0.9 -1.4,-0.6 -0.6,0.8 -3.3,1.2 -3.5,-0.4 0,0 1.4,-2.9 0.7,-2.1 -0.6,-3.2 0.4,-3.2 -0,-2.5 1,-1.8 0,0 3.6,0 0.7,-0.4 0.5,0 1.1,0.2 0.3,0.5 2,1.4 2.7,0 2.3,-0.6 5.3,1.7 4.3,0.4 1,0.6 0.2,0.4 1.6,1.2 3.8,0.4 4.2,-0.1 1.3,1.9 0.2,-0.5 0.7,-0.4 0.9,-0 0.9,-0.9 -0.8,-3 0.7,-1.6 0.7,-0.8 2,-1.1 3.6,0.4 1.9,-1 0.7,-0.9 0.6,-1.5 1.5,-0.7 1.1,-0.1 1.4,0.8 0.8,0 2.3,-0.2 2.8,-0.7 0.8,0 1,0.4 3.1,2.6 1.2,0.6 1.4,0.2 3.4,-2.1 1.4,-1.4 1.6,-0.6 0.1,0.4 0.8,0.1 1.7,-0.2 0.3,-0.4 5.2,0 0,0 -0.4,1.3 0.5,1.6 -0.1,0.4 -1.5,1.1 -1,-0.5 -0.8,-2.5 -0,1.1 0.6,2.7 1.7,1.7 0.6,0.9 -1,2.3 -0.2,2.3 0.1,0.4 0.8,0.7 0.3,5.9 0.3,0.6 0.4,0.2 0.8,-0.5 0.3,0.7 0.1,0.9 -0.5,0.1 -0.4,-0.3 -1.2,0.6 -0.3,3.8 0.6,2.6 -0.6,0.8 0.3,1.9 0.9,1.9 -0.9,2.3 -0.5,4 -1.7,4.7 -0.3,-0.1 -0.4,-0.8 0.2,-1 -0.9,-1.2 -0.3,0.3 0.2,2.4 1.2,0.8 -0.9,1.7 -1.6,0.7 -4.1,3 -2.8,2.6 -3.8,4.4 -1,1.9 z m 17.9,-26.6 -0.1,-0.5 0.2,-1.8 0.8,-2.4 -0.4,-1.2 0.2,-1 1.4,-0.8 0.2,0.1 0.7,0.9 -0.5,2.6 -0.8,0.9 -0.6,1.2 0.2,1.2 -1.1,0.8 z m -0.5,-24.4 -1.9,-2 2.5,-2.4 0.2,0 0.7,1.1 -0.9,1.3 -0.7,2 z" fill="#DDBF8A"><title>Santa Catarina: 159</title></path><path d="m 404.8,488.2 -0.2,-1.3 -1.4,-0.6 -0.7,-3.3 0.4,-1.9 -2.1,-0.6 -0.8,0.2 -1.1,2.8 -0.7,0.8 -1.1,-0.5 -0.3,-0.8 0.7,-3.3 0.9,-0.7 0.1,-0.4 -1.6,-1.3 -1.6,-0.1 -1.6,0.2 -0.5,-0.4 -3.4,0.5 -2.4,0.1 -1,-0.2 -0.6,-0.4 -0.3,-2 1.3,-2.1 0.2,-1.1 -0.2,-0.4 -0.6,-0.3 -0.9,-2 0.1,-0.9 -0.5,-0.7 -0.7,-0.3 -1.2,-1.1 -1.5,-3 0.4,-0.6 0.1,-1.8 -1.3,-1.5 -0.4,-1.8 0.2,-0.8 0.4,-0.6 -0,-2.7 -0.9,-1.8 -3.6,-2.8 -1.1,-1.6 -3,0.9 -5.3,-0.1 -0.7,-0.5 -1.6,-0.1 -0.4,0.3 -1.7,-0.1 -0.7,-1.3 -0.6,-0.5 -3.5,-0.8 -1.8,-0.8 -0.8,-1 -2.6,0 -1.1,0.5 -1.3,-0.1 -2.6,-1.1 -2.5,-0.5 -1.5,-0.8 -1.2,-0.3 -0.7,0.4 -0.3,0.6 -1.2,0.6 -3.3,-0.3 -4,0.1 -3.8,-0.7 -3.2,2.3 0,0 0.8,-1.1 0.7,-1.5 1.3,-1.1 7.6,-4.5 1.9,-1.9 1.3,-2.4 1.7,-1.7 0.4,-1.2 1.4,-1 0.3,-1.2 -0.3,-0.8 2,-2.3 1.2,-2.3 0.1,-0.9 -0.3,-1.9 0.2,-0.4 1,-0.5 2.6,-3.6 0.2,-2.9 0.6,-1.7 1,-0.3 0.7,-0.6 2,-2.7 1.2,-1 0.5,-0.2 1.3,-0 1.5,-0.8 0.3,-0.4 0.4,-2.5 0,0 1.2,-1.1 2.1,-1.1 1.9,-0.4 1.4,-1.7 1.5,-0.6 0.8,0.1 1.7,1.6 2.5,0.1 4.3,1 1.7,-0.4 1.6,0.2 2,-0.6 2.2,1.4 1.7,0.8 -0.1,0.9 0.3,1.4 1.2,2.1 0.6,0 0.5,-0.3 0.7,-0.9 0.4,-1.1 0.3,-0.2 0.6,0.1 0.4,0.4 0.2,1 0,2.8 1.2,0.5 0.4,-0.5 -0.3,-2.5 0.5,-1.2 0.5,-0.5 8.2,-0.7 1,-1.2 1.5,1.5 1.1,0.4 2.8,-0.7 0.4,-1 -0.2,-0.5 0.3,-0.6 2.4,-0.1 1.7,0.8 0.8,-0.6 1.3,-0.3 3.3,3.4 0.2,1 -0.6,1 -0.3,2.4 0.6,0.6 1.9,1.2 0.4,1.6 -0.1,0.6 -1.5,2 -0.2,1.9 0.8,0.7 0.3,0.6 0.4,2.2 1.3,1.8 0.8,2 -0,0.8 1.6,-0.1 0.8,-0.3 0.3,-0.4 1,-0.1 3.7,1.3 0.2,0.4 -0.1,1.3 -0.7,2.2 -1.9,2.7 0.3,2.9 -0.2,3.5 -0.5,1.6 0.7,1.6 1.8,1.2 1.8,0.8 0.5,1.7 -1.2,0.7 2,3.3 1.1,0.2 2,-0.2 0.2,0.5 3.6,-1 0.6,0.4 1.3,-0.3 0.8,-1 0.1,-0.8 -0.2,-0.2 0.2,-2.3 1.2,-0.3 0.1,0.3 -0.3,0.5 0,0.5 2.3,0.1 2.4,-0.2 1.8,-0.7 1.2,-1.2 1.9,-1 2.2,-0.2 1.2,-0.7 0,0 1.3,0.5 0.6,1.2 1.2,1.6 1.8,0.4 3.1,-0.5 1.7,0 0.8,1.6 -1.6,2.1 -1.5,0.7 -2.8,0.4 -0.5,-0.1 -2.4,1 -1.1,1.1 -1.1,3.5 0.1,0.4 1.6,1.7 0.5,0.3 0,0 -0.1,0.2 -1.7,0.4 -1.1,-0.8 -1.5,1.1 -0.4,0.7 0.3,0.2 -0.8,0.6 -3.2,1.6 -2.2,0.7 -0.3,0.4 0,1 0.5,1.6 -0.3,0.4 -1.4,0.3 -0.7,-0.6 -1.3,-0.3 -3.1,-0.5 -0.9,0.1 -1.3,0.3 -1.7,0.8 -0.5,0.5 -1.2,2.1 -1.3,0.6 -0.5,-0.1 0.6,-0.5 -0.5,-1.2 -1.2,-0.8 -0.8,1.2 0.3,0.8 -0.3,0.6 -7.6,4.2 -0.9,0.8 -0.3,1.2 -3.3,3 -3.2,1.9 -1.9,0.5 -4.5,3.2 -2.3,2 -0.7,0.1 -0.4,0.6 0.9,0.4 0.7,0.1 0.9,-0.4 0,0.8 -0.6,1.3 -1.3,0.8 -1.1,1.5 z m 44.3,-23 -1.5,-0.7 -1.2,0.2 -0.5,-0.4 0.1,-0.8 0.9,-0.7 1.1,-1.9 0.7,0.2 0.7,0.7 0.1,2.9 -0.5,0.3 z" fill="#6E4A0E"><title>São Paulo: 10.093</title></path><path d="m 570.2,262 -2.9,0.9 -1.6,-0.6 -0.5,-0.3 -0.5,-0.7 -1.9,-0.9 -0.6,-0.5 -0.1,-0.4 0.3,-0.4 0.1,-1.4 -0.1,-0.4 -1.4,-1.5 -0.5,-1.5 -1.1,-0.7 -1,-1.6 -0,-0.8 0.6,-1.6 0.3,-0.3 1.7,0 1.1,0.8 2.5,-1 0.7,-0.6 0.3,-0.6 -0.8,-2.8 0.1,-0.9 0.7,-1.6 0.1,-3.1 -0.8,-1.1 -2,-1.9 -1.3,-2.5 -0.2,-2.1 0.7,-1.1 0,0 6.5,3 3.7,0.9 5.4,3.1 1.3,2.5 1.8,1.4 1.7,0.8 0.5,0 3.6,2.2 0.6,1.3 0,0 -2.4,0.8 -4.6,2.9 -1,0.9 -1.6,2.2 -0.3,-0 0.1,-1.1 -1.1,-1.8 -1,0.2 0.3,1.2 1.2,0 0.2,0.2 -0.5,2 -1.3,2.1 -0.5,-0.3 -0.4,-0.7 -1,-0.2 0.2,0.7 1.1,0.6 -0.3,1.8 -0.9,1.1 -0.9,2 -0.8,0.1 -0.3,-0.5 0.5,-1.4 0.4,-0.1 0.3,-0.4 0.4,-1 -0.8,-0.4 0.1,0.7 -0.5,1.1 -0.5,0.5 -0.3,1.1 0.3,0.7 -0.3,0.5 z" fill="#F0E4CC"><title>Sergipe: 38</title></path><path d="m 433.6,282.1 -5.4,1.4 -1.7,1.3 -2.6,1.1 -1.6,0 -4.5,1 -2.5,2.1 -1.8,0.9 -0.5,-0.2 -1.5,-2.6 -0.6,-0 -0.5,3.3 -0.7,0.1 -3.4,-0.7 -3.1,-1.5 0.6,-1.6 -0.2,-0.7 -4.5,0.5 -2.8,-0.3 -0.6,0.5 -0.3,1 -0.8,0.8 -1.1,-0.1 -0.6,-3.1 -1.1,-3.7 -1,-1.9 -1.1,-1.3 -1.2,1 -1.5,2.4 -1.6,5.9 -0.6,0.2 -4.1,-1.4 -3.1,-1.7 -3.9,-0.4 -2.2,-1 -2.4,-0.4 0.5,-2.3 1.2,-1.9 0,-1.7 -0.6,0.3 -1.8,2.1 -0.7,1.2 -0.2,1.9 -0.3,0.5 0,0 -0.8,-0 -1,-0.5 -1,-3.3 0.7,-2.8 -0.4,-3 -0.5,-0.6 -0,-1.6 0.5,-3.3 -1.1,-2.2 0.1,-0.5 0.8,-0.9 0.2,-0.9 -1.4,-1.3 -0.1,-0.9 1.9,-6 0,-3 0.5,-3 1.9,-5.3 0.4,-0.3 0.4,-0.8 0.4,-3.1 1.1,-1.2 0.6,-1.9 0.7,-1 0,0 1.6,-3.7 1.1,-4.5 1.1,-1.6 1.2,-1.1 1.2,-1.7 1,-1.9 1.4,-0.9 1.1,-0.2 0.7,-0.8 0.9,-1.5 0.2,-1 1.7,-3.2 1.1,-0.8 1.8,-5.2 0.7,-4 -0.1,-0.3 -0.7,-0.3 -1.7,-1.7 -0.6,-0.9 -0.2,-0.9 0.1,-0.6 1.4,-1.7 1.3,-2.1 -0.1,-2.7 -0.4,-2.2 0.2,-0.3 2.5,-1.8 3.4,-1.1 2.5,-1.2 0.2,-0.5 -0.1,-1.5 0.9,-1.3 1.5,-1.3 1.3,-0.1 0.2,-1.3 -0.3,-1.2 0.2,-0.5 1.5,-0.5 0.6,-0.5 0.9,-2.8 -1,-1.3 -0.1,-1.4 0.3,-0.3 1,-0.1 0.7,-0.4 0.4,-0.7 0,-0.6 -1.3,-1.2 -0.9,-0.1 -0.4,-0.3 -1,-1.7 -1.3,-0.1 -1.9,0.2 -2.3,-0.8 0,0 0.5,-0.6 2.6,-1.9 2,-0.5 0.9,0.1 2.8,1.5 1.4,0.1 0.9,-0.5 1.7,0.3 0.6,0.7 0.1,1 0.3,0.3 1.2,0 3.4,1.4 0.8,1 0.5,3.5 0.6,1.5 -0.2,3.7 0.2,1.1 0.7,1.1 -0,0.4 -1.8,6.2 -0.3,2.4 0.3,1 -0.2,1.6 -1.8,2 -1.8,0.7 -0.2,0.7 1.9,1.3 0.4,-0.3 1.4,0.2 0.2,0.3 0.1,0.9 -0.6,1.2 0.8,1.4 0.9,-0.1 3,4.2 0.9,0.8 2.3,3 2.1,-1.3 4.3,-0.9 1.8,1.2 0.1,1.8 -0.6,3.2 0.4,1.4 -3.4,0.3 -1.3,0.5 -0.6,0.6 -0.7,1.4 -0.7,2.7 0.4,1.3 -2.6,2.5 -0.3,0.7 0.2,0.4 2.1,0.3 0.9,0.7 0.7,1.6 0.1,1.7 0.6,1 3.9,1.9 0.1,0.5 -1.6,1.8 0.1,1.6 2.1,1.6 1,2.9 1.3,2 0.7,0.2 1.8,-0.2 1,0.3 0.8,0.4 0.6,0.8 1.3,0.7 0,0 2.9,0.2 0,0 -0.7,0.7 -0.2,1 -0.6,0.5 -3.8,2 -3.2,2.6 -0.2,0.4 1.3,1.8 -0.4,0.4 -1,0.3 -0.9,0.6 -1.5,3.5 -1,0.7 -0.5,1.2 0.2,0.9 1.9,1.9 3.6,0.7 1.9,1 0.1,0.8 -0.6,0.5 -2,0.8 -0.4,1 0.1,0.5 0.3,0.3 1,-0.2 0.9,0.3 0.6,0.5 0.3,0.6 -1,0.7 -1.1,0.4 -1.9,1.7 -0.2,0.8 -0.1,2.9 0.3,1.2 0.9,0.7 1.1,0.2 0.4,0.2 0.2,0.4 0.1,1.1 -1.4,2.4 z" fill="#DDBF8A"><title>Tocantins: 111</title></path></svg>
+            <div class="map-side">
+              <ul class="map-leg"><li><span class="sw" style="background:#F0E4CC"></span>1–100</li><li><span class="sw" style="background:#DDBF8A"></span>101–300</li><li><span class="sw" style="background:#C39A55"></span>301–600</li><li><span class="sw" style="background:#A47328"></span>601–1.500</li><li><span class="sw" style="background:#6E4A0E"></span>mais de 1.500</li></ul>
+              <p class="b-note"><span class="pt">Todos os 27 estados estão representados. A coleção também tem material de mais de 30 outros países.</span><span class="en">All 27 Brazilian states are represented. The collection also holds material from more than 30 other countries.</span></p>
+            </div>
+          </div>
+          <p class="map-credit"><span class="pt">Base cartográfica:</span><span class="en">Base map:</span> @svg-maps/brazil (CC BY 4.0).</p>
+        </figure>
+      <p class="coll-src"><span class="pt">Fonte dos totais e dos exemplares-tipo:</span><span class="en">Source for totals and type specimens:</span> Vendramel RL et al. 2025. Catalog of type specimens of recent mammals in the MZUSP. <i>Papéis Avulsos de Zoologia</i> 65: e202565021. <a href="https://doi.org/10.11606/1807-0205/2025.65.021" target="_blank" rel="noopener">doi:10.11606/1807-0205/2025.65.021</a></p>
+    </div>
+  </section>
+
+  <!-- CONTATO -->
+  <section id="contato">
+    <div class="sec-head">
+      <p class="label"><span class="pt">Contato</span><span class="en">Contact</span></p>
+      <div><h2><span class="pt">Fale com o laboratório</span><span class="en">Get in touch</span></h2></div>
+    </div>
+    <div class="contact">
+      <div><p class="label">E-mail</p><p class="v"><span id="mail" data-u="joyce.prado" data-r="br.usp">[e-mail]</span><button type="button" class="copy" id="copy-mail" data-target="mail"><span class="pt">copiar</span><span class="en">copy</span></button></p><p class="v"><span id="mail2" data-u="jgbarros" data-r="br.usp">[e-mail]</span><button type="button" class="copy" data-target="mail2"><span class="pt">copiar</span><span class="en">copy</span></button></p></div>
+      <div><p class="label"><span class="pt">Endereço</span><span class="en">Address</span></p><p class="v">Museu de Zoologia da USP<br>Av. Nazaré, 481 · Ipiranga<br>04263-000 São Paulo, SP</p></div>
+      <div><p class="label"><span class="pt">Instituição</span><span class="en">Institution</span></p><p class="v"><a href="https://mz.usp.br/">mz.usp.br</a></p></div>
+      <div><p class="label"><span class="pt">Redes sociais</span><span class="en">Social media</span></p><p class="v">Instagram: <a href="https://www.instagram.com/masto_mzusp/" target="_blank" rel="noopener">@masto_mzusp</a><br>TikTok: <a href="https://www.tiktok.com/@mastomzusp" target="_blank" rel="noopener">@mastomzusp</a></p></div>
+    </div>
+  </section>
+
+</main>
+<footer><div class="wrap">
+  <p class="label"><span class="pt">Instituições e apoio</span><span class="en">Institutions and funding</span></p>
+  <div class="logos">
+    <span class="logo-chip"><img src="logos/usp.png" alt="Universidade de São Paulo" style="height:34px"></span>
+    <span class="logo-chip"><img src="logos/mzusp.png" alt="Museu de Zoologia da USP" style="height:52px"></span>
+    <span class="logo-chip"><img src="logos/stbio.png" alt="PPG em Sistemática, Taxonomia Animal e Biodiversidade (STBio)" style="height:64px"></span>
+    <span class="logo-chip"><img src="logos/fapesp.png" alt="FAPESP" style="height:40px"></span>
+    <span class="logo-chip"><img src="logos/cnpq.png" alt="CNPq" style="height:40px"></span>
+    <span class="logo-chip"><img src="logos/capes.png" alt="CAPES" style="height:52px"></span>
+  </div>
+</div></footer>
+
+<script>
+(function(){document.querySelectorAll('[data-u][data-r]').forEach(function(el){el.textContent=el.dataset.u+'\u0040'+el.dataset.r.split('.').reverse().join('.')})})();
+</script>
+<script>
+(function(){
+  var root=document.documentElement;
+  function setLang(l){
+    root.setAttribute('data-lang',l);
+    root.setAttribute('lang',l==='en'?'en':'pt-BR');
+    document.getElementById('btn-pt').setAttribute('aria-pressed',l==='pt');
+    document.getElementById('btn-en').setAttribute('aria-pressed',l==='en');
+    try{localStorage.setItem('mastozoo-lang',l)}catch(e){}
+  }
+  var start='pt';
+  if(location.hash==='#en')start='en';
+  else{try{var s=localStorage.getItem('mastozoo-lang');if(s==='en'||s==='pt')start=s}catch(e){}}
+  setLang(start);
+  document.querySelectorAll('.lang button').forEach(function(b){b.addEventListener('click',function(){setLang(b.dataset.set)})});
+  document.querySelectorAll('.copy').forEach(function(b){
+    b.addEventListener('click',function(){
+      var el=document.getElementById(b.dataset.target),t=el.textContent;
+      function sel(){var r=document.createRange();r.selectNodeContents(el);var s=getSelection();s.removeAllRanges();s.addRange(r)}
+      if(navigator.clipboard){navigator.clipboard.writeText(t).then(function(){b.firstChild.textContent='ok';b.lastChild.textContent='ok'},sel)}else sel();
+    });
+  });
+})();
+</script>
+
+<script>
+(function(){
+  document.querySelectorAll('.proj article:not(.umbrella)').forEach(function(art){
+    var box=art.querySelector(':scope > div'); if(!box) return;
+    var ps=box.querySelectorAll(':scope > p:not(.who):not(.label)'); if(!ps.length) return;
+    art.classList.add('has-sum');
+    var b=document.createElement('button'); b.type='button'; b.className='sum-btn'; b.setAttribute('aria-expanded','false');
+    b.innerHTML='<span class="pt">ver resumo</span><span class="en">show summary</span>';
+    b.addEventListener('click',function(){
+      var o=art.classList.toggle('open'); b.setAttribute('aria-expanded',o);
+      b.innerHTML=o?'<span class="pt">ocultar resumo</span><span class="en">hide summary</span>':'<span class="pt">ver resumo</span><span class="en">show summary</span>';
+    });
+    box.appendChild(b);
+  });
+})();
+</script>
+</body>
+</html>
